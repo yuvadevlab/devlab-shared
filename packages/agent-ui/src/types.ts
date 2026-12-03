@@ -6,61 +6,85 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import type {
+  AgentActivityPayload,
   AgentCard,
+  AgentEditableParam,
+  AgentExecutionStatus,
   AgentPlanStep,
+  AgentRiskLevel,
   AgentSourceReference,
+  AgentToolCategory,
   ExecutionPhase,
   PhaseStatus,
 } from "@yuva-devlab/agent-protocol";
 import type { PromptInputAttachmentItem } from "@yuva-devlab/ui";
 import type { AgentChatCopy } from "./constants";
 import type {
+  AgentApprovalState,
   AgentChatLayout,
   AgentChatSlot,
   AgentMessageRole,
   AgentStreamStatus,
+  AgentStreamViewMode,
 } from "./enums";
 
 /** Execution status of a single tool call inside an assistant turn. */
 export interface AgentToolCallState {
-  /** Unique tool call identifier. */
   id: string;
-  /** Registered tool name. */
   name: string;
-  /** Execution lifecycle state. */
   status: "running" | "success" | "error";
-  /** Optional arguments payload. */
+  category?: AgentToolCategory;
+  description?: string;
+  stepId?: string;
+  startedAt?: string;
+  completedAt?: string;
   args?: Record<string, unknown> | string;
-  /** Optional formatted tool output or summary. */
   result?: string;
-  /** Optional error message when failed. */
   errorText?: string;
-  /** Elapsed execution time in milliseconds. */
   durationMs?: number;
+  retryable?: boolean;
+  retryCount?: number;
 }
 
 /** Human-in-the-loop confirmation request attached to an assistant turn. */
 export interface AgentConfirmationState {
-  /** Server-issued action identifier. */
   actionId: string;
-  /** Tool awaiting user approval. */
   tool: string;
-  /** Structured card describing the pending action. */
   card: AgentCard;
-  /** Approval lifecycle state. */
-  state: "approval-requested" | "approval-accepted" | "approval-rejected";
-  /** Optional outcome message after resolution. */
+  state: AgentApprovalState;
+  version?: number;
+  reason?: string;
+  expectedOutcome?: string;
+  affectedResources?: string[];
+  riskLevel?: AgentRiskLevel;
+  editableParams?: AgentEditableParam[];
   message?: string;
 }
 
-/** Token, latency, and cost telemetry for a turn. */
+/** Token, latency, context, and cost telemetry for a turn. */
 export interface AgentTurnUsage {
   tokensIn: number;
   tokensOut: number;
+  cachedTokens?: number;
+  reasoningTokens?: number;
+  totalTokens?: number;
+  contextWindow?: number;
+  contextUsedTokens?: number;
+  ttftMs?: number;
   costUsd?: number;
   latencyMs?: number;
   modelId?: string;
   provider?: string;
+  requestCount?: number;
+  toolCallCount?: number;
+}
+
+/** Context compaction event recorded during long conversations. */
+export interface AgentCompactionEvent {
+  beforeTokens: number;
+  afterTokens: number;
+  strategy?: string;
+  timestamp?: string;
 }
 
 /** Single structured execution log entry shown in the Trace inspector. */
@@ -77,6 +101,8 @@ export interface AgentChatMessageItem {
   id: string;
   role: AgentMessageRole;
   content: string;
+  runId?: string;
+  runStatus?: AgentExecutionStatus;
   reasoning?: string;
   isReasoningStreaming?: boolean;
   reasoningDurationMs?: number;
@@ -85,10 +111,12 @@ export interface AgentChatMessageItem {
     description?: string;
     steps: AgentPlanStep[];
   };
+  activities?: AgentActivityPayload[];
   toolCalls?: AgentToolCallState[];
   confirmations?: AgentConfirmationState[];
   sources?: AgentSourceReference[];
   cards?: AgentCard[];
+  compactions?: AgentCompactionEvent[];
   usage?: AgentTurnUsage;
   attachments?: PromptInputAttachmentItem[];
   createdAt: string;
@@ -99,6 +127,8 @@ export interface AgentChatThread {
   id: string;
   title: string;
   updatedAt: string;
+  activeRunId?: string;
+  runStatus?: AgentExecutionStatus;
   messages?: AgentChatMessageItem[];
 }
 
@@ -108,23 +138,55 @@ export interface AgentModelOption {
   label: string;
   provider?: string;
   description?: string;
+  contextWindow?: number;
+}
+
+/** Granular feature visibility and capability flags for {@link AgentChat}. */
+export interface AgentChatFeaturesConfig {
+  /** Streaming presentation mode: full transparent details vs ChatGPT-style compact thinking. */
+  streamViewMode?: AgentStreamViewMode;
+  /** Show or hide the collapsible reasoning/thinking block. */
+  showReasoning?: boolean;
+  showTimeline?: boolean;
+  timelineDefaultExpanded?: boolean;
+  showToolDetails?: boolean;
+  /** Master toggle for usage/token telemetry (defaults to true). */
+  showUsage?: boolean;
+  /** Show live streaming progress/token indicator while a turn is actively running. */
+  showLiveTokens?: boolean;
+  /** Show per-message token/latency strip after the turn completes (falls back to `showUsage`). */
+  showFinalUsage?: boolean;
+  /** Show USD cost inside per-turn and cumulative usage displays (defaults to true). */
+  showCost?: boolean;
+  showContextInspector?: boolean;
+  showFollowUps?: boolean;
+  allowParamEdit?: boolean;
+  allowBackgroundRecovery?: boolean;
+  showDiagnostics?: boolean;
+  /** Allow toggling fullscreen focus mode from the chat header (defaults to true). */
+  allowFullscreen?: boolean;
 }
 
 /** Explicit transport configuration supplied by the consumer app. */
 export interface AgentChatTransportConfig {
-  /** Full or relative URL for the SSE streaming endpoint (e.g. `/api/gateway/runs/stream`). */
   streamUrl: string;
-  /** Optional URL for HITL confirmation approval/rejection. */
   confirmUrl?: string;
-  /** Consumer app slug forwarded to the Gateway. */
+  reconnectUrl?: (runId: string, afterSeq: number) => string;
+  pauseUrl?: (runId: string) => string;
+  resumeUrl?: (runId: string) => string;
+  cancelUrl?: (runId: string) => string;
+  redirectUrl?: (runId: string) => string;
+  retryStepUrl?: (runId: string, callId: string) => string;
+  onConfirmAction?: (
+    actionId: string,
+    approved: boolean,
+    editedParams?: Record<string, string | number | boolean>,
+  ) => Promise<void>;
   appSlug: string;
-  /** Default agent profile slug. */
   profileSlug?: string;
-  /** Static or async headers (e.g., Bearer token). */
   headers?:
     | Record<string, string>
     | (() => Record<string, string> | Promise<Record<string, string>>);
-  /** Optional request body customizer. */
   buildBody?: (input: {
     prompt: string;
     messages: Array<{ role: string; content: string }>;
@@ -143,54 +205,57 @@ export interface AgentThreadAdapter {
 
 /** Custom slot and domain card renderers injected by consumer apps. */
 export interface AgentChatRenderers {
-  /** Custom renderer per tool name (e.g. FinAI transaction card, QuantAI candlestick card). */
   toolRenderers?: Record<string, (tool: AgentToolCallState) => ReactNode>;
-  /** Custom renderer per `UI_CARD.rendererKey`. */
   cardRenderers?: Record<string, (card: AgentCard) => ReactNode>;
-  /** Custom empty-state view when no messages exist. */
   renderEmptyState?: (onSelectPrompt: (prompt: string) => void) => ReactNode;
-  /** Extra actions rendered in the top header bar. */
   renderHeaderActions?: () => ReactNode;
-  /** Custom header above the thread list in the sidebar. */
   renderSidebarHeader?: () => ReactNode;
-  /** Custom footer rendered below each assistant message. */
   renderMessageFooter?: (message: AgentChatMessageItem) => ReactNode;
-  /** Custom footer rendered inside the composer bar. */
   renderComposerFooter?: () => ReactNode;
 }
 
+/** Options accepted by {@link useAgentChat}. */
+export interface UseAgentChatOptions {
+  transport: AgentChatTransportConfig;
+  threadAdapter?: AgentThreadAdapter;
+  initialThreads?: AgentChatThread[];
+  initialMessages?: AgentChatMessageItem[];
+  defaultModelId?: string;
+  onPhaseChange?: (phase: ExecutionPhase, status: PhaseStatus) => void;
+  onStatusChange?: (status: AgentStreamStatus) => void;
+}
+
+/** Dynamic or static starter prompt item. */
+export type AgentStarterPrompt =
+  string | { label: string; prompt: string; icon?: string };
+
 /** Top-level props for {@link AgentChat}. */
 export interface AgentChatProps {
-  /** Gateway SSE transport configuration. */
   transport: AgentChatTransportConfig;
-  /** Optional external thread persistence adapter. */
   threadAdapter?: AgentThreadAdapter;
-  /** Initial threads for uncontrolled/SSR hydration. */
   initialThreads?: AgentChatThread[];
-  /** Initial messages for single-thread embedded mode. */
   initialMessages?: AgentChatMessageItem[];
-  /** Layout variant (`full`, `embedded`, `drawer`). */
   layout?: AgentChatLayout;
-  /** Show or hide the thread sidebar. Defaults to `true` in `full` mode. */
   showSidebar?: boolean;
-  /** Show or hide the live execution trace inspector toggle. Defaults to `true`. */
+  /** Initial desktop sidebar open state when uncontrolled (defaults to true). */
+  defaultSidebarOpen?: boolean;
+  /** Controlled desktop sidebar open state. */
+  sidebarOpen?: boolean;
+  /** Callback fired when the sidebar open state changes. */
+  onSidebarOpenChange?: (open: boolean) => void;
+  /** Controlled fullscreen focus mode state. */
+  fullscreen?: boolean;
+  /** Callback fired when fullscreen focus mode toggles. */
+  onFullscreenChange?: (open: boolean) => void;
   showTraceInspector?: boolean;
-  /** Starter suggestion prompts shown in empty state or above composer. */
-  starterPrompts?: string[];
-  /** Selectable models or agent profiles. */
+  features?: AgentChatFeaturesConfig;
+  starterPrompts?: AgentStarterPrompt[];
   models?: AgentModelOption[];
-  /** Initial selected model ID. */
   defaultModelId?: string;
-  /** Partial UI copy overrides. */
   copy?: Partial<AgentChatCopy>;
-  /** Per-slot CSS class overrides. */
   classNames?: Partial<Record<AgentChatSlot, string>>;
-  /** Optional CSS custom property overrides (e.g. `--dl-chat-accent`). */
   style?: CSSProperties;
-  /** Custom domain renderers and slot overrides. */
   renderers?: AgentChatRenderers;
-  /** Current execution phase callback for host telemetry. */
   onPhaseChange?: (phase: ExecutionPhase, status: PhaseStatus) => void;
-  /** Current stream status callback. */
   onStatusChange?: (status: AgentStreamStatus) => void;
 }

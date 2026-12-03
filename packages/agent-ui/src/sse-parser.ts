@@ -8,14 +8,11 @@ import {
   AgentStreamEventType,
   type AgentStreamEvent,
 } from "@yuva-devlab/agent-protocol";
+import { AgentApprovalState } from "./enums";
+import { reduceTurnToolEvent, upsertTurnActivity } from "./sse-tool-reducer";
 import type { AgentChatMessageItem, AgentTraceLogItem } from "./types";
 
-/**
- * Parses a raw SSE text buffer into decoded {@link AgentStreamEvent} items plus any trailing partial frame.
- *
- * @param buffer - Unparsed SSE text accumulated from a ReadableStream chunk.
- * @returns Parsed events and remaining un-terminated buffer tail.
- */
+/** Parses a raw SSE text buffer into decoded {@link AgentStreamEvent} items plus trailing tail. */
 export function parseAgentSseChunk(buffer: string): {
   events: AgentStreamEvent[];
   remainder: string;
@@ -48,13 +45,7 @@ export function parseAgentSseChunk(buffer: string): {
   return { events, remainder };
 }
 
-/**
- * Applies a single {@link AgentStreamEvent} to an assistant message turn immutably.
- *
- * @param message - Current assistant message state.
- * @param event - Decoded SSE event from the Gateway.
- * @returns Updated assistant message plus optional side-effect metadata.
- */
+/** Applies a single {@link AgentStreamEvent} to an assistant message turn immutably. */
 export function reduceAssistantMessageEvent(
   message: AgentChatMessageItem,
   event: AgentStreamEvent,
@@ -64,10 +55,30 @@ export function reduceAssistantMessageEvent(
   suggestions?: string[];
   conversationId?: string;
   title?: string;
+  runId?: string;
+  seq?: number;
   error?: string;
   awaitingApproval?: boolean;
 } {
+  const seq = "seq" in event ? event.seq : undefined;
+
   switch (event.type) {
+    case AgentStreamEventType.RUN:
+      return {
+        message: { ...message, runId: event.runId },
+        runId: event.runId,
+        seq,
+      };
+
+    case AgentStreamEventType.RUN_STATUS:
+      return {
+        message: { ...message, runId: event.runId, runStatus: event.status },
+        seq,
+      };
+
+    case AgentStreamEventType.ACTIVITY:
+      return { message: upsertTurnActivity(message, event.activity), seq };
+
     case AgentStreamEventType.TOKEN:
       return {
         message: {
@@ -75,6 +86,7 @@ export function reduceAssistantMessageEvent(
           content: message.content + event.content,
           isReasoningStreaming: false,
         },
+        seq,
       };
 
     case AgentStreamEventType.TOKEN_REPLACE:
@@ -84,6 +96,7 @@ export function reduceAssistantMessageEvent(
           content: event.content,
           isReasoningStreaming: false,
         },
+        seq,
       };
 
     case AgentStreamEventType.REASONING:
@@ -93,6 +106,7 @@ export function reduceAssistantMessageEvent(
           reasoning: (message.reasoning ?? "") + event.content,
           isReasoningStreaming: true,
         },
+        seq,
       };
 
     case AgentStreamEventType.PLAN:
@@ -105,63 +119,21 @@ export function reduceAssistantMessageEvent(
             steps: event.steps,
           },
         },
+        seq,
       };
 
     case AgentStreamEventType.SOURCES:
-      return {
-        message: { ...message, sources: event.items },
-      };
+      return { message: { ...message, sources: event.items }, seq };
 
-    case AgentStreamEventType.TOOL_CALL: {
-      const existing = message.toolCalls ?? [];
-      const id = event.callId ?? `${event.tool}-${existing.length + 1}`;
-      return {
-        message: {
-          ...message,
-          toolCalls: [
-            ...existing,
-            { id, name: event.tool, status: "running", args: event.args },
-          ],
-        },
-      };
-    }
-
-    case AgentStreamEventType.TOOL_RESULT: {
-      const existing = message.toolCalls ?? [];
-      let targetIndex = -1;
-      if (event.callId) {
-        targetIndex = existing.findIndex((item) => item.id === event.callId);
-      } else {
-        for (let i = existing.length - 1; i >= 0; i -= 1) {
-          if (
-            existing[i]?.name === event.tool &&
-            existing[i]?.status === "running"
-          ) {
-            targetIndex = i;
-            break;
-          }
-        }
-      }
-
-      if (targetIndex === -1) return { message };
-
-      const nextTools = existing.map((item, idx) =>
-        idx === targetIndex
-          ? {
-              ...item,
-              status: event.ok ? ("success" as const) : ("error" as const),
-              result: event.result ?? event.summary,
-              errorText: event.ok ? undefined : (event.summary ?? event.label),
-              durationMs: event.durationMs,
-            }
-          : item,
-      );
-      return { message: { ...message, toolCalls: nextTools } };
-    }
+    case AgentStreamEventType.TOOL_CALL:
+    case AgentStreamEventType.TOOL_RETRY:
+    case AgentStreamEventType.TOOL_RESULT:
+      return { message: reduceTurnToolEvent(message, event), seq };
 
     case AgentStreamEventType.CARD:
       return {
         message: { ...message, cards: [...(message.cards ?? []), event.card] },
+        seq,
       };
 
     case AgentStreamEventType.UI_CARD:
@@ -178,6 +150,7 @@ export function reduceAssistantMessageEvent(
             },
           ],
         },
+        seq,
       };
 
     case AgentStreamEventType.CONFIRMATION_REQUIRED:
@@ -191,30 +164,46 @@ export function reduceAssistantMessageEvent(
               actionId: event.actionId,
               tool: event.tool,
               card: event.card,
-              state: "approval-requested",
+              state: AgentApprovalState.REQUESTED,
+              version: event.version,
+              reason: event.reason,
+              expectedOutcome: event.expectedOutcome,
+              affectedResources: event.affectedResources,
+              riskLevel: event.riskLevel,
+              editableParams: event.editableParams,
             },
           ],
         },
+        seq,
+      };
+
+    case AgentStreamEventType.CONTEXT_COMPACTION:
+      return {
+        message: {
+          ...message,
+          compactions: [
+            ...(message.compactions ?? []),
+            {
+              beforeTokens: event.beforeTokens,
+              afterTokens: event.afterTokens,
+              strategy: event.strategy,
+              timestamp: event.timestamp,
+            },
+          ],
+        },
+        seq,
       };
 
     case AgentStreamEventType.USAGE:
       return {
-        message: {
-          ...message,
-          usage: {
-            tokensIn: event.tokensIn,
-            tokensOut: event.tokensOut,
-            costUsd: event.costUsd,
-            latencyMs: event.latencyMs,
-            modelId: event.modelId,
-            provider: event.provider,
-          },
-        },
+        message: { ...message, usage: { ...event } },
+        seq,
       };
 
     case AgentStreamEventType.LOG:
       return {
         message,
+        seq,
         log: {
           id: `log-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           level: event.level,
@@ -225,23 +214,21 @@ export function reduceAssistantMessageEvent(
       };
 
     case AgentStreamEventType.SUGGESTIONS:
-      return { message, suggestions: event.items };
+      return { message, suggestions: event.items, seq };
 
     case AgentStreamEventType.CONVERSATION:
-      return { message, conversationId: event.conversationId };
+      return { message, conversationId: event.conversationId, seq };
 
     case AgentStreamEventType.TITLE:
-      return { message, title: event.title };
+      return { message, title: event.title, seq };
 
     case AgentStreamEventType.ERROR:
-      return { message, error: event.error };
+      return { message, error: event.error, seq };
 
     case AgentStreamEventType.DONE:
-      return {
-        message: { ...message, isReasoningStreaming: false },
-      };
+      return { message: { ...message, isReasoningStreaming: false }, seq };
 
     default:
-      return { message };
+      return { message, seq };
   }
 }

@@ -1,11 +1,19 @@
 /**
  * @file packages/agent-ui/src/components/agent-chat-header.tsx
- * @description Top workspace header with mobile sidebar trigger, status pill, trace toggle, and custom actions.
+ * @description Top workspace header with sidebar history toggle, quick new chat, fullscreen expand, and trace toggle.
  * @module @yuva-devlab/agent-ui/components
  */
 
 import type { ReactNode } from "react";
-import { Activity, Menu, Sparkles } from "lucide-react";
+import {
+  Activity,
+  Maximize2,
+  Minimize2,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Plus,
+  Sparkles,
+} from "lucide-react";
 import { Badge, Button } from "@yuva-devlab/ui";
 import type { AgentChatCopy } from "../constants";
 import { AgentStreamStatus } from "../enums";
@@ -14,29 +22,39 @@ export interface AgentChatHeaderProps {
   title: string;
   status: AgentStreamStatus;
   showSidebarToggle: boolean;
+  isSidebarOpen: boolean;
   showTraceToggle: boolean;
   isTraceOpen: boolean;
+  showFullscreenToggle: boolean;
+  isFullscreen: boolean;
   logCount: number;
   copy: AgentChatCopy;
   className?: string;
   actionsSlot?: ReactNode;
-  onOpenSidebar: () => void;
+  onToggleSidebar: () => void;
+  onCreateThread: () => void;
   onToggleTrace: () => void;
+  onToggleFullscreen: () => void;
 }
 
-/** Workspace header displaying active thread title, live stream state, and trace toggle. */
+/** Workspace header displaying history toggle, active thread title, stream state, fullscreen, and trace toggle. */
 export function AgentChatHeader({
   title,
   status,
   showSidebarToggle,
+  isSidebarOpen,
   showTraceToggle,
   isTraceOpen,
+  showFullscreenToggle,
+  isFullscreen,
   logCount,
   copy,
   className,
   actionsSlot,
-  onOpenSidebar,
+  onToggleSidebar,
+  onCreateThread,
   onToggleTrace,
+  onToggleFullscreen,
 }: AgentChatHeaderProps) {
   const isBusy =
     status === AgentStreamStatus.CONNECTING ||
@@ -51,10 +69,28 @@ export function AgentChatHeader({
             variant="ghost"
             size="icon"
             className="dl-agent-chat__menu-btn"
-            onClick={onOpenSidebar}
-            aria-label="Open conversations"
+            onClick={onToggleSidebar}
+            aria-label={copy.toggleSidebarLabel}
+            aria-expanded={isSidebarOpen}
+            title={copy.toggleSidebarLabel}
           >
-            <Menu size={18} />
+            {isSidebarOpen ? (
+              <PanelLeftClose size={17} />
+            ) : (
+              <PanelLeftOpen size={17} />
+            )}
+          </Button>
+        )}
+        {showSidebarToggle && !isSidebarOpen && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={onCreateThread}
+            aria-label={copy.newThread}
+            title={copy.newThread}
+          >
+            <Plus size={17} />
           </Button>
         )}
         <span className="dl-agent-chat__header-icon">
@@ -79,6 +115,18 @@ export function AgentChatHeader({
             {logCount > 0 && (
               <span className="dl-agent-chat__trace-count">{logCount}</span>
             )}
+          </Button>
+        )}
+        {showFullscreenToggle && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={onToggleFullscreen}
+            aria-label={isFullscreen ? copy.collapseLabel : copy.expandLabel}
+            title={isFullscreen ? copy.collapseLabel : copy.expandLabel}
+          >
+            {isFullscreen ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
           </Button>
         )}
       </div>

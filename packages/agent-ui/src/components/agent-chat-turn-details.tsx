@@ -1,49 +1,89 @@
 /**
  * @file packages/agent-ui/src/components/agent-chat-turn-details.tsx
- * @description Transparent execution blocks for reasoning, plans, tool calls, HITL confirmations, sources, cards, and usage.
+ * @description Transparent execution blocks for reasoning, 8-state timeline, tool cards, HITL approvals, sources, cards, and usage.
  * @module @yuva-devlab/agent-ui/components
  */
 
 import {
   Badge,
-  Button,
-  Confirmation,
-  ConfirmationActions,
-  ConfirmationContent,
-  ConfirmationDescription,
-  ConfirmationTitle,
-  Plan,
-  PlanHeader,
-  PlanTask,
   Reasoning,
   ReasoningContent,
   ReasoningTrigger,
+  Shimmer,
   SourceCard,
   Sources,
   SourcesContent,
   SourcesTrigger,
-  ToolCall,
 } from "@yuva-devlab/ui";
 import type { AgentChatCopy } from "../constants";
-import type { AgentChatMessageItem, AgentChatRenderers } from "../types";
+import { AgentStreamViewMode } from "../enums";
+import type {
+  AgentChatFeaturesConfig,
+  AgentChatMessageItem,
+  AgentChatRenderers,
+} from "../types";
+import { ApprovalCard } from "./approval-card";
+import { ExecutionTimeline } from "./execution-timeline";
+import { ToolExecutionCard } from "./tool-execution-card";
+import { TurnUsageStrip } from "./usage-context-inspector";
 
 export interface AgentChatTurnDetailsProps {
   message: AgentChatMessageItem;
+  isStreamingTurn?: boolean;
   copy: AgentChatCopy;
+  features?: AgentChatFeaturesConfig;
   renderers?: AgentChatRenderers;
-  onResolveConfirmation: (actionId: string, approved: boolean) => void;
+  onResolveConfirmation: (
+    actionId: string,
+    approved: boolean,
+    editedParams?: Record<string, string | number | boolean>,
+  ) => void;
+  onRetryStep?: (runId: string, stepId: string) => void;
 }
 
-/** Renders 100% transparent agentic execution metadata for an assistant message turn. */
+/** Renders configurable agentic execution metadata for an assistant message turn. */
 export function AgentChatTurnDetails({
   message,
+  isStreamingTurn = false,
   copy,
+  features,
   renderers,
   onResolveConfirmation,
+  onRetryStep,
 }: AgentChatTurnDetailsProps) {
+  const isCompact = features?.streamViewMode === AgentStreamViewMode.COMPACT;
+  const showReasoning = features?.showReasoning ?? !isCompact;
+  const showTimeline = features?.showTimeline ?? !isCompact;
+  const showToolDetails = features?.showToolDetails ?? !isCompact;
+  const showLiveTokens = features?.showLiveTokens ?? true;
+  const showFinalUsage =
+    features?.showFinalUsage ?? features?.showUsage ?? true;
+  const showCost = features?.showCost ?? true;
+  const allowParamEdit = features?.allowParamEdit ?? true;
+
+  const liveCharCount =
+    message.content.length + (message.reasoning?.length ?? 0);
+  const liveTokenCount =
+    message.usage?.totalTokens ??
+    (liveCharCount > 0 ? Math.max(1, Math.round(liveCharCount / 4)) : 0);
+  const latestActivity =
+    message.activities?.[message.activities.length - 1]?.title ??
+    copy.thinkingLabel;
+
   return (
     <div className="dl-agent-chat__turn-details">
-      {message.reasoning && (
+      {isStreamingTurn && isCompact && (
+        <div className="dl-agent-chat__compact-thinking">
+          <Shimmer className="dl-agent-chat__shimmer">{latestActivity}</Shimmer>
+          {showLiveTokens && liveTokenCount > 0 && (
+            <span className="dl-agent-chat__live-tokens">
+              ~{liveTokenCount} tok
+            </span>
+          )}
+        </div>
+      )}
+
+      {showReasoning && message.reasoning && (
         <Reasoning
           isStreaming={message.isReasoningStreaming}
           durationMs={message.reasoningDurationMs}
@@ -60,86 +100,46 @@ export function AgentChatTurnDetails({
         </Reasoning>
       )}
 
-      {message.plan && message.plan.steps.length > 0 && (
-        <Plan
-          title={message.plan.title ?? copy.planTitle}
-          description={message.plan.description}
-          totalSteps={message.plan.steps.length}
-        >
-          <PlanHeader
-            title={message.plan.title ?? copy.planTitle}
-            description={message.plan.description}
-            progress={`${message.plan.steps.filter((s) => s.status === "completed").length}/${message.plan.steps.length}`}
-          />
-          {message.plan.steps.map((step) => (
-            <PlanTask
-              key={step.id}
-              title={step.title}
-              description={step.description}
-              status={step.status}
-            />
-          ))}
-        </Plan>
+      {showTimeline && (
+        <ExecutionTimeline
+          activities={message.activities}
+          plan={message.plan}
+          defaultExpanded={features?.timelineDefaultExpanded}
+          copy={copy}
+          onRetryStep={
+            message.runId && onRetryStep
+              ? (stepId) => onRetryStep(message.runId!, stepId)
+              : undefined
+          }
+        />
       )}
 
-      {message.toolCalls?.map((tool) => {
-        const customTool = renderers?.toolRenderers?.[tool.name];
-        if (customTool) return <div key={tool.id}>{customTool(tool)}</div>;
-        return (
-          <ToolCall
-            key={tool.id}
-            name={tool.name}
-            status={tool.status}
-            durationMs={tool.durationMs}
-            args={tool.args}
-            result={tool.result}
-            errorText={tool.errorText}
-          />
-        );
-      })}
+      {showToolDetails &&
+        message.toolCalls?.map((tool) => {
+          const customTool = renderers?.toolRenderers?.[tool.name];
+          if (customTool) return <div key={tool.id}>{customTool(tool)}</div>;
+          return (
+            <ToolExecutionCard
+              key={tool.id}
+              tool={tool}
+              copy={copy}
+              onRetry={
+                message.runId && onRetryStep
+                  ? (callId) => onRetryStep(message.runId!, callId)
+                  : undefined
+              }
+            />
+          );
+        })}
 
       {message.confirmations?.map((conf) => (
-        <Confirmation key={conf.actionId} variant="card" state={conf.state}>
-          <ConfirmationContent>
-            <ConfirmationTitle>{conf.card.title}</ConfirmationTitle>
-            {conf.card.rows && conf.card.rows.length > 0 && (
-              <ConfirmationDescription>
-                {conf.card.rows.map(([k, v]) => `${k}: ${v}`).join(" · ")}
-              </ConfirmationDescription>
-            )}
-          </ConfirmationContent>
-          <ConfirmationActions>
-            {conf.state === "approval-requested" ? (
-              <>
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={() => onResolveConfirmation(conf.actionId, true)}
-                >
-                  {copy.approveLabel}
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  onClick={() => onResolveConfirmation(conf.actionId, false)}
-                >
-                  {copy.rejectLabel}
-                </Button>
-              </>
-            ) : (
-              <Badge
-                variant={
-                  conf.state === "approval-accepted" ? "default" : "secondary"
-                }
-              >
-                {conf.state === "approval-accepted"
-                  ? copy.approvedLabel
-                  : copy.rejectedLabel}
-              </Badge>
-            )}
-          </ConfirmationActions>
-        </Confirmation>
+        <ApprovalCard
+          key={conf.actionId}
+          confirmation={conf}
+          allowParamEdit={allowParamEdit}
+          copy={copy}
+          onResolve={onResolveConfirmation}
+        />
       ))}
 
       {message.cards?.map((card, index) => {
@@ -165,6 +165,18 @@ export function AgentChatTurnDetails({
         );
       })}
 
+      {message.compactions?.map((comp, idx) => (
+        <div
+          key={`${comp.timestamp ?? idx}`}
+          className="dl-agent-chat__compaction"
+        >
+          <Badge variant="outline">{copy.compactionNoticeLabel}</Badge>
+          <span>
+            {comp.beforeTokens} → {comp.afterTokens} tok
+          </span>
+        </div>
+      ))}
+
       {message.sources && message.sources.length > 0 && (
         <Sources sources={message.sources} title={copy.sourcesLabel}>
           <SourcesTrigger
@@ -179,17 +191,19 @@ export function AgentChatTurnDetails({
         </Sources>
       )}
 
-      {message.usage && (
-        <div className="dl-agent-chat__usage">
-          <span>{message.usage.tokensIn + message.usage.tokensOut} tok</span>
-          {message.usage.costUsd !== undefined && (
-            <span>${message.usage.costUsd.toFixed(5)}</span>
-          )}
-          {message.usage.latencyMs !== undefined && (
-            <span>{message.usage.latencyMs}ms</span>
-          )}
-          {message.usage.modelId && <span>{message.usage.modelId}</span>}
-        </div>
+      {isStreamingTurn &&
+        !isCompact &&
+        showLiveTokens &&
+        liveTokenCount > 0 && (
+          <div className="dl-agent-chat__live-tokens-row">
+            <span className="dl-agent-chat__live-tokens">
+              ~{liveTokenCount} tok
+            </span>
+          </div>
+        )}
+
+      {!isStreamingTurn && showFinalUsage && message.usage && (
+        <TurnUsageStrip usage={message.usage} showCost={showCost} />
       )}
     </div>
   );

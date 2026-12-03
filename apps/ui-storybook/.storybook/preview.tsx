@@ -5,6 +5,7 @@ import type { Preview } from "@storybook/react";
 // Import design tokens and scoped component styles
 import "@yuva-devlab/tokens/styles.css";
 import "@yuva-devlab/ui/styles.css";
+import "@yuva-devlab/agent-ui/styles.css";
 import "./preview.css";
 import { transformStorySource } from "./source-transform";
 

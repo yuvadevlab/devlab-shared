@@ -55,3 +55,26 @@ export const AgentMessageRole = {
 /** Union type of {@link AgentMessageRole} values. */
 export type AgentMessageRole =
   (typeof AgentMessageRole)[keyof typeof AgentMessageRole];
+
+/** Human-in-the-loop confirmation approval lifecycle states. */
+export const AgentApprovalState = {
+  REQUESTED: "approval-requested",
+  ACCEPTED: "approval-accepted",
+  REJECTED: "approval-rejected",
+} as const;
+
+/** Union type of {@link AgentApprovalState} values. */
+export type AgentApprovalState =
+  (typeof AgentApprovalState)[keyof typeof AgentApprovalState];
+
+/** Streaming presentation style for assistant execution details. */
+export const AgentStreamViewMode = {
+  /** Full transparent reasoning, 8-state timeline, and tool execution cards. */
+  VERBOSE: "verbose",
+  /** Minimal ChatGPT-style thinking status shimmer during streaming. */
+  COMPACT: "compact",
+} as const;
+
+/** Union type of {@link AgentStreamViewMode} values. */
+export type AgentStreamViewMode =
+  (typeof AgentStreamViewMode)[keyof typeof AgentStreamViewMode];

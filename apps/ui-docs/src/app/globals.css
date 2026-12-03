@@ -7,6 +7,7 @@
 @import "@yuva-devlab/tokens/themes/logs.css";
 @import "@yuva-devlab/tokens/themes/vitalai.css";
 @import "@yuva-devlab/ui/styles.css";
+@import "@yuva-devlab/agent-ui/styles.css";
 
 /* Modular Documentation Architecture */
 @import "@/styles/layers.css";

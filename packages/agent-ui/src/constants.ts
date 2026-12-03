@@ -6,50 +6,51 @@
 
 /** User-facing UI copy contract for {@link AgentChat}, overridable per consumer app. */
 export interface AgentChatCopy {
-  /** Sidebar new-thread button label. */
   newThread: string;
-  /** Sidebar thread search input placeholder. */
   searchThreadsPlaceholder: string;
-  /** Sidebar empty thread list message. */
   noThreads: string;
-  /** Default thread title when none is assigned yet. */
   untitledThread: string;
-  /** Default header title in single-thread or empty state. */
   defaultTitle: string;
-  /** Empty state heading. */
   emptyTitle: string;
-  /** Empty state description. */
   emptyDescription: string;
-  /** Prompt input placeholder. */
   composerPlaceholder: string;
-  /** Reasoning panel title while streaming. */
   thinkingLabel: string;
-  /** Reasoning panel title when finished. */
   thoughtProcessLabel: string;
-  /** Execution plan heading. */
   planTitle: string;
-  /** Sources disclosure label. */
+  timelineTitle: string;
+  compactModeLabel: string;
+  expandedModeLabel: string;
+  retryStepLabel: string;
   sourcesLabel: string;
-  /** Confirmation approval button label. */
   approveLabel: string;
-  /** Confirmation reject button label. */
+  approveWithEditsLabel: string;
   rejectLabel: string;
-  /** Confirmation approved status label. */
   approvedLabel: string;
-  /** Confirmation rejected status label. */
   rejectedLabel: string;
-  /** Inspector drawer toggle label. */
+  editParamsLabel: string;
+  reasonLabel: string;
+  expectedOutcomeLabel: string;
+  affectedLabel: string;
+  riskLabel: string;
   traceToggleLabel: string;
-  /** Inspector drawer heading. */
   traceTitle: string;
-  /** Inspector empty state. */
   traceEmpty: string;
-  /** Jump to latest message button label. */
+  copyDiagnosticsLabel: string;
+  usageTitle: string;
+  contextTitle: string;
+  cumulativeTokensLabel: string;
+  contextOccupancyLabel: string;
+  compactionNoticeLabel: string;
+  pauseLabel: string;
+  resumeLabel: string;
+  redirectPlaceholder: string;
+  redirectSendLabel: string;
   scrollToBottomLabel: string;
-  /** Generic stream error fallback. */
   streamErrorFallback: string;
-  /** Retry action button label. */
   retryLabel: string;
+  toggleSidebarLabel: string;
+  expandLabel: string;
+  collapseLabel: string;
 }
 
 /** Default English copy catalog for {@link AgentChat}. */
@@ -66,18 +67,41 @@ export const DEFAULT_AGENT_CHAT_COPY: AgentChatCopy = {
   thinkingLabel: "Thinking...",
   thoughtProcessLabel: "Reasoning process",
   planTitle: "Execution Plan",
+  timelineTitle: "Execution Timeline",
+  compactModeLabel: "Compact",
+  expandedModeLabel: "Expanded",
+  retryStepLabel: "Retry step",
   sourcesLabel: "Grounded Sources",
   approveLabel: "Approve & Execute",
+  approveWithEditsLabel: "Save & Approve",
   rejectLabel: "Reject",
   approvedLabel: "Approved",
   rejectedLabel: "Rejected",
+  editParamsLabel: "Edit parameters",
+  reasonLabel: "Reason",
+  expectedOutcomeLabel: "Expected outcome",
+  affectedLabel: "Affected resources",
+  riskLabel: "Risk",
   traceToggleLabel: "Trace",
   traceTitle: "Execution Trace",
   traceEmpty:
     "Run logs and phase transitions will appear here during execution.",
+  copyDiagnosticsLabel: "Copy diagnostics JSON",
+  usageTitle: "Token & Performance Usage",
+  contextTitle: "Context Window",
+  cumulativeTokensLabel: "Conversation cumulative usage",
+  contextOccupancyLabel: "Current model context occupancy",
+  compactionNoticeLabel: "Context compacted",
+  pauseLabel: "Pause",
+  resumeLabel: "Resume",
+  redirectPlaceholder: "Redirect agent with new instructions...",
+  redirectSendLabel: "Redirect",
   scrollToBottomLabel: "Jump to latest",
   streamErrorFallback: "Unable to complete the request. Please try again.",
   retryLabel: "Retry",
+  toggleSidebarLabel: "Toggle conversation history",
+  expandLabel: "Expand to full screen",
+  collapseLabel: "Exit full screen",
 };
 
 /** Behavioral constants for {@link AgentChat}. */
