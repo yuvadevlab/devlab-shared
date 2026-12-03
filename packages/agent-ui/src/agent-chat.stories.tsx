@@ -1,6 +1,7 @@
 import React from "react";
 import type { Meta, StoryObj } from "@storybook/react";
 import {
+  AgentCardType,
   AgentExecutionStatus,
   AgentRiskLevel,
 } from "@yuva-devlab/agent-protocol";
@@ -68,6 +69,7 @@ const DEMO_THREADS: AgentChatThread[] = [
               "Cap monthly Cloud GPU spend at $9,000 to preserve 18+ month runway.",
             expectedOutcome: "Alert triggers at 85% utilization.",
             card: {
+              type: AgentCardType.CONFIRMATION,
               title: "Adjust Cloud GPU Budget",
               rows: [
                 ["Category", "Cloud Infrastructure"],
