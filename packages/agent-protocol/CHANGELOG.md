@@ -1,5 +1,11 @@
 # @yuva-devlab/agent-protocol
 
+## 0.4.0
+
+### Minor Changes
+
+- 2db7af4: Add transparent execution timeline, HITL approval cards, configurable display modes, collapsible history sidebar, and fullscreen focus mode.
+
 ## 0.3.0
 
 ### Minor Changes
