@@ -20,14 +20,20 @@ import {
 } from "@yuva-devlab/ui";
 import { AGENT_CHAT_DEFAULTS, type AgentChatCopy } from "../constants";
 import { AgentMessageRole, AgentStreamStatus } from "../enums";
-import type { AgentChatMessageItem, AgentChatRenderers } from "../types";
+import type {
+  AgentChatFeaturesConfig,
+  AgentChatMessageItem,
+  AgentChatRenderers,
+  AgentStarterPrompt,
+} from "../types";
 import { AgentChatTurnDetails } from "./agent-chat-turn-details";
 
 export interface AgentChatViewportProps {
   messages: AgentChatMessageItem[];
   status: AgentStreamStatus;
-  starterPrompts: string[];
+  starterPrompts: AgentStarterPrompt[];
   copy: AgentChatCopy;
+  features?: AgentChatFeaturesConfig;
   className?: string;
   rowClassName?: string;
   userBubbleClassName?: string;
@@ -35,7 +41,12 @@ export interface AgentChatViewportProps {
   emptyStateClassName?: string;
   renderers?: AgentChatRenderers;
   onSelectPrompt: (prompt: string) => void;
-  onResolveConfirmation: (actionId: string, approved: boolean) => void;
+  onResolveConfirmation: (
+    actionId: string,
+    approved: boolean,
+    editedParams?: Record<string, string | number | boolean>,
+  ) => void;
+  onRetryStep?: (runId: string, stepId: string) => void;
 }
 
 /** Scrollable message viewport supporting auto-scroll, empty state, and transparent turn blocks. */
@@ -44,6 +55,7 @@ export function AgentChatViewport({
   status,
   starterPrompts,
   copy,
+  features,
   className,
   rowClassName,
   userBubbleClassName,
@@ -52,6 +64,7 @@ export function AgentChatViewport({
   renderers,
   onSelectPrompt,
   onResolveConfirmation,
+  onRetryStep,
 }: AgentChatViewportProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [showJumpButton, setShowJumpButton] = useState(false);
@@ -101,11 +114,18 @@ export function AgentChatViewport({
           <p>{copy.emptyDescription}</p>
           {starterPrompts.length > 0 && (
             <SuggestionList className="dl-agent-chat__starters">
-              {starterPrompts.map((prompt) => (
-                <Suggestion key={prompt} onClick={() => onSelectPrompt(prompt)}>
-                  {prompt}
-                </Suggestion>
-              ))}
+              {starterPrompts.map((item, idx) => {
+                const label = typeof item === "string" ? item : item.label;
+                const prompt = typeof item === "string" ? item : item.prompt;
+                return (
+                  <Suggestion
+                    key={`${label}-${idx}`}
+                    onClick={() => onSelectPrompt(prompt)}
+                  >
+                    {label}
+                  </Suggestion>
+                );
+              })}
             </SuggestionList>
           )}
         </div>
@@ -138,9 +158,12 @@ export function AgentChatViewport({
                   {!isUser && (
                     <AgentChatTurnDetails
                       message={msg}
+                      isStreamingTurn={isLast && isStreaming}
                       copy={copy}
+                      features={features}
                       renderers={renderers}
                       onResolveConfirmation={onResolveConfirmation}
+                      onRetryStep={onRetryStep}
                     />
                   )}
                   <MessageContent
