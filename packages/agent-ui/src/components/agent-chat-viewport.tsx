@@ -186,29 +186,32 @@ export function AgentChatViewport({
                       onRetryStep={onRetryStep}
                     />
                   )}
-                  <MessageContent
-                    className={
-                      isUser ? userBubbleClassName : assistantBubbleClassName
-                    }
-                  >
-                    {msg.content ? (
-                      isUser ? (
-                        <div className="dl-agent-chat__plain">
-                          {msg.content}
-                        </div>
-                      ) : (
-                        <div className="dl-agent-chat__markdown">
-                          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {(msg.content ||
+                    (isLast && isStreaming && !msg.reasoning)) && (
+                    <MessageContent
+                      className={
+                        isUser ? userBubbleClassName : assistantBubbleClassName
+                      }
+                    >
+                      {msg.content ? (
+                        isUser ? (
+                          <div className="dl-agent-chat__plain">
                             {msg.content}
-                          </ReactMarkdown>
-                        </div>
-                      )
-                    ) : isLast && isStreaming && !msg.reasoning ? (
-                      <Shimmer className="dl-agent-chat__shimmer">
-                        {copy.thinkingLabel}
-                      </Shimmer>
-                    ) : null}
-                  </MessageContent>
+                          </div>
+                        ) : (
+                          <div className="dl-agent-chat__markdown">
+                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                              {msg.content}
+                            </ReactMarkdown>
+                          </div>
+                        )
+                      ) : (
+                        <Shimmer className="dl-agent-chat__shimmer">
+                          {copy.thinkingLabel}
+                        </Shimmer>
+                      )}
+                    </MessageContent>
+                  )}
                   {!isUser && msg.content && (
                     <>
                       <MessageActions

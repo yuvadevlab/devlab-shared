@@ -5,12 +5,16 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
+import type { AgentMessageRole } from "./enums";
 import type {
   AgentChatMessageItem,
   AgentChatThread,
   AgentThreadAdapter,
 } from "./types";
-import { createProvisionalThread } from "./use-agent-chat.helpers";
+import {
+  createProvisionalThread,
+  summarizeThreadTitle,
+} from "./use-agent-chat.helpers";
 
 interface UseAgentThreadsOptions {
   threadAdapter?: AgentThreadAdapter;
@@ -69,14 +73,36 @@ export function useAgentThreads({
   );
 
   const ensureActiveThread = useCallback(
-    (prompt: string): string => {
+    async (prompt: string): Promise<string> => {
       if (activeThreadId) return activeThreadId;
-      const provisional = createProvisionalThread(prompt);
-      setActiveThreadId(provisional.id);
-      setThreads((prev) => [provisional, ...prev]);
-      return provisional.id;
+      const title = summarizeThreadTitle(prompt);
+      let created: AgentChatThread;
+      if (threadAdapter?.createThread) {
+        try {
+          created = await threadAdapter.createThread(title);
+        } catch {
+          created = createProvisionalThread(prompt);
+        }
+      } else {
+        created = createProvisionalThread(prompt);
+      }
+      setActiveThreadId(created.id);
+      setThreads((prev) => [created, ...prev]);
+      return created.id;
     },
-    [activeThreadId],
+    [activeThreadId, threadAdapter],
+  );
+
+  const saveThreadMessage = useCallback(
+    async (threadId: string, role: AgentMessageRole, content: string) => {
+      if (!content.trim() || !threadAdapter?.saveMessage) return;
+      try {
+        await threadAdapter.saveMessage(threadId, { role, content });
+      } catch {
+        // Non-blocking persistence failure should not disrupt live streaming
+      }
+    },
+    [threadAdapter],
   );
 
   return {
@@ -85,6 +111,7 @@ export function useAgentThreads({
     activeThreadId,
     setActiveThreadId,
     ensureActiveThread,
+    saveThreadMessage,
     createThread,
     selectThread,
     deleteThread,

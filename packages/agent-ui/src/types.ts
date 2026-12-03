@@ -204,6 +204,11 @@ export interface AgentChatTransportConfig {
 export interface AgentThreadAdapter {
   listThreads?: () => Promise<AgentChatThread[]>;
   loadThread?: (threadId: string) => Promise<AgentChatMessageItem[]>;
+  createThread?: (title: string) => Promise<AgentChatThread>;
+  saveMessage?: (
+    threadId: string,
+    message: { role: AgentMessageRole; content: string },
+  ) => Promise<void>;
   deleteThread?: (threadId: string) => Promise<void>;
 }
 
@@ -211,6 +216,14 @@ export interface AgentThreadAdapter {
 export interface AgentChatRenderers {
   toolRenderers?: Record<string, (tool: AgentToolCallState) => ReactNode>;
   cardRenderers?: Record<string, (card: AgentCard) => ReactNode>;
+  renderConfirmation?: (
+    confirmation: AgentConfirmationState,
+    onResolve: (
+      actionId: string,
+      approved: boolean,
+      editedParams?: Record<string, string | number | boolean>,
+    ) => void,
+  ) => ReactNode;
   renderEmptyState?: (onSelectPrompt: (prompt: string) => void) => ReactNode;
   renderHeaderActions?: () => ReactNode;
   renderSidebarHeader?: () => ReactNode;

@@ -24,6 +24,8 @@ import {
 } from "@yuva-devlab/agent-protocol";
 import { Button } from "@yuva-devlab/ui";
 import type { AgentChatCopy } from "../constants";
+import { formatDuration, formatExactDuration } from "../formatters";
+import { MetricWithTooltip } from "./metric-tooltip";
 
 export interface ExecutionTimelineProps {
   activities?: AgentActivityPayload[];
@@ -121,7 +123,11 @@ export function ExecutionTimeline({
           <span>
             {completedCount}/{items.length}
           </span>
-          {totalDurationMs > 0 && <span>{totalDurationMs}ms</span>}
+          {totalDurationMs > 0 && (
+            <MetricWithTooltip tooltip={formatExactDuration(totalDurationMs)}>
+              {formatDuration(totalDurationMs)}
+            </MetricWithTooltip>
+          )}
         </span>
       </button>
 
@@ -165,9 +171,12 @@ export function ExecutionTimeline({
                       </span>
                     )}
                     {item.durationMs !== undefined && (
-                      <span className="dl-agent-timeline__dur">
-                        {item.durationMs}ms
-                      </span>
+                      <MetricWithTooltip
+                        className="dl-agent-timeline__dur"
+                        tooltip={formatExactDuration(item.durationMs)}
+                      >
+                        {formatDuration(item.durationMs)}
+                      </MetricWithTooltip>
                     )}
                   </button>
                   {item.status === AgentExecutionStatus.FAILED &&

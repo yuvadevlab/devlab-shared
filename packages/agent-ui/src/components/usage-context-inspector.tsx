@@ -7,7 +7,14 @@
 import { useState } from "react";
 import { ChevronDown, ChevronRight, Cpu } from "lucide-react";
 import type { AgentChatCopy } from "../constants";
+import {
+  formatCompactTokens,
+  formatDuration,
+  formatExactDuration,
+  formatExactTokens,
+} from "../formatters";
 import type { AgentChatMessageItem, AgentTurnUsage } from "../types";
+import { MetricWithTooltip } from "./metric-tooltip";
 
 export interface TurnUsageStripProps {
   usage: AgentTurnUsage;
@@ -22,18 +29,38 @@ export function TurnUsageStrip({
   const total = usage.totalTokens ?? usage.tokensIn + usage.tokensOut;
   return (
     <div className="dl-agent-chat__usage">
-      <span>{total} tok</span>
+      <MetricWithTooltip tooltip={formatExactTokens(total)}>
+        {formatCompactTokens(total)} tok
+      </MetricWithTooltip>
       {usage.cachedTokens !== undefined && usage.cachedTokens > 0 && (
-        <span>{usage.cachedTokens} cached</span>
+        <MetricWithTooltip
+          tooltip={`${formatExactTokens(usage.cachedTokens)} cached`}
+        >
+          {formatCompactTokens(usage.cachedTokens)} cached
+        </MetricWithTooltip>
       )}
       {usage.reasoningTokens !== undefined && usage.reasoningTokens > 0 && (
-        <span>{usage.reasoningTokens} reasoning</span>
+        <MetricWithTooltip
+          tooltip={`${formatExactTokens(usage.reasoningTokens)} reasoning`}
+        >
+          {formatCompactTokens(usage.reasoningTokens)} reasoning
+        </MetricWithTooltip>
       )}
       {showCost && usage.costUsd !== undefined && (
         <span>${usage.costUsd.toFixed(5)}</span>
       )}
-      {usage.ttftMs !== undefined && <span>TTFT {usage.ttftMs}ms</span>}
-      {usage.latencyMs !== undefined && <span>{usage.latencyMs}ms</span>}
+      {usage.ttftMs !== undefined && (
+        <MetricWithTooltip
+          tooltip={`TTFT ${formatExactDuration(usage.ttftMs)}`}
+        >
+          TTFT {formatDuration(usage.ttftMs)}
+        </MetricWithTooltip>
+      )}
+      {usage.latencyMs !== undefined && (
+        <MetricWithTooltip tooltip={formatExactDuration(usage.latencyMs)}>
+          {formatDuration(usage.latencyMs)}
+        </MetricWithTooltip>
+      )}
       {usage.modelId && <span>{usage.modelId}</span>}
     </div>
   );
@@ -104,15 +131,23 @@ export function ConversationContextInspector({
         <span className="dl-agent-context-bar__left">
           {open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
           <Cpu size={13} />
-          <span>{totals.tokensIn + totals.tokensOut} tok</span>
+          <MetricWithTooltip
+            tooltip={formatExactTokens(totals.tokensIn + totals.tokensOut)}
+          >
+            {formatCompactTokens(totals.tokensIn + totals.tokensOut)} tok
+          </MetricWithTooltip>
           {showCost && totals.costUsd > 0 && (
             <span>· ${totals.costUsd.toFixed(5)}</span>
           )}
         </span>
         {showContextInspector && contextPct !== undefined && (
-          <span className="dl-agent-context-bar__pct">
-            {contextPct}% ctx ({contextUsed}/{contextWindow})
-          </span>
+          <MetricWithTooltip
+            className="dl-agent-context-bar__pct"
+            tooltip={`${formatExactTokens(contextUsed ?? 0)} / ${formatExactTokens(contextWindow ?? 0)}`}
+          >
+            {contextPct}% ctx ({formatCompactTokens(contextUsed ?? 0)}/
+            {formatCompactTokens(contextWindow ?? 0)})
+          </MetricWithTooltip>
         )}
       </button>
 
@@ -122,17 +157,37 @@ export function ConversationContextInspector({
             <div className="dl-agent-context-bar__section">
               <strong>{copy.cumulativeTokensLabel}</strong>
               <div className="dl-agent-context-bar__grid">
-                <span>Input: {totals.tokensIn}</span>
-                <span>Output: {totals.tokensOut}</span>
+                <MetricWithTooltip
+                  tooltip={`Input: ${formatExactTokens(totals.tokensIn)}`}
+                >
+                  Input: {formatCompactTokens(totals.tokensIn)}
+                </MetricWithTooltip>
+                <MetricWithTooltip
+                  tooltip={`Output: ${formatExactTokens(totals.tokensOut)}`}
+                >
+                  Output: {formatCompactTokens(totals.tokensOut)}
+                </MetricWithTooltip>
                 {totals.cachedTokens > 0 && (
-                  <span>Cached: {totals.cachedTokens}</span>
+                  <MetricWithTooltip
+                    tooltip={`Cached: ${formatExactTokens(totals.cachedTokens)}`}
+                  >
+                    Cached: {formatCompactTokens(totals.cachedTokens)}
+                  </MetricWithTooltip>
                 )}
                 {totals.reasoningTokens > 0 && (
-                  <span>Reasoning: {totals.reasoningTokens}</span>
+                  <MetricWithTooltip
+                    tooltip={`Reasoning: ${formatExactTokens(totals.reasoningTokens)}`}
+                  >
+                    Reasoning: {formatCompactTokens(totals.reasoningTokens)}
+                  </MetricWithTooltip>
                 )}
                 <span>Requests: {assistantTurns.length}</span>
                 <span>Tools: {totals.toolCalls}</span>
-                <span>Duration: {totals.latencyMs}ms</span>
+                <MetricWithTooltip
+                  tooltip={`Duration: ${formatExactDuration(totals.latencyMs)}`}
+                >
+                  Duration: {formatDuration(totals.latencyMs)}
+                </MetricWithTooltip>
                 {showCost && totals.costUsd > 0 && (
                   <span>Cost: ${totals.costUsd.toFixed(5)}</span>
                 )}
