@@ -23,6 +23,7 @@ import type {
   AgentApprovalState,
   AgentChatLayout,
   AgentChatSlot,
+  AgentFeedbackRating,
   AgentMessageRole,
   AgentStreamStatus,
   AgentStreamViewMode,
@@ -118,6 +119,7 @@ export interface AgentChatMessageItem {
   cards?: AgentCard[];
   compactions?: AgentCompactionEvent[];
   usage?: AgentTurnUsage;
+  feedback?: AgentFeedbackRating | null;
   attachments?: PromptInputAttachmentItem[];
   createdAt: string;
 }
@@ -165,6 +167,8 @@ export interface AgentChatFeaturesConfig {
   showDiagnostics?: boolean;
   /** Allow toggling fullscreen focus mode from the chat header (defaults to true). */
   allowFullscreen?: boolean;
+  /** Show like/dislike feedback buttons on completed assistant turns when `onFeedback` is provided (defaults to true). */
+  showFeedback?: boolean;
 }
 
 /** Explicit transport configuration supplied by the consumer app. */
@@ -200,6 +204,11 @@ export interface AgentChatTransportConfig {
 export interface AgentThreadAdapter {
   listThreads?: () => Promise<AgentChatThread[]>;
   loadThread?: (threadId: string) => Promise<AgentChatMessageItem[]>;
+  createThread?: (title: string) => Promise<AgentChatThread>;
+  saveMessage?: (
+    threadId: string,
+    message: { role: AgentMessageRole; content: string },
+  ) => Promise<void>;
   deleteThread?: (threadId: string) => Promise<void>;
 }
 
@@ -207,6 +216,14 @@ export interface AgentThreadAdapter {
 export interface AgentChatRenderers {
   toolRenderers?: Record<string, (tool: AgentToolCallState) => ReactNode>;
   cardRenderers?: Record<string, (card: AgentCard) => ReactNode>;
+  renderConfirmation?: (
+    confirmation: AgentConfirmationState,
+    onResolve: (
+      actionId: string,
+      approved: boolean,
+      editedParams?: Record<string, string | number | boolean>,
+    ) => void,
+  ) => ReactNode;
   renderEmptyState?: (onSelectPrompt: (prompt: string) => void) => ReactNode;
   renderHeaderActions?: () => ReactNode;
   renderSidebarHeader?: () => ReactNode;
@@ -223,6 +240,11 @@ export interface UseAgentChatOptions {
   defaultModelId?: string;
   onPhaseChange?: (phase: ExecutionPhase, status: PhaseStatus) => void;
   onStatusChange?: (status: AgentStreamStatus) => void;
+  /** Callback fired when the user submits thumbs-up or thumbs-down feedback on an assistant message. */
+  onFeedback?: (
+    message: AgentChatMessageItem,
+    rating: AgentFeedbackRating,
+  ) => Promise<void> | void;
 }
 
 /** Dynamic or static starter prompt item. */
@@ -258,4 +280,9 @@ export interface AgentChatProps {
   renderers?: AgentChatRenderers;
   onPhaseChange?: (phase: ExecutionPhase, status: PhaseStatus) => void;
   onStatusChange?: (status: AgentStreamStatus) => void;
+  /** Callback fired when the user submits thumbs-up or thumbs-down feedback on an assistant message. */
+  onFeedback?: (
+    message: AgentChatMessageItem,
+    rating: AgentFeedbackRating,
+  ) => Promise<void> | void;
 }

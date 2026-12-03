@@ -19,7 +19,11 @@ import {
   SuggestionList,
 } from "@yuva-devlab/ui";
 import { AGENT_CHAT_DEFAULTS, type AgentChatCopy } from "../constants";
-import { AgentMessageRole, AgentStreamStatus } from "../enums";
+import {
+  AgentFeedbackRating,
+  AgentMessageRole,
+  AgentStreamStatus,
+} from "../enums";
 import type {
   AgentChatFeaturesConfig,
   AgentChatMessageItem,
@@ -47,6 +51,10 @@ export interface AgentChatViewportProps {
     editedParams?: Record<string, string | number | boolean>,
   ) => void;
   onRetryStep?: (runId: string, stepId: string) => void;
+  onFeedback?: (
+    message: AgentChatMessageItem,
+    rating: AgentFeedbackRating,
+  ) => Promise<void> | void;
 }
 
 /** Scrollable message viewport supporting auto-scroll, empty state, and transparent turn blocks. */
@@ -65,9 +73,21 @@ export function AgentChatViewport({
   onSelectPrompt,
   onResolveConfirmation,
   onRetryStep,
+  onFeedback,
 }: AgentChatViewportProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [showJumpButton, setShowJumpButton] = useState(false);
+  const [feedbackByMessageId, setFeedbackByMessageId] = useState<
+    Record<string, AgentFeedbackRating>
+  >({});
+
+  const handleFeedback = (
+    msg: AgentChatMessageItem,
+    rating: AgentFeedbackRating,
+  ) => {
+    setFeedbackByMessageId((prev) => ({ ...prev, [msg.id]: rating }));
+    void onFeedback?.(msg, rating);
+  };
 
   const scrollToBottom = () => {
     const el = scrollRef.current;
@@ -166,32 +186,57 @@ export function AgentChatViewport({
                       onRetryStep={onRetryStep}
                     />
                   )}
-                  <MessageContent
-                    className={
-                      isUser ? userBubbleClassName : assistantBubbleClassName
-                    }
-                  >
-                    {msg.content ? (
-                      isUser ? (
-                        <div className="dl-agent-chat__plain">
-                          {msg.content}
-                        </div>
-                      ) : (
-                        <div className="dl-agent-chat__markdown">
-                          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  {(msg.content ||
+                    (isLast && isStreaming && !msg.reasoning)) && (
+                    <MessageContent
+                      className={
+                        isUser ? userBubbleClassName : assistantBubbleClassName
+                      }
+                    >
+                      {msg.content ? (
+                        isUser ? (
+                          <div className="dl-agent-chat__plain">
                             {msg.content}
-                          </ReactMarkdown>
-                        </div>
-                      )
-                    ) : isLast && isStreaming && !msg.reasoning ? (
-                      <Shimmer className="dl-agent-chat__shimmer">
-                        {copy.thinkingLabel}
-                      </Shimmer>
-                    ) : null}
-                  </MessageContent>
+                          </div>
+                        ) : (
+                          <div className="dl-agent-chat__markdown">
+                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                              {msg.content}
+                            </ReactMarkdown>
+                          </div>
+                        )
+                      ) : (
+                        <Shimmer className="dl-agent-chat__shimmer">
+                          {copy.thinkingLabel}
+                        </Shimmer>
+                      )}
+                    </MessageContent>
+                  )}
                   {!isUser && msg.content && (
                     <>
-                      <MessageActions copyText={msg.content} />
+                      <MessageActions
+                        copyText={msg.content}
+                        data-feedback={
+                          feedbackByMessageId[msg.id] ??
+                          msg.feedback ??
+                          undefined
+                        }
+                        onThumbsUp={
+                          !(isLast && isStreaming) &&
+                          features?.showFeedback !== false &&
+                          onFeedback
+                            ? () => handleFeedback(msg, AgentFeedbackRating.UP)
+                            : undefined
+                        }
+                        onThumbsDown={
+                          !(isLast && isStreaming) &&
+                          features?.showFeedback !== false &&
+                          onFeedback
+                            ? () =>
+                                handleFeedback(msg, AgentFeedbackRating.DOWN)
+                            : undefined
+                        }
+                      />
                       {renderers?.renderMessageFooter?.(msg)}
                     </>
                   )}

@@ -5,8 +5,10 @@
  */
 
 import type { ReactNode } from "react";
+import { AlertCircle, RotateCw, X } from "lucide-react";
 import {
   Alert,
+  Button,
   PromptInput,
   Suggestion,
   SuggestionList,
@@ -28,6 +30,8 @@ export interface AgentChatComposerProps {
   onModelChange: (modelId: string) => void;
   onSubmit: (prompt: string, attachments: PromptInputAttachmentItem[]) => void;
   onStop: () => void;
+  onRetry?: () => void;
+  onDismissError?: () => void;
 }
 
 /** Bottom composer wrapping PromptInput, model switcher, follow-up suggestions, and error banner. */
@@ -43,6 +47,8 @@ export function AgentChatComposer({
   onModelChange,
   onSubmit,
   onStop,
+  onRetry,
+  onDismissError,
 }: AgentChatComposerProps) {
   const isGenerating =
     status === AgentStreamStatus.CONNECTING ||
@@ -52,8 +58,36 @@ export function AgentChatComposer({
     <div className={`dl-agent-chat__composer ${className ?? ""}`.trim()}>
       <div className="dl-agent-chat__composer-inner">
         {error && (
-          <Alert variant="destructive">
-            {error || copy.streamErrorFallback}
+          <Alert variant="destructive" className="dl-agent-chat__error-banner">
+            <div className="dl-agent-chat__error-body">
+              <AlertCircle size={15} className="dl-agent-chat__error-icon" />
+              <span className="dl-agent-chat__error-text">
+                {error || copy.streamErrorFallback}
+              </span>
+              <div className="dl-agent-chat__error-actions">
+                {onRetry && (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={onRetry}
+                  >
+                    <RotateCw size={12} /> {copy.retryLabel}
+                  </Button>
+                )}
+                {onDismissError && (
+                  <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    onClick={onDismissError}
+                    aria-label="Dismiss error"
+                  >
+                    <X size={13} />
+                  </Button>
+                )}
+              </div>
+            </div>
           </Alert>
         )}
 
