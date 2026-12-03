@@ -46,6 +46,7 @@ export function AgentChat({
   renderers,
   onPhaseChange,
   onStatusChange,
+  onFeedback,
 }: AgentChatProps) {
   const shell = useAgentShellState({
     defaultSidebarOpen,
@@ -163,6 +164,7 @@ export function AgentChat({
             void chat.resolveConfirmation(id, ok, edited)
           }
           onRetryStep={(runId, stepId) => void chat.retryStep(runId, stepId)}
+          onFeedback={onFeedback}
         />
 
         <AgentChatComposer
@@ -179,6 +181,8 @@ export function AgentChat({
             void chat.sendMessage(prompt, attachments)
           }
           onStop={chat.stopGeneration}
+          onRetry={chat.canRetry ? chat.retryLastMessage : undefined}
+          onDismissError={chat.dismissError}
         />
       </div>
 

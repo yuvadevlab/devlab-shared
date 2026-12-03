@@ -23,6 +23,7 @@ import type {
   AgentApprovalState,
   AgentChatLayout,
   AgentChatSlot,
+  AgentFeedbackRating,
   AgentMessageRole,
   AgentStreamStatus,
   AgentStreamViewMode,
@@ -118,6 +119,7 @@ export interface AgentChatMessageItem {
   cards?: AgentCard[];
   compactions?: AgentCompactionEvent[];
   usage?: AgentTurnUsage;
+  feedback?: AgentFeedbackRating | null;
   attachments?: PromptInputAttachmentItem[];
   createdAt: string;
 }
@@ -165,6 +167,8 @@ export interface AgentChatFeaturesConfig {
   showDiagnostics?: boolean;
   /** Allow toggling fullscreen focus mode from the chat header (defaults to true). */
   allowFullscreen?: boolean;
+  /** Show like/dislike feedback buttons on completed assistant turns when `onFeedback` is provided (defaults to true). */
+  showFeedback?: boolean;
 }
 
 /** Explicit transport configuration supplied by the consumer app. */
@@ -223,6 +227,11 @@ export interface UseAgentChatOptions {
   defaultModelId?: string;
   onPhaseChange?: (phase: ExecutionPhase, status: PhaseStatus) => void;
   onStatusChange?: (status: AgentStreamStatus) => void;
+  /** Callback fired when the user submits thumbs-up or thumbs-down feedback on an assistant message. */
+  onFeedback?: (
+    message: AgentChatMessageItem,
+    rating: AgentFeedbackRating,
+  ) => Promise<void> | void;
 }
 
 /** Dynamic or static starter prompt item. */
@@ -258,4 +267,9 @@ export interface AgentChatProps {
   renderers?: AgentChatRenderers;
   onPhaseChange?: (phase: ExecutionPhase, status: PhaseStatus) => void;
   onStatusChange?: (status: AgentStreamStatus) => void;
+  /** Callback fired when the user submits thumbs-up or thumbs-down feedback on an assistant message. */
+  onFeedback?: (
+    message: AgentChatMessageItem,
+    rating: AgentFeedbackRating,
+  ) => Promise<void> | void;
 }

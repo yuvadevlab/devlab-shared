@@ -7,7 +7,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { PromptInputAttachmentItem } from "@yuva-devlab/ui";
 import { AgentStreamStatus } from "./enums";
-import { reduceAssistantMessageEvent } from "./sse-parser";
 import {
   buildGatewayRequestBody,
   postAgentConfirmation,
@@ -16,13 +15,16 @@ import {
   streamAgentGateway,
 } from "./stream-client";
 import {
+  applyReconnectEvent,
   createOptimisticTurnMessages,
   dispatchAgentStreamEvent,
+  formatFriendlyStreamError,
   markConfirmationResolved,
+  removeEmptyAssistantSeed,
 } from "./use-agent-chat.helpers";
+import { useAgentThreads } from "./use-agent-threads";
 import type {
   AgentChatMessageItem,
-  AgentChatThread,
   AgentTraceLogItem,
   UseAgentChatOptions,
 } from "./types";
@@ -39,16 +41,16 @@ export function useAgentChat({
   onPhaseChange,
   onStatusChange,
 }: UseAgentChatOptions) {
-  const [threads, setThreads] = useState<AgentChatThread[]>(initialThreads);
-  const [activeThreadId, setActiveThreadId] = useState<string | undefined>(
-    initialThreads[0]?.id,
-  );
   const [messages, setMessages] =
     useState<AgentChatMessageItem[]>(initialMessages);
   const [status, setStatus] = useState<AgentStreamStatus>(
     AgentStreamStatus.IDLE,
   );
   const [error, setError] = useState<string | null>(null);
+  const [lastFailedPrompt, setLastFailedPrompt] = useState<{
+    prompt: string;
+    attachments: PromptInputAttachmentItem[];
+  } | null>(null);
   const [logs, setLogs] = useState<AgentTraceLogItem[]>([]);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [selectedModelId, setSelectedModelId] = useState<string | undefined>(
@@ -60,26 +62,39 @@ export function useAgentChat({
     onStatusChange?.(status);
   }, [onStatusChange, status]);
 
-  useEffect(() => {
-    if (!threadAdapter?.listThreads) return;
-    void threadAdapter.listThreads().then((loaded) => {
-      setThreads(loaded);
-      if (loaded[0]?.id && !activeThreadId) {
-        setActiveThreadId(loaded[0].id);
-      }
-    });
-  }, [activeThreadId, threadAdapter]);
-
-  const resolveHeaders = useCallback(
-    () => resolveTransportHeaders(transport),
-    [transport],
-  );
-
   const stopGeneration = useCallback(() => {
     abortRef.current?.abort();
     abortRef.current = null;
     setStatus(AgentStreamStatus.IDLE);
   }, []);
+
+  const resetTurnUi = useCallback(() => {
+    setLogs([]);
+    setSuggestions([]);
+    setError(null);
+    setLastFailedPrompt(null);
+  }, []);
+
+  const {
+    threads,
+    activeThreadId,
+    setActiveThreadId,
+    ensureActiveThread,
+    createThread,
+    selectThread,
+    deleteThread,
+  } = useAgentThreads({
+    threadAdapter,
+    initialThreads,
+    stopGeneration,
+    setMessages,
+    resetTurnUi,
+  });
+
+  const resolveHeaders = useCallback(
+    () => resolveTransportHeaders(transport),
+    [transport],
+  );
 
   const sendMessage = useCallback(
     async (prompt: string, attachments: PromptInputAttachmentItem[] = []) => {
@@ -90,8 +105,11 @@ export function useAgentChat({
       const controller = new AbortController();
       abortRef.current = controller;
       setError(null);
+      setLastFailedPrompt(null);
       setSuggestions([]);
       setStatus(AgentStreamStatus.CONNECTING);
+
+      const targetThreadId = ensureActiveThread(trimmed);
 
       const { userMsg, assistantSeed } = createOptimisticTurnMessages(
         trimmed,
@@ -111,7 +129,9 @@ export function useAgentChat({
           transport,
           prompt: trimmed,
           messages: historyPayload,
-          threadId: activeThreadId,
+          threadId: targetThreadId.startsWith("local-")
+            ? undefined
+            : targetThreadId,
           modelId: selectedModelId,
           attachments,
         });
@@ -145,12 +165,14 @@ export function useAgentChat({
           setStatus(AgentStreamStatus.IDLE);
           return;
         }
-        setError(err instanceof Error ? err.message : "Stream request failed");
+        setMessages((prev) => removeEmptyAssistantSeed(prev, assistantId));
+        setLastFailedPrompt({ prompt: trimmed, attachments });
+        setError(formatFriendlyStreamError(err));
         setStatus(AgentStreamStatus.ERROR);
       }
     },
     [
-      activeThreadId,
+      ensureActiveThread,
       messages,
       onPhaseChange,
       resolveHeaders,
@@ -205,48 +227,25 @@ export function useAgentChat({
         url: transport.reconnectUrl(runId, afterSeq),
         headers: await resolveHeaders(),
         signal: controller.signal,
-        onEvent: (event) =>
-          setMessages((prev) =>
-            prev.map((item) =>
-              item.runId === runId
-                ? reduceAssistantMessageEvent(item, event).message
-                : item,
-            ),
-          ),
+        onEvent: (event) => applyReconnectEvent(runId, event, setMessages),
       });
       setStatus(AgentStreamStatus.IDLE);
     },
     [resolveHeaders, transport],
   );
 
-  const createThread = useCallback(() => {
-    stopGeneration();
-    setActiveThreadId(undefined);
-    setMessages([]);
-    setLogs([]);
-    setSuggestions([]);
+  const dismissError = useCallback(() => {
     setError(null);
-  }, [stopGeneration]);
+    setLastFailedPrompt(null);
+    setStatus(AgentStreamStatus.IDLE);
+  }, []);
 
-  const selectThread = useCallback(
-    async (threadId: string) => {
-      stopGeneration();
-      setActiveThreadId(threadId);
-      setError(null);
-      if (threadAdapter?.loadThread)
-        setMessages(await threadAdapter.loadThread(threadId));
-    },
-    [stopGeneration, threadAdapter],
-  );
-
-  const deleteThread = useCallback(
-    async (threadId: string) => {
-      await threadAdapter?.deleteThread?.(threadId);
-      setThreads((prev) => prev.filter((item) => item.id !== threadId));
-      if (activeThreadId === threadId) createThread();
-    },
-    [activeThreadId, createThread, threadAdapter],
-  );
+  const retryLastMessage = useCallback(() => {
+    if (!lastFailedPrompt) return;
+    const { prompt, attachments } = lastFailedPrompt;
+    setLastFailedPrompt(null);
+    void sendMessage(prompt, attachments);
+  }, [lastFailedPrompt, sendMessage]);
 
   return {
     threads,
@@ -254,11 +253,14 @@ export function useAgentChat({
     messages,
     status,
     error,
+    canRetry: Boolean(lastFailedPrompt),
     logs,
     suggestions,
     selectedModelId,
     setSelectedModelId,
     sendMessage,
+    retryLastMessage,
+    dismissError,
     stopGeneration,
     resolveConfirmation,
     retryStep,

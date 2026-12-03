@@ -85,9 +85,10 @@ export function AgentChatTurnDetails({
 
       {showReasoning && message.reasoning && (
         <Reasoning
-          isStreaming={message.isReasoningStreaming}
+          isStreaming={isStreamingTurn && Boolean(message.isReasoningStreaming)}
           durationMs={message.reasoningDurationMs}
-          defaultOpen={Boolean(message.isReasoningStreaming)}
+          defaultOpen={false}
+          autoCollapse={false}
         >
           <ReasoningTrigger
             label={

@@ -28,6 +28,36 @@
     font-size: 12px;
   }
 
+  .dl-agent-chat__error-banner {
+    padding: 10px 12px;
+    border-radius: 10px;
+  }
+
+  .dl-agent-chat__error-body {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .dl-agent-chat__error-icon {
+    flex-shrink: 0;
+  }
+
+  .dl-agent-chat__error-text {
+    flex: 1;
+    min-width: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+
+  .dl-agent-chat__error-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
   @media (max-width: 768px) {
     .dl-agent-chat__inspector {
       position: fixed;
