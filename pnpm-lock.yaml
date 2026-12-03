@@ -217,6 +217,12 @@ importers:
       '@types/mdx':
         specifier: ^2.0.14
         version: 2.0.14
+      '@yuva-devlab/agent-protocol':
+        specifier: workspace:*
+        version: link:../../packages/agent-protocol
+      '@yuva-devlab/agent-ui':
+        specifier: workspace:*
+        version: link:../../packages/agent-ui
       '@yuva-devlab/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -266,6 +272,12 @@ importers:
 
   apps/ui-storybook:
     dependencies:
+      '@yuva-devlab/agent-protocol':
+        specifier: workspace:*
+        version: link:../../packages/agent-protocol
+      '@yuva-devlab/agent-ui':
+        specifier: workspace:*
+        version: link:../../packages/agent-ui
       '@yuva-devlab/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -409,6 +421,9 @@ importers:
         specifier: ^4.0.0
         version: 4.0.1(supports-color@8.1.1)
     devDependencies:
+      '@storybook/react':
+        specifier: ^8.6.14
+        version: 8.6.18(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(storybook@8.6.19(prettier@3.9.8)(supports-color@8.1.1))(typescript@6.0.3)
       '@types/react':
         specifier: ^19.1.0
         version: 19.2.6

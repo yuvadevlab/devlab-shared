@@ -5,15 +5,18 @@
  */
 
 import { useMemo, useState } from "react";
-import { X } from "lucide-react";
+import { Copy, X } from "lucide-react";
+import { Button } from "@yuva-devlab/ui";
 import { DEFAULT_AGENT_CHAT_COPY } from "../constants";
 import { AgentChatLayout, AgentChatSlot } from "../enums";
 import type { AgentChatProps } from "../types";
 import { useAgentChat } from "../use-agent-chat";
+import { useAgentShellState } from "../use-agent-shell-state";
 import { AgentChatComposer } from "./agent-chat-composer";
 import { AgentChatHeader } from "./agent-chat-header";
 import { AgentChatSidebar } from "./agent-chat-sidebar";
 import { AgentChatViewport } from "./agent-chat-viewport";
+import { ConversationContextInspector } from "./usage-context-inspector";
 
 /**
  * Reusable, 100% transparent Agentic Chat UI composite.
@@ -27,7 +30,13 @@ export function AgentChat({
   initialMessages,
   layout = AgentChatLayout.FULL,
   showSidebar = layout === AgentChatLayout.FULL,
+  defaultSidebarOpen = true,
+  sidebarOpen: controlledSidebarOpen,
+  onSidebarOpenChange,
+  fullscreen: controlledFullscreen,
+  onFullscreenChange,
   showTraceInspector = true,
+  features,
   starterPrompts = [],
   models = [],
   defaultModelId,
@@ -38,7 +47,13 @@ export function AgentChat({
   onPhaseChange,
   onStatusChange,
 }: AgentChatProps) {
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const shell = useAgentShellState({
+    defaultSidebarOpen,
+    controlledSidebarOpen,
+    onSidebarOpenChange,
+    controlledFullscreen,
+    onFullscreenChange,
+  });
   const [isTraceOpen, setIsTraceOpen] = useState(false);
 
   const copy = useMemo(
@@ -58,22 +73,43 @@ export function AgentChat({
 
   const activeThread = chat.threads.find((t) => t.id === chat.activeThreadId);
   const headerTitle = activeThread?.title || copy.defaultTitle;
+  const showFollowUps = features?.showFollowUps ?? true;
+  const showDiagnostics = features?.showDiagnostics ?? true;
+  const allowFullscreen = features?.allowFullscreen ?? true;
+
+  const handleCopyDiagnostics = () => {
+    if (typeof navigator === "undefined" || !navigator.clipboard) return;
+    void navigator.clipboard.writeText(
+      JSON.stringify(
+        {
+          threadId: chat.activeThreadId,
+          status: chat.status,
+          logs: chat.logs,
+          messages: chat.messages,
+        },
+        null,
+        2,
+      ),
+    );
+  };
 
   return (
     <section
       className={`dl-agent-chat ${classNames?.[AgentChatSlot.ROOT] ?? ""}`.trim()}
       data-layout={layout}
+      data-sidebar-open={shell.isSidebarOpen ? "true" : "false"}
+      data-fullscreen={shell.isFullscreen ? "true" : "false"}
       style={style}
     >
       {showSidebar && (
         <AgentChatSidebar
           threads={chat.threads}
           activeThreadId={chat.activeThreadId}
-          isOpenMobile={isMobileSidebarOpen}
+          isOpenMobile={shell.isMobileSidebarOpen}
           copy={copy}
           className={classNames?.[AgentChatSlot.SIDEBAR]}
           headerSlot={renderers?.renderSidebarHeader?.()}
-          onCloseMobile={() => setIsMobileSidebarOpen(false)}
+          onCloseMobile={() => shell.setIsMobileSidebarOpen(false)}
           onCreateThread={chat.createThread}
           onSelectThread={chat.selectThread}
           onDeleteThread={chat.deleteThread}
@@ -85,14 +121,27 @@ export function AgentChat({
           title={headerTitle}
           status={chat.status}
           showSidebarToggle={showSidebar}
-          showTraceToggle={showTraceInspector}
+          isSidebarOpen={shell.isSidebarOpen}
+          showTraceToggle={showTraceInspector && showDiagnostics}
           isTraceOpen={isTraceOpen}
+          showFullscreenToggle={allowFullscreen}
+          isFullscreen={shell.isFullscreen}
           logCount={chat.logs.length}
           copy={copy}
           className={classNames?.[AgentChatSlot.HEADER]}
           actionsSlot={renderers?.renderHeaderActions?.()}
-          onOpenSidebar={() => setIsMobileSidebarOpen(true)}
+          onToggleSidebar={shell.toggleSidebar}
+          onCreateThread={chat.createThread}
           onToggleTrace={() => setIsTraceOpen((prev) => !prev)}
+          onToggleFullscreen={shell.toggleFullscreen}
+        />
+
+        <ConversationContextInspector
+          messages={chat.messages}
+          showUsage={features?.showUsage ?? true}
+          showCost={features?.showCost ?? true}
+          showContextInspector={features?.showContextInspector ?? true}
+          copy={copy}
         />
 
         <AgentChatViewport
@@ -100,6 +149,7 @@ export function AgentChat({
           status={chat.status}
           starterPrompts={starterPrompts}
           copy={copy}
+          features={features}
           className={classNames?.[AgentChatSlot.VIEWPORT]}
           rowClassName={classNames?.[AgentChatSlot.MESSAGE_ROW]}
           userBubbleClassName={classNames?.[AgentChatSlot.BUBBLE_USER]}
@@ -109,15 +159,16 @@ export function AgentChat({
           emptyStateClassName={classNames?.[AgentChatSlot.EMPTY_STATE]}
           renderers={renderers}
           onSelectPrompt={(prompt) => void chat.sendMessage(prompt)}
-          onResolveConfirmation={(id, ok) =>
-            void chat.resolveConfirmation(id, ok)
+          onResolveConfirmation={(id, ok, edited) =>
+            void chat.resolveConfirmation(id, ok, edited)
           }
+          onRetryStep={(runId, stepId) => void chat.retryStep(runId, stepId)}
         />
 
         <AgentChatComposer
           status={chat.status}
           error={chat.error}
-          suggestions={chat.suggestions}
+          suggestions={showFollowUps ? chat.suggestions : []}
           models={models}
           selectedModelId={chat.selectedModelId}
           copy={copy}
@@ -137,13 +188,27 @@ export function AgentChat({
         >
           <div className="dl-agent-chat__inspector-head">
             <h3>{copy.traceTitle}</h3>
-            <button
-              type="button"
-              onClick={() => setIsTraceOpen(false)}
-              aria-label="Close trace"
-            >
-              <X size={15} />
-            </button>
+            <div>
+              {showDiagnostics && (
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="ghost"
+                  onClick={handleCopyDiagnostics}
+                  aria-label={copy.copyDiagnosticsLabel}
+                  title={copy.copyDiagnosticsLabel}
+                >
+                  <Copy size={13} />
+                </Button>
+              )}
+              <button
+                type="button"
+                onClick={() => setIsTraceOpen(false)}
+                aria-label="Close trace"
+              >
+                <X size={15} />
+              </button>
+            </div>
           </div>
           <div className="dl-agent-chat__inspector-body">
             {chat.logs.length === 0 ? (

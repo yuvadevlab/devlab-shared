@@ -7,6 +7,8 @@
     "build-storybook": "STORYBOOK_DISABLE_TELEMETRY=1 storybook build -o storybook-static --disable-telemetry"
   },
   "dependencies": {
+    "@yuva-devlab/agent-protocol": "workspace:*",
+    "@yuva-devlab/agent-ui": "workspace:*",
     "@yuva-devlab/tokens": "workspace:*",
     "@yuva-devlab/ui": "workspace:*",
     "lucide-react": "^0.575.0",

@@ -1,0 +1,278 @@
+/**
+ * @file packages/agent-ui/src/styles/agent-chat-timeline.css
+ * @description Execution timeline, tool execution card, approval param editor, and context meter styles.
+ */
+
+@layer dl-components {
+  .dl-agent-chat__compact-thinking {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--dl-chat-surface) 88%, transparent);
+    border: 1px solid var(--dl-chat-border);
+    width: fit-content;
+  }
+
+  .dl-agent-chat__live-tokens-row {
+    display: flex;
+    align-items: center;
+  }
+
+  .dl-agent-chat__live-tokens {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
+    background: color-mix(in oklab, var(--dl-chat-surface) 92%, transparent);
+    border: 1px solid var(--dl-chat-border);
+  }
+
+  .dl-timeline-spin {
+    animation: dl-spin 1s linear infinite;
+  }
+
+  @keyframes dl-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .dl-agent-timeline {
+    border: 1px solid var(--dl-chat-border);
+    border-radius: 10px;
+    background: color-mix(in oklab, var(--dl-chat-surface) 90%, transparent);
+    overflow: hidden;
+  }
+
+  .dl-agent-timeline__header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border: none;
+    background: transparent;
+    color: var(--foreground);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .dl-agent-timeline__header-left,
+  .dl-agent-timeline__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .dl-agent-timeline__meta {
+    color: var(--muted-foreground);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dl-agent-timeline__active-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    background: color-mix(in oklab, var(--dl-chat-accent) 14%, transparent);
+    color: var(--dl-chat-accent);
+  }
+
+  .dl-agent-timeline__list {
+    border-top: 1px solid var(--dl-chat-border);
+    padding: 8px 12px;
+    display: grid;
+    gap: 6px;
+  }
+
+  .dl-agent-timeline__item.is-nested {
+    padding-left: 18px;
+    border-left: 1px dashed var(--dl-chat-border);
+    margin-left: 6px;
+  }
+
+  .dl-agent-timeline__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dl-agent-timeline__icon[data-status="completed"] {
+    color: #10b981;
+  }
+
+  .dl-agent-timeline__icon[data-status="failed"] {
+    color: var(--destructive, #ef4444);
+  }
+
+  .dl-agent-timeline__icon[data-status="running"],
+  .dl-agent-timeline__icon[data-status="retrying"] {
+    color: var(--dl-chat-accent);
+  }
+
+  .dl-agent-timeline__icon[data-status="waiting_approval"] {
+    color: #f59e0b;
+  }
+
+  .dl-agent-timeline__row-btn {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: transparent;
+    color: var(--foreground);
+    font-size: 12px;
+    padding: 3px 0;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .dl-agent-timeline__tool-tag {
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: color-mix(in oklab, var(--muted) 65%, transparent);
+    color: var(--muted-foreground);
+  }
+
+  .dl-agent-timeline__dur {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+
+  .dl-agent-timeline__detail {
+    padding: 4px 0 4px 22px;
+    font-size: 12px;
+    color: var(--muted-foreground);
+    display: grid;
+    gap: 4px;
+  }
+
+  .dl-agent-timeline__detail p {
+    margin: 0;
+  }
+
+  .dl-agent-timeline__timestamps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+  }
+
+  .dl-agent-approval__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .dl-agent-approval__badges {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dl-agent-approval__editor {
+    display: grid;
+    gap: 8px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--dl-chat-border);
+  }
+
+  .dl-agent-approval__field {
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .dl-agent-approval__field input {
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 1px solid var(--dl-chat-border);
+    background: var(--dl-chat-bg);
+    color: var(--foreground);
+    font-size: 13px;
+  }
+
+  .dl-agent-context-bar {
+    border-bottom: 1px solid var(--dl-chat-border);
+    background: color-mix(in oklab, var(--dl-chat-surface) 75%, transparent);
+    font-size: 12px;
+  }
+
+  .dl-agent-context-bar__toggle {
+    width: 100%;
+    padding: 6px 16px;
+    border: none;
+    background: transparent;
+    color: var(--muted-foreground);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .dl-agent-context-bar__left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dl-agent-context-bar__panel {
+    padding: 10px 16px 12px;
+    border-top: 1px solid var(--dl-chat-border);
+    display: grid;
+    gap: 10px;
+  }
+
+  .dl-agent-context-bar__section {
+    display: grid;
+    gap: 6px;
+  }
+
+  .dl-agent-context-bar__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: var(--muted-foreground);
+  }
+
+  .dl-agent-context-bar__meter {
+    height: 6px;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--muted) 65%, transparent);
+    overflow: hidden;
+  }
+
+  .dl-agent-context-bar__fill {
+    height: 100%;
+    background: var(--dl-chat-accent);
+  }
+
+  .dl-agent-chat__compaction {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+}

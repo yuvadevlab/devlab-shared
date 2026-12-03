@@ -9,6 +9,17 @@ import type { PromptInputAttachmentItem } from "@yuva-devlab/ui";
 import { parseAgentSseChunk } from "./sse-parser";
 import type { AgentChatTransportConfig } from "./types";
 
+/** Resolves static or async transport headers with JSON content-type. */
+export async function resolveTransportHeaders(
+  transport: AgentChatTransportConfig,
+): Promise<Record<string, string>> {
+  const custom =
+    typeof transport.headers === "function"
+      ? await transport.headers()
+      : (transport.headers ?? {});
+  return { "Content-Type": "application/json", ...custom };
+}
+
 /** Builds the POST JSON body for a Gateway run, honoring consumer `buildBody` overrides. */
 export function buildGatewayRequestBody(params: {
   transport: AgentChatTransportConfig;
@@ -90,6 +101,7 @@ export async function postAgentConfirmation(params: {
   actionId: string;
   approved: boolean;
   threadId?: string;
+  editedParams?: Record<string, string | number | boolean>;
 }): Promise<void> {
   await fetch(params.url, {
     method: "POST",
@@ -98,6 +110,37 @@ export async function postAgentConfirmation(params: {
       actionId: params.actionId,
       approved: params.approved,
       threadId: params.threadId,
+      ...(params.editedParams ? { editedParams: params.editedParams } : {}),
     }),
   });
+}
+
+/** Reconnects to an active background run SSE stream from `afterSeq`. */
+export async function reconnectAgentStream(params: {
+  url: string;
+  headers: Record<string, string>;
+  signal: AbortSignal;
+  onEvent: (event: AgentStreamEvent) => void;
+}): Promise<void> {
+  const response = await fetch(params.url, {
+    method: "GET",
+    headers: params.headers,
+    signal: params.signal,
+  });
+  if (!response.ok || !response.body) {
+    throw new Error(`Reconnect failed (${response.status})`);
+  }
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let sseBuffer = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    sseBuffer += decoder.decode(value, { stream: true });
+    const { events, remainder } = parseAgentSseChunk(sseBuffer);
+    sseBuffer = remainder;
+    for (const event of events) {
+      params.onEvent(event);
+    }
+  }
 }
