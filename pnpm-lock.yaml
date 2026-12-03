@@ -217,6 +217,12 @@ importers:
       '@types/mdx':
         specifier: ^2.0.14
         version: 2.0.14
+      '@yuva-devlab/agent-protocol':
+        specifier: workspace:*
+        version: link:../../packages/agent-protocol
+      '@yuva-devlab/agent-ui':
+        specifier: workspace:*
+        version: link:../../packages/agent-ui
       '@yuva-devlab/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -266,6 +272,12 @@ importers:
 
   apps/ui-storybook:
     dependencies:
+      '@yuva-devlab/agent-protocol':
+        specifier: workspace:*
+        version: link:../../packages/agent-protocol
+      '@yuva-devlab/agent-ui':
+        specifier: workspace:*
+        version: link:../../packages/agent-ui
       '@yuva-devlab/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens

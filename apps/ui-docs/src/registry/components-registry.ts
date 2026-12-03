@@ -9,6 +9,7 @@ const REGISTRY: Record<
   () => Promise<{ default: React.ComponentType }>
 > = {
   accordion: () => import("@/registry/components/accordion"),
+  "agent-chat": () => import("@/registry/components/agent-chat"),
   alert: () => import("@/registry/components/alert"),
   "alert-dialog": () => import("@/registry/components/alert-dialog"),
   "aspect-ratio": () => import("@/registry/components/aspect-ratio"),

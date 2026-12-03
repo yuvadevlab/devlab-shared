@@ -2,6 +2,23 @@ import type { ComponentMeta } from "@/config/meta-types";
 
 export const AI_ELEMENTS_COMPONENTS: ComponentMeta[] = [
   {
+    name: "Agent Chat",
+    slug: "agent-chat",
+    href: "/components/agent-chat",
+    category: "AI Elements",
+    description:
+      "Full-featured agentic chat workspace with collapsible history sidebar, fullscreen focus mode, execution timeline, and configurable telemetry.",
+    keywords: [
+      "ai",
+      "chat",
+      "agent",
+      "streaming",
+      "timeline",
+      "fullscreen",
+      "tokens",
+    ],
+  },
+  {
     name: "Reasoning",
     slug: "reasoning",
     href: "/components/reasoning",

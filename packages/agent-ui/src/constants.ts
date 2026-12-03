@@ -48,6 +48,9 @@ export interface AgentChatCopy {
   scrollToBottomLabel: string;
   streamErrorFallback: string;
   retryLabel: string;
+  toggleSidebarLabel: string;
+  expandLabel: string;
+  collapseLabel: string;
 }
 
 /** Default English copy catalog for {@link AgentChat}. */
@@ -96,6 +99,9 @@ export const DEFAULT_AGENT_CHAT_COPY: AgentChatCopy = {
   scrollToBottomLabel: "Jump to latest",
   streamErrorFallback: "Unable to complete the request. Please try again.",
   retryLabel: "Retry",
+  toggleSidebarLabel: "Toggle conversation history",
+  expandLabel: "Expand to full screen",
+  collapseLabel: "Exit full screen",
 };
 
 /** Behavioral constants for {@link AgentChat}. */

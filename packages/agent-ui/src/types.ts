@@ -163,6 +163,8 @@ export interface AgentChatFeaturesConfig {
   allowParamEdit?: boolean;
   allowBackgroundRecovery?: boolean;
   showDiagnostics?: boolean;
+  /** Allow toggling fullscreen focus mode from the chat header (defaults to true). */
+  allowFullscreen?: boolean;
 }
 
 /** Explicit transport configuration supplied by the consumer app. */
@@ -235,6 +237,16 @@ export interface AgentChatProps {
   initialMessages?: AgentChatMessageItem[];
   layout?: AgentChatLayout;
   showSidebar?: boolean;
+  /** Initial desktop sidebar open state when uncontrolled (defaults to true). */
+  defaultSidebarOpen?: boolean;
+  /** Controlled desktop sidebar open state. */
+  sidebarOpen?: boolean;
+  /** Callback fired when the sidebar open state changes. */
+  onSidebarOpenChange?: (open: boolean) => void;
+  /** Controlled fullscreen focus mode state. */
+  fullscreen?: boolean;
+  /** Callback fired when fullscreen focus mode toggles. */
+  onFullscreenChange?: (open: boolean) => void;
   showTraceInspector?: boolean;
   features?: AgentChatFeaturesConfig;
   starterPrompts?: AgentStarterPrompt[];

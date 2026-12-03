@@ -11,6 +11,7 @@ import { DEFAULT_AGENT_CHAT_COPY } from "../constants";
 import { AgentChatLayout, AgentChatSlot } from "../enums";
 import type { AgentChatProps } from "../types";
 import { useAgentChat } from "../use-agent-chat";
+import { useAgentShellState } from "../use-agent-shell-state";
 import { AgentChatComposer } from "./agent-chat-composer";
 import { AgentChatHeader } from "./agent-chat-header";
 import { AgentChatSidebar } from "./agent-chat-sidebar";
@@ -29,6 +30,11 @@ export function AgentChat({
   initialMessages,
   layout = AgentChatLayout.FULL,
   showSidebar = layout === AgentChatLayout.FULL,
+  defaultSidebarOpen = true,
+  sidebarOpen: controlledSidebarOpen,
+  onSidebarOpenChange,
+  fullscreen: controlledFullscreen,
+  onFullscreenChange,
   showTraceInspector = true,
   features,
   starterPrompts = [],
@@ -41,7 +47,13 @@ export function AgentChat({
   onPhaseChange,
   onStatusChange,
 }: AgentChatProps) {
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const shell = useAgentShellState({
+    defaultSidebarOpen,
+    controlledSidebarOpen,
+    onSidebarOpenChange,
+    controlledFullscreen,
+    onFullscreenChange,
+  });
   const [isTraceOpen, setIsTraceOpen] = useState(false);
 
   const copy = useMemo(
@@ -63,6 +75,7 @@ export function AgentChat({
   const headerTitle = activeThread?.title || copy.defaultTitle;
   const showFollowUps = features?.showFollowUps ?? true;
   const showDiagnostics = features?.showDiagnostics ?? true;
+  const allowFullscreen = features?.allowFullscreen ?? true;
 
   const handleCopyDiagnostics = () => {
     if (typeof navigator === "undefined" || !navigator.clipboard) return;
@@ -84,17 +97,19 @@ export function AgentChat({
     <section
       className={`dl-agent-chat ${classNames?.[AgentChatSlot.ROOT] ?? ""}`.trim()}
       data-layout={layout}
+      data-sidebar-open={shell.isSidebarOpen ? "true" : "false"}
+      data-fullscreen={shell.isFullscreen ? "true" : "false"}
       style={style}
     >
       {showSidebar && (
         <AgentChatSidebar
           threads={chat.threads}
           activeThreadId={chat.activeThreadId}
-          isOpenMobile={isMobileSidebarOpen}
+          isOpenMobile={shell.isMobileSidebarOpen}
           copy={copy}
           className={classNames?.[AgentChatSlot.SIDEBAR]}
           headerSlot={renderers?.renderSidebarHeader?.()}
-          onCloseMobile={() => setIsMobileSidebarOpen(false)}
+          onCloseMobile={() => shell.setIsMobileSidebarOpen(false)}
           onCreateThread={chat.createThread}
           onSelectThread={chat.selectThread}
           onDeleteThread={chat.deleteThread}
@@ -106,14 +121,19 @@ export function AgentChat({
           title={headerTitle}
           status={chat.status}
           showSidebarToggle={showSidebar}
+          isSidebarOpen={shell.isSidebarOpen}
           showTraceToggle={showTraceInspector && showDiagnostics}
           isTraceOpen={isTraceOpen}
+          showFullscreenToggle={allowFullscreen}
+          isFullscreen={shell.isFullscreen}
           logCount={chat.logs.length}
           copy={copy}
           className={classNames?.[AgentChatSlot.HEADER]}
           actionsSlot={renderers?.renderHeaderActions?.()}
-          onOpenSidebar={() => setIsMobileSidebarOpen(true)}
+          onToggleSidebar={shell.toggleSidebar}
+          onCreateThread={chat.createThread}
           onToggleTrace={() => setIsTraceOpen((prev) => !prev)}
+          onToggleFullscreen={shell.toggleFullscreen}
         />
 
         <ConversationContextInspector
