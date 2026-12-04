@@ -9,6 +9,7 @@ const REGISTRY: Record<
   () => Promise<{ default: React.ComponentType }>
 > = {
   accordion: () => import("@/registry/components/accordion"),
+  "agent-chat": () => import("@/registry/components/agent-chat"),
   alert: () => import("@/registry/components/alert"),
   "alert-dialog": () => import("@/registry/components/alert-dialog"),
   "aspect-ratio": () => import("@/registry/components/aspect-ratio"),
@@ -51,6 +52,7 @@ const REGISTRY: Record<
   kbd: () => import("@/registry/components/kbd"),
   label: () => import("@/registry/components/label"),
   "legal-footer": () => import("@/registry/components/legal-footer"),
+  markdown: () => import("@/registry/components/markdown"),
   "loading-state": () => import("@/registry/components/loading-state"),
   menubar: () => import("@/registry/components/menubar"),
   message: () => import("@/registry/components/message"),

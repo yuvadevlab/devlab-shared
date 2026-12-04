@@ -2,6 +2,23 @@ import type { ComponentMeta } from "@/config/meta-types";
 
 export const AI_ELEMENTS_COMPONENTS: ComponentMeta[] = [
   {
+    name: "Agent Chat",
+    slug: "agent-chat",
+    href: "/components/agent-chat",
+    category: "AI Elements",
+    description:
+      "Full-featured agentic chat workspace with collapsible history sidebar, fullscreen focus mode, execution timeline, and configurable telemetry.",
+    keywords: [
+      "ai",
+      "chat",
+      "agent",
+      "streaming",
+      "timeline",
+      "fullscreen",
+      "tokens",
+    ],
+  },
+  {
     name: "Reasoning",
     slug: "reasoning",
     href: "/components/reasoning",
@@ -18,6 +35,15 @@ export const AI_ELEMENTS_COMPONENTS: ComponentMeta[] = [
     description:
       "Animated sweeping text highlight for live AI narration and streaming status.",
     keywords: ["shimmer", "loading", "streaming", "status", "narration"],
+  },
+  {
+    name: "Markdown",
+    slug: "markdown",
+    href: "/components/markdown",
+    category: "AI Elements",
+    description:
+      "Shared GFM Markdown renderer with built-in pre-token typing dots and a blinking streaming cursor.",
+    keywords: ["markdown", "gfm", "streaming", "cursor", "typing", "ai"],
   },
   {
     name: "Chain of Thought",

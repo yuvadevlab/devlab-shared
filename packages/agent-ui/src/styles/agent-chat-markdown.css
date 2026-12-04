@@ -1,0 +1,12 @@
+/**
+ * @file packages/agent-ui/src/styles/agent-chat-markdown.css
+ * @description Plain user text styling for chat messages (Markdown prose is provided by @yuva-devlab/ui).
+ */
+
+@layer dl-components {
+  .dl-agent-chat__plain {
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.6;
+  }
+}

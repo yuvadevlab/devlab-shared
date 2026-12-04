@@ -1,5 +1,36 @@
 # @yuva-devlab/sdk
 
+## 0.2.18
+
+### Patch Changes
+
+- @yuva-devlab/agent-core@0.3.2
+
+## 0.2.17
+
+### Patch Changes
+
+- @yuva-devlab/agent-core@0.3.1
+
+## 0.2.16
+
+### Patch Changes
+
+- @yuva-devlab/events@0.2.7
+
+## 0.2.15
+
+### Patch Changes
+
+- @yuva-devlab/events@0.2.6
+
+## 0.2.14
+
+### Patch Changes
+
+- Updated dependencies [443f1da]
+  - @yuva-devlab/agent-core@0.3.0
+
 ## 0.2.13
 
 ### Patch Changes

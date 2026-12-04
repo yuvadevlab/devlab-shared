@@ -1,0 +1,36 @@
+# @yuva-devlab/agent-ui
+
+## 2.0.0
+
+### Minor Changes
+
+- 668df9e: Add shared Markdown component with semantic callouts and streaming cursors, slash commands, @ mentions, persisted message usage metadata, and smart viewport auto-scroll.
+
+### Patch Changes
+
+- 15c528a: Keep user message bubbles compact and add like/dislike `onFeedback` support on completed assistant messages.
+- Updated dependencies [668df9e]
+  - @yuva-devlab/ui@5.1.0
+
+## 1.0.0
+
+### Minor Changes
+
+- 2db7af4: Add transparent execution timeline, HITL approval cards, configurable display modes, collapsible history sidebar, and fullscreen focus mode.
+
+### Patch Changes
+
+- b9ea6c1: Add GFM markdown rendering, `AgentApprovalState` enum, `onConfirmAction` HITL hook, and sidebar icon shrink fix.
+- Updated dependencies [2db7af4]
+  - @yuva-devlab/agent-protocol@0.4.0
+
+## 0.2.0
+
+### Minor Changes
+
+- 521a95c: Extend `@yuva-devlab/agent-protocol` with `PLAN` and `SOURCES` SSE events plus tool/usage telemetry fields, and introduce `@yuva-devlab/agent-ui` — a reusable, customizable, theme-adaptive, and responsive Agentic Chat UI composite.
+
+### Patch Changes
+
+- Updated dependencies [521a95c]
+  - @yuva-devlab/agent-protocol@0.3.0

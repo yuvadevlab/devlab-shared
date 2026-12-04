@@ -1,5 +1,22 @@
 # @yuva-devlab/ui
 
+## 5.1.0
+
+### Minor Changes
+
+- 668df9e: Add shared Markdown component with semantic callouts and streaming cursors, slash commands, @ mentions, persisted message usage metadata, and smart viewport auto-scroll.
+
+## 5.0.0
+
+### Minor Changes
+
+- e60b12a: Add `ai-studio` brand theme with compact developer typography/density tokens, wrap core component CSS (`card`, `table`, `button`, `input`, `select`, `textarea`, `label`, `search-input`) in `@layer dl-components`, and add `wrapperClassName` to `Input` / `SearchInput`.
+
+### Patch Changes
+
+- Updated dependencies [e60b12a]
+  - @yuva-devlab/tokens@2.3.0
+
 ## 4.1.1
 
 ### Patch Changes

@@ -1,0 +1,257 @@
+/**
+ * @file packages/agent-ui/src/styles/agent-chat-approval.css
+ * @description Fintech receipt & bulk-item list layout styles for ApprovalCard.
+ */
+
+@layer dl-components {
+  .dl-agent-approval-card {
+    padding: 14px 16px;
+  }
+
+  .dl-agent-approval-card .dl-confirmation__body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .dl-agent-approval-card .dl-confirmation__content {
+    flex: none;
+    width: 100%;
+  }
+
+  .dl-agent-approval-card .dl-confirmation__actions {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--dl-chat-border);
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .dl-agent-approval__edit-btn {
+    margin-right: auto;
+  }
+
+  .dl-agent-approval__receipt,
+  .dl-agent-approval__bulk {
+    margin-top: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .dl-agent-approval__hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--dl-chat-border);
+    background: color-mix(in oklab, var(--dl-chat-surface) 85%, transparent);
+  }
+
+  .dl-agent-approval__hero-amount {
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+
+  .dl-agent-approval__type-pill {
+    font-size: 10.5px;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--dl-chat-border);
+    color: var(--muted-foreground);
+  }
+
+  .dl-agent-approval__type-pill[data-tone="expense"] {
+    color: #f43f5e;
+    border-color: color-mix(in oklab, #f43f5e 35%, transparent);
+    background: color-mix(in oklab, #f43f5e 12%, transparent);
+  }
+
+  .dl-agent-approval__type-pill[data-tone="income"] {
+    color: #10b981;
+    border-color: color-mix(in oklab, #10b981 35%, transparent);
+    background: color-mix(in oklab, #10b981 12%, transparent);
+  }
+
+  .dl-agent-approval__type-pill[data-tone="transfer"] {
+    color: #3b82f6;
+    border-color: color-mix(in oklab, #3b82f6 35%, transparent);
+    background: color-mix(in oklab, #3b82f6 12%, transparent);
+  }
+
+  .dl-agent-approval__type-pill[data-tone="investment"] {
+    color: #8b5cf6;
+    border-color: color-mix(in oklab, #8b5cf6 35%, transparent);
+    background: color-mix(in oklab, #8b5cf6 12%, transparent);
+  }
+
+  .dl-agent-approval__rows {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--dl-chat-border);
+    background: color-mix(in oklab, var(--dl-chat-bg) 65%, transparent);
+  }
+
+  .dl-agent-approval__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .dl-agent-approval__row-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--dl-chat-accent);
+  }
+
+  .dl-agent-approval__row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .dl-agent-approval__row-label {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    line-height: 1.2;
+  }
+
+  .dl-agent-approval__row-value {
+    font-size: 13px;
+    font-weight: 550;
+    color: var(--foreground);
+    line-height: 1.35;
+    word-break: break-word;
+  }
+
+  .dl-agent-approval__bulk-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--dl-chat-border);
+    background: color-mix(in oklab, var(--dl-chat-surface) 85%, transparent);
+  }
+
+  .dl-agent-approval__bulk-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted-foreground);
+  }
+
+  .dl-agent-approval__bulk-total {
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground);
+  }
+
+  .dl-agent-approval__bulk-table {
+    border: 1px solid var(--dl-chat-border);
+    border-radius: 10px;
+    overflow: hidden;
+    max-height: 240px;
+    overflow-y: auto;
+    background: color-mix(in oklab, var(--dl-chat-bg) 65%, transparent);
+  }
+
+  .dl-agent-approval__bulk-row {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1.4fr) minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-bottom: 1px solid
+      color-mix(in oklab, var(--dl-chat-border) 65%, transparent);
+  }
+
+  .dl-agent-approval__bulk-row:last-child {
+    border-bottom: none;
+  }
+
+  .dl-agent-approval__bulk-index {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-size: 10.5px;
+    font-weight: 650;
+    color: var(--dl-chat-accent);
+    background: color-mix(in oklab, var(--dl-chat-accent) 14%, transparent);
+  }
+
+  .dl-agent-approval__bulk-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--foreground);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dl-agent-approval__bulk-meta {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dl-agent-approval__bulk-amount {
+    font-size: 12.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground);
+    text-align: right;
+  }
+
+  .dl-agent-approval__details-wrap {
+    margin-top: 6px;
+  }
+
+  .dl-agent-approval__details-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 0;
+    border: none;
+    background: transparent;
+    color: var(--muted-foreground);
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+
+  .dl-agent-approval__details-toggle:hover {
+    color: var(--foreground);
+  }
+
+  .dl-agent-approval__details-panel {
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: color-mix(in oklab, var(--dl-chat-bg) 50%, transparent);
+    border: 1px dashed var(--dl-chat-border);
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--muted-foreground);
+  }
+}

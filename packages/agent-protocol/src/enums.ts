@@ -94,6 +94,12 @@ export const AgentStreamEventType = {
   ACTION_UPDATED: "action_updated",
   ACTION_RESULT: "action_result",
   STATUS: "status",
+  RUN_STATUS: "run_status",
+  ACTIVITY: "activity",
+  PLAN: "plan",
+  SOURCES: "sources",
+  TOOL_RETRY: "tool_retry",
+  CONTEXT_COMPACTION: "context_compaction",
   SUGGESTIONS: "suggestions",
   USAGE: "usage",
   ERROR: "error",
@@ -115,6 +121,48 @@ export const AgentActivityStatus = {
 /** Union type of {@link AgentActivityStatus} values. */
 export type AgentActivityStatus =
   (typeof AgentActivityStatus)[keyof typeof AgentActivityStatus];
+
+/** Granular 8-state execution lifecycle for timelines, steps, and background runs. */
+export const AgentExecutionStatus = {
+  PENDING: "pending",
+  RUNNING: "running",
+  COMPLETED: "completed",
+  FAILED: "failed",
+  SKIPPED: "skipped",
+  WAITING_APPROVAL: "waiting_approval",
+  CANCELLED: "cancelled",
+  RETRYING: "retrying",
+} as const;
+
+/** Union type of {@link AgentExecutionStatus} values. */
+export type AgentExecutionStatus =
+  (typeof AgentExecutionStatus)[keyof typeof AgentExecutionStatus];
+
+/** Tool category classification for visual rendering and grouping. */
+export const AgentToolCategory = {
+  DATABASE: "database",
+  API: "api",
+  SEARCH: "search",
+  FILE: "file",
+  CALCULATION: "calculation",
+  CUSTOM: "custom",
+} as const;
+
+/** Union type of {@link AgentToolCategory} values. */
+export type AgentToolCategory =
+  (typeof AgentToolCategory)[keyof typeof AgentToolCategory];
+
+/** Risk classification for HITL approval requests. */
+export const AgentRiskLevel = {
+  LOW: "low",
+  MEDIUM: "medium",
+  HIGH: "high",
+  CRITICAL: "critical",
+} as const;
+
+/** Union type of {@link AgentRiskLevel} values. */
+export type AgentRiskLevel =
+  (typeof AgentRiskLevel)[keyof typeof AgentRiskLevel];
 
 /** Kind of activity entry in the timeline. */
 export const AgentActivityKind = {

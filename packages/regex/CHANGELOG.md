@@ -1,5 +1,17 @@
 # @yuva-devlab/regex
 
+## 0.4.1
+
+### Patch Changes
+
+- 4cdb4fe: fix(regex): remove literal SQLi and path-traversal examples from README that triggered npm Cloudflare WAF 403
+
+## 0.4.0
+
+### Minor Changes
+
+- 23db019: feat(regex): add `KEBAB_SLUG_REGEX` and `HEX_64_REGEX` shared patterns
+
 ## 0.3.0
 
 ### Minor Changes
