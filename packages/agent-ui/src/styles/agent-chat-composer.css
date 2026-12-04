@@ -58,6 +58,89 @@
     flex-shrink: 0;
   }
 
+  .dl-agent-chat__composer-shell {
+    position: relative;
+  }
+
+  .dl-agent-command-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 8px);
+    z-index: 30;
+    border-radius: var(--radius, 10px);
+    border: 1px solid var(--dl-chat-border);
+    background: var(--popover, var(--background));
+    color: var(--popover-foreground, var(--foreground));
+    box-shadow: 0 10px 28px
+      color-mix(in oklch, var(--foreground) 12%, transparent);
+    overflow: hidden;
+  }
+
+  .dl-agent-command-menu__header {
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+    border-bottom: 1px solid var(--dl-chat-border);
+  }
+
+  .dl-agent-command-menu__list {
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 4px;
+    display: grid;
+    gap: 2px;
+  }
+
+  .dl-agent-command-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font-size: 12.5px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .dl-agent-command-menu__item.is-active,
+  .dl-agent-command-menu__item:hover {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  .dl-agent-command-menu__name {
+    font-weight: 600;
+    color: var(--primary);
+    flex-shrink: 0;
+  }
+
+  .dl-agent-command-menu__desc {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    font-size: 12px;
+  }
+
+  .dl-agent-command-menu__badge {
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--muted);
+    color: var(--muted-foreground);
+    flex-shrink: 0;
+  }
+
   @media (max-width: 768px) {
     .dl-agent-chat__inspector {
       position: fixed;

@@ -4,12 +4,11 @@
  * @module @yuva-devlab/agent-ui/components
  */
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ArrowDown, Bot, Sparkles, User } from "lucide-react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import {
   Button,
+  Markdown,
   Message,
   MessageActions,
   MessageAvatar,
@@ -18,7 +17,8 @@ import {
   Suggestion,
   SuggestionList,
 } from "@yuva-devlab/ui";
-import { AGENT_CHAT_DEFAULTS, type AgentChatCopy } from "../constants";
+import { type AgentChatCopy } from "../constants";
+import { useViewportAutoScroll } from "../use-viewport-autoscroll";
 import {
   AgentFeedbackRating,
   AgentMessageRole,
@@ -75,8 +75,14 @@ export function AgentChatViewport({
   onRetryStep,
   onFeedback,
 }: AgentChatViewportProps) {
-  const scrollRef = useRef<HTMLDivElement | null>(null);
-  const [showJumpButton, setShowJumpButton] = useState(false);
+  const {
+    scrollRef,
+    showJumpButton,
+    scrollToBottom,
+    handleScroll,
+    handleWheel,
+    handleTouchMove,
+  } = useViewportAutoScroll(messages.length, messages);
   const [feedbackByMessageId, setFeedbackByMessageId] = useState<
     Record<string, AgentFeedbackRating>
   >({});
@@ -87,30 +93,6 @@ export function AgentChatViewport({
   ) => {
     setFeedbackByMessageId((prev) => ({ ...prev, [msg.id]: rating }));
     void onFeedback?.(msg, rating);
-  };
-
-  const scrollToBottom = () => {
-    const el = scrollRef.current;
-    if (!el) return;
-    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
-  };
-
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
-    if (distanceFromBottom <= AGENT_CHAT_DEFAULTS.AUTO_SCROLL_THRESHOLD_PX) {
-      el.scrollTop = el.scrollHeight;
-    }
-  }, [messages]);
-
-  const handleScroll = () => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
-    setShowJumpButton(
-      distanceFromBottom > AGENT_CHAT_DEFAULTS.AUTO_SCROLL_THRESHOLD_PX,
-    );
   };
 
   if (messages.length === 0) {
@@ -163,6 +145,8 @@ export function AgentChatViewport({
         ref={scrollRef}
         className="dl-agent-chat__viewport"
         onScroll={handleScroll}
+        onWheel={handleWheel}
+        onTouchMove={handleTouchMove}
       >
         <div className="dl-agent-chat__stream">
           {messages.map((msg, idx) => {
@@ -199,11 +183,10 @@ export function AgentChatViewport({
                             {msg.content}
                           </div>
                         ) : (
-                          <div className="dl-agent-chat__markdown">
-                            <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                              {msg.content}
-                            </ReactMarkdown>
-                          </div>
+                          <Markdown
+                            content={msg.content}
+                            streaming={isLast && isStreaming}
+                          />
                         )
                       ) : (
                         <Shimmer className="dl-agent-chat__shimmer">
