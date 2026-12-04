@@ -52,6 +52,7 @@ const REGISTRY: Record<
   kbd: () => import("@/registry/components/kbd"),
   label: () => import("@/registry/components/label"),
   "legal-footer": () => import("@/registry/components/legal-footer"),
+  markdown: () => import("@/registry/components/markdown"),
   "loading-state": () => import("@/registry/components/loading-state"),
   menubar: () => import("@/registry/components/menubar"),
   message: () => import("@/registry/components/message"),

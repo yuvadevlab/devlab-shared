@@ -88,10 +88,121 @@ export function dispatchAgentStreamEvent(params: {
       if (reduced.suggestions) params.setSuggestions(reduced.suggestions);
       if (reduced.conversationId)
         params.setActiveThreadId(reduced.conversationId);
-      if (reduced.error) params.setError(reduced.error);
+      if (reduced.error)
+        params.setError(formatFriendlyStreamError(reduced.error));
       if (reduced.awaitingApproval)
         params.setStatus(AgentStreamStatus.AWAITING_APPROVAL);
       return reduced.message;
     }),
+  );
+}
+
+const MAX_THREAD_TITLE_LENGTH = 42;
+
+/** Summarizes a user's opening prompt into a concise conversation title. */
+export function summarizeThreadTitle(prompt: string): string {
+  const normalized = prompt.replace(/\s+/g, " ").trim();
+  if (!normalized) return "New conversation";
+  if (normalized.length <= MAX_THREAD_TITLE_LENGTH) return normalized;
+  return `${normalized.slice(0, MAX_THREAD_TITLE_LENGTH - 1).trimEnd()}…`;
+}
+
+/** Converts low-level network/HTTP errors into clear, actionable user-facing copy. */
+export function formatFriendlyStreamError(error: unknown): string {
+  const raw =
+    error instanceof Error
+      ? error.message
+      : typeof error === "string"
+        ? error
+        : "";
+  const lower = raw.toLowerCase();
+
+  if (
+    !raw ||
+    lower.includes("failed to fetch") ||
+    lower.includes("networkerror") ||
+    lower.includes("load failed") ||
+    lower.includes("econnrefused")
+  ) {
+    return "Unable to reach the AI Gateway. Please make sure the gateway service is running and try again.";
+  }
+
+  if (
+    lower.includes("401") ||
+    lower.includes("403") ||
+    lower.includes("unauthorized")
+  ) {
+    return "Your session has expired or lacks permission. Please sign in again and retry.";
+  }
+
+  if (raw.trim().startsWith("{")) {
+    try {
+      const parsed = JSON.parse(raw) as {
+        message?: string;
+        error?: { message?: string } | string;
+        fieldErrors?: Record<string, string[]>;
+      };
+      if (typeof parsed.message === "string" && parsed.message)
+        return parsed.message;
+      if (typeof parsed.error === "string" && parsed.error) return parsed.error;
+      if (
+        parsed.error &&
+        typeof parsed.error === "object" &&
+        parsed.error.message
+      ) {
+        return parsed.error.message;
+      }
+      const firstFieldError = parsed.fieldErrors
+        ? Object.values(parsed.fieldErrors).flat()[0]
+        : undefined;
+      if (firstFieldError) return firstFieldError;
+    } catch {
+      // fall through to raw message
+    }
+  }
+
+  return raw;
+}
+
+/** Removes an empty optimistic assistant placeholder when a turn fails before any output. */
+export function removeEmptyAssistantSeed(
+  messages: AgentChatMessageItem[],
+  assistantId: string,
+): AgentChatMessageItem[] {
+  return messages.filter(
+    (m) =>
+      m.id !== assistantId ||
+      m.content.trim().length > 0 ||
+      Boolean(m.reasoning) ||
+      (m.toolCalls?.length ?? 0) > 0 ||
+      (m.activities?.length ?? 0) > 0,
+  );
+}
+
+/** Creates a provisional local thread entry with a summarized title for a new conversation. */
+export function createProvisionalThread(prompt: string): {
+  id: string;
+  title: string;
+  updatedAt: string;
+} {
+  return {
+    id: `local-${Date.now()}`,
+    title: summarizeThreadTitle(prompt),
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+/** Applies a replayed SSE event to the matching run message in state. */
+export function applyReconnectEvent(
+  runId: string,
+  event: AgentStreamEvent,
+  setMessages: Dispatch<SetStateAction<AgentChatMessageItem[]>>,
+): void {
+  setMessages((prev) =>
+    prev.map((item) =>
+      item.runId === runId
+        ? reduceAssistantMessageEvent(item, event).message
+        : item,
+    ),
   );
 }

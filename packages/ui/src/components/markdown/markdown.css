@@ -1,0 +1,231 @@
+/**
+ * @file components/markdown/markdown.css
+ * @description Shared GFM Markdown prose typography and streaming cursor/typing indicators.
+ */
+
+@layer dl-components {
+  .dl-markdown {
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.6;
+  }
+
+  .dl-markdown > :first-child {
+    margin-top: 0;
+  }
+
+  .dl-markdown > :last-child {
+    margin-bottom: 0;
+  }
+
+  .dl-markdown h1,
+  .dl-markdown h2,
+  .dl-markdown h3,
+  .dl-markdown h4 {
+    margin: 0.9em 0 0.4em;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  .dl-markdown h1 {
+    font-size: 1.25em;
+    margin-top: 1em;
+  }
+
+  .dl-markdown h2 {
+    font-size: 1.125em;
+  }
+
+  .dl-markdown h3,
+  .dl-markdown h4 {
+    font-size: 1.025em;
+    margin: 0.75em 0 0.35em;
+  }
+
+  .dl-markdown p,
+  .dl-markdown ul,
+  .dl-markdown ol,
+  .dl-markdown pre,
+  .dl-markdown blockquote,
+  .dl-markdown table {
+    margin: 0.65em 0;
+  }
+
+  .dl-markdown ul,
+  .dl-markdown ol {
+    padding-left: 1.35rem;
+  }
+
+  .dl-markdown ul {
+    list-style: disc;
+  }
+
+  .dl-markdown ol {
+    list-style: decimal;
+  }
+
+  .dl-markdown li + li {
+    margin-top: 0.3em;
+  }
+
+  .dl-markdown li > p {
+    margin: 0.25em 0;
+  }
+
+  .dl-markdown hr {
+    margin: 1em 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .dl-markdown code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.88em;
+    padding: 0.12em 0.36em;
+    border-radius: 5px;
+    background: color-mix(in oklab, var(--muted) 75%, transparent);
+  }
+
+  .dl-markdown pre {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: color-mix(in oklab, var(--muted) 55%, var(--card, transparent));
+    overflow-x: auto;
+  }
+
+  .dl-markdown pre code {
+    padding: 0;
+    background: transparent;
+  }
+
+  .dl-markdown blockquote {
+    padding: 0.45rem 0.75rem;
+    border-left: 3px solid var(--primary);
+    background: color-mix(in oklab, var(--primary) 6%, transparent);
+    border-radius: 0 6px 6px 0;
+    color: var(--muted-foreground);
+  }
+
+  .dl-markdown-callout {
+    --callout-accent: var(--primary);
+    color: var(--foreground);
+    border-left-color: var(--callout-accent);
+    background: color-mix(in oklab, var(--callout-accent) 9%, transparent);
+  }
+
+  .dl-markdown-callout--warning {
+    --callout-accent: var(--destructive);
+  }
+
+  .dl-markdown-callout--note,
+  .dl-markdown-callout--important {
+    --callout-accent: var(--accent-foreground, var(--primary));
+  }
+
+  .dl-markdown-callout--tip,
+  .dl-markdown-callout--success {
+    --callout-accent: var(--primary);
+  }
+
+  .dl-markdown-callout__title {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--callout-accent);
+    margin-bottom: 0.2em;
+  }
+
+  .dl-markdown table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .dl-markdown th,
+  .dl-markdown td {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+
+  .dl-markdown th {
+    background: color-mix(in oklab, var(--muted) 60%, transparent);
+    font-weight: 600;
+  }
+
+  .dl-markdown a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* ── Streaming Blinking Cursor ── */
+  .dl-markdown--streaming > :last-child::after {
+    content: "";
+    display: inline-block;
+    width: 0.45em;
+    height: 1.05em;
+    margin-left: 3px;
+    vertical-align: -0.15em;
+    border-radius: 2px;
+    background: var(--primary);
+    animation: dl-markdown-cursor-blink 0.9s steps(2, start) infinite;
+  }
+
+  /* ── Pre-Token Typing Dots ── */
+  .dl-markdown-typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 2px;
+  }
+
+  .dl-markdown-typing__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--muted-foreground);
+    animation: dl-markdown-dot-pulse 1.2s ease-in-out infinite;
+  }
+
+  .dl-markdown-typing__dot:nth-child(2) {
+    animation-delay: 0.18s;
+  }
+
+  .dl-markdown-typing__dot:nth-child(3) {
+    animation-delay: 0.36s;
+  }
+
+  @keyframes dl-markdown-cursor-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes dl-markdown-dot-pulse {
+    0%,
+    80%,
+    100% {
+      opacity: 0.3;
+      transform: scale(0.85);
+    }
+    40% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dl-markdown--streaming > :last-child::after,
+    .dl-markdown-typing__dot {
+      animation: none;
+    }
+  }
+}

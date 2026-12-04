@@ -36,6 +36,24 @@
     gap: 8px;
   }
 
+  .dl-message--user .dl-agent-chat__msg-body {
+    align-items: flex-end;
+  }
+
+  .dl-message--user .dl-message__content {
+    width: fit-content;
+    max-width: min(72ch, 82%);
+  }
+
+  .dl-message__actions[data-feedback="UP"]
+    .dl-message__action-btn[aria-label="Good response"],
+  .dl-message__actions[data-feedback="DOWN"]
+    .dl-message__action-btn[aria-label="Bad response"] {
+    color: var(--dl-chat-accent);
+    background: color-mix(in oklab, var(--dl-chat-accent) 12%, transparent);
+    border-radius: 6px;
+  }
+
   .dl-agent-chat__turn-details {
     display: flex;
     flex-direction: column;

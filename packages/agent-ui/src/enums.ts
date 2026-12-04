@@ -78,3 +78,13 @@ export const AgentStreamViewMode = {
 /** Union type of {@link AgentStreamViewMode} values. */
 export type AgentStreamViewMode =
   (typeof AgentStreamViewMode)[keyof typeof AgentStreamViewMode];
+
+/** User quality feedback rating for an assistant response. */
+export const AgentFeedbackRating = {
+  UP: "UP",
+  DOWN: "DOWN",
+} as const;
+
+/** Union type of {@link AgentFeedbackRating} values. */
+export type AgentFeedbackRating =
+  (typeof AgentFeedbackRating)[keyof typeof AgentFeedbackRating];

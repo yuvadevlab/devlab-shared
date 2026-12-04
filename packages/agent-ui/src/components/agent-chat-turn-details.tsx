@@ -17,6 +17,7 @@ import {
 } from "@yuva-devlab/ui";
 import type { AgentChatCopy } from "../constants";
 import { AgentStreamViewMode } from "../enums";
+import { formatCompactTokens, formatExactTokens } from "../formatters";
 import type {
   AgentChatFeaturesConfig,
   AgentChatMessageItem,
@@ -24,6 +25,7 @@ import type {
 } from "../types";
 import { ApprovalCard } from "./approval-card";
 import { ExecutionTimeline } from "./execution-timeline";
+import { MetricWithTooltip } from "./metric-tooltip";
 import { ToolExecutionCard } from "./tool-execution-card";
 import { TurnUsageStrip } from "./usage-context-inspector";
 
@@ -76,18 +78,22 @@ export function AgentChatTurnDetails({
         <div className="dl-agent-chat__compact-thinking">
           <Shimmer className="dl-agent-chat__shimmer">{latestActivity}</Shimmer>
           {showLiveTokens && liveTokenCount > 0 && (
-            <span className="dl-agent-chat__live-tokens">
-              ~{liveTokenCount} tok
-            </span>
+            <MetricWithTooltip
+              className="dl-agent-chat__live-tokens"
+              tooltip={`~${formatExactTokens(liveTokenCount)}`}
+            >
+              ~{formatCompactTokens(liveTokenCount)} tok
+            </MetricWithTooltip>
           )}
         </div>
       )}
 
       {showReasoning && message.reasoning && (
         <Reasoning
-          isStreaming={message.isReasoningStreaming}
+          isStreaming={isStreamingTurn && Boolean(message.isReasoningStreaming)}
           durationMs={message.reasoningDurationMs}
-          defaultOpen={Boolean(message.isReasoningStreaming)}
+          defaultOpen={false}
+          autoCollapse={false}
         >
           <ReasoningTrigger
             label={
@@ -132,15 +138,21 @@ export function AgentChatTurnDetails({
           );
         })}
 
-      {message.confirmations?.map((conf) => (
-        <ApprovalCard
-          key={conf.actionId}
-          confirmation={conf}
-          allowParamEdit={allowParamEdit}
-          copy={copy}
-          onResolve={onResolveConfirmation}
-        />
-      ))}
+      {message.confirmations?.map((conf) =>
+        renderers?.renderConfirmation ? (
+          <div key={conf.actionId}>
+            {renderers.renderConfirmation(conf, onResolveConfirmation)}
+          </div>
+        ) : (
+          <ApprovalCard
+            key={conf.actionId}
+            confirmation={conf}
+            allowParamEdit={allowParamEdit}
+            copy={copy}
+            onResolve={onResolveConfirmation}
+          />
+        ),
+      )}
 
       {message.cards?.map((card, index) => {
         const customCard = card.rendererKey
@@ -172,7 +184,8 @@ export function AgentChatTurnDetails({
         >
           <Badge variant="outline">{copy.compactionNoticeLabel}</Badge>
           <span>
-            {comp.beforeTokens} → {comp.afterTokens} tok
+            {formatCompactTokens(comp.beforeTokens)} →{" "}
+            {formatCompactTokens(comp.afterTokens)} tok
           </span>
         </div>
       ))}
@@ -196,9 +209,12 @@ export function AgentChatTurnDetails({
         showLiveTokens &&
         liveTokenCount > 0 && (
           <div className="dl-agent-chat__live-tokens-row">
-            <span className="dl-agent-chat__live-tokens">
-              ~{liveTokenCount} tok
-            </span>
+            <MetricWithTooltip
+              className="dl-agent-chat__live-tokens"
+              tooltip={`~${formatExactTokens(liveTokenCount)}`}
+            >
+              ~{formatCompactTokens(liveTokenCount)} tok
+            </MetricWithTooltip>
           </div>
         )}
 

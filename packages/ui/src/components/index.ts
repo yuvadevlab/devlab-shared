@@ -89,3 +89,4 @@ export * from "./secret-reveal-card";
 export * from "./typography";
 export * from "./layout";
 export * from "./legal-footer";
+export * from "./markdown";
