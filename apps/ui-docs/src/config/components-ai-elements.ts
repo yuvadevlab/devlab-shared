@@ -37,6 +37,15 @@ export const AI_ELEMENTS_COMPONENTS: ComponentMeta[] = [
     keywords: ["shimmer", "loading", "streaming", "status", "narration"],
   },
   {
+    name: "Markdown",
+    slug: "markdown",
+    href: "/components/markdown",
+    category: "AI Elements",
+    description:
+      "Shared GFM Markdown renderer with built-in pre-token typing dots and a blinking streaming cursor.",
+    keywords: ["markdown", "gfm", "streaming", "cursor", "typing", "ai"],
+  },
+  {
     name: "Chain of Thought",
     slug: "chain-of-thought",
     href: "/components/chain-of-thought",

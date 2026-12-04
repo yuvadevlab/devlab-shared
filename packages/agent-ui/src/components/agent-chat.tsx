@@ -5,16 +5,23 @@
  */
 
 import { useMemo, useState } from "react";
-import { Copy, X } from "lucide-react";
-import { Button, TooltipProvider } from "@yuva-devlab/ui";
+import { TooltipProvider } from "@yuva-devlab/ui";
 import { DEFAULT_AGENT_CHAT_COPY } from "../constants";
-import { AgentChatLayout, AgentChatSlot } from "../enums";
+import {
+  buildDefaultSlashCommands,
+  compactConversationMessages,
+  COMPOSER_HELP_MESSAGE,
+  DEFAULT_MENTION_ITEMS,
+  exportConversationMarkdown,
+} from "../composer-commands";
+import { AgentChatLayout, AgentChatSlot, AgentMessageRole } from "../enums";
 import type { AgentChatProps } from "../types";
 import { useAgentChat } from "../use-agent-chat";
 import { useAgentShellState } from "../use-agent-shell-state";
 import { AgentChatComposer } from "./agent-chat-composer";
 import { AgentChatHeader } from "./agent-chat-header";
 import { AgentChatSidebar } from "./agent-chat-sidebar";
+import { AgentChatTracePanel } from "./agent-chat-trace-panel";
 import { AgentChatViewport } from "./agent-chat-viewport";
 import { ConversationContextInspector } from "./usage-context-inspector";
 
@@ -40,6 +47,8 @@ export function AgentChat({
   starterPrompts = [],
   models = [],
   defaultModelId,
+  slashCommands,
+  mentions,
   copy: copyOverrides,
   classNames,
   style,
@@ -77,6 +86,41 @@ export function AgentChat({
   const showFollowUps = features?.showFollowUps ?? true;
   const showDiagnostics = features?.showDiagnostics ?? true;
   const allowFullscreen = features?.allowFullscreen ?? true;
+
+  const effectiveSlashCommands = useMemo(() => {
+    const builtIns = buildDefaultSlashCommands({
+      onCompact: () => {
+        const result = compactConversationMessages(chat.messages);
+        if (result) chat.setMessages(result.messages);
+      },
+      onNewThread: chat.createThread,
+      onClear: () => {
+        chat.setMessages([]);
+        chat.resetTurnUi();
+      },
+      onExport: () => exportConversationMarkdown(headerTitle, chat.messages),
+      onHelp: () => {
+        chat.setMessages((prev) => [
+          ...prev,
+          {
+            id: `help-${Date.now()}`,
+            role: AgentMessageRole.ASSISTANT,
+            content: COMPOSER_HELP_MESSAGE,
+            createdAt: new Date().toISOString(),
+          },
+        ]);
+      },
+    });
+    return slashCommands ? [...builtIns, ...slashCommands] : builtIns;
+  }, [chat, headerTitle, slashCommands]);
+
+  const effectiveMentions = useMemo(
+    () =>
+      mentions
+        ? [...DEFAULT_MENTION_ITEMS, ...mentions]
+        : DEFAULT_MENTION_ITEMS,
+    [mentions],
+  );
 
   const handleCopyDiagnostics = () => {
     if (typeof navigator === "undefined" || !navigator.clipboard) return;
@@ -174,6 +218,8 @@ export function AgentChat({
             suggestions={showFollowUps ? chat.suggestions : []}
             models={models}
             selectedModelId={chat.selectedModelId}
+            slashCommands={effectiveSlashCommands}
+            mentions={effectiveMentions}
             copy={copy}
             className={classNames?.[AgentChatSlot.COMPOSER]}
             footerSlot={renderers?.renderComposerFooter?.()}
@@ -188,57 +234,14 @@ export function AgentChat({
         </div>
 
         {showTraceInspector && isTraceOpen && (
-          <aside
-            className={`dl-agent-chat__inspector ${classNames?.[AgentChatSlot.INSPECTOR] ?? ""}`.trim()}
-          >
-            <div className="dl-agent-chat__inspector-head">
-              <h3>{copy.traceTitle}</h3>
-              <div>
-                {showDiagnostics && (
-                  <Button
-                    type="button"
-                    size="icon"
-                    variant="ghost"
-                    onClick={handleCopyDiagnostics}
-                    aria-label={copy.copyDiagnosticsLabel}
-                    title={copy.copyDiagnosticsLabel}
-                  >
-                    <Copy size={13} />
-                  </Button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setIsTraceOpen(false)}
-                  aria-label="Close trace"
-                >
-                  <X size={15} />
-                </button>
-              </div>
-            </div>
-            <div className="dl-agent-chat__inspector-body">
-              {chat.logs.length === 0 ? (
-                <p className="dl-agent-chat__trace-empty">{copy.traceEmpty}</p>
-              ) : (
-                chat.logs.map((entry) => (
-                  <div key={entry.id} className="dl-agent-chat__trace-item">
-                    <span className="dl-agent-chat__trace-level">
-                      {entry.level}
-                    </span>
-                    <div>
-                      <div className="dl-agent-chat__trace-msg">
-                        {entry.message}
-                      </div>
-                      {entry.detail && (
-                        <div className="dl-agent-chat__trace-detail">
-                          {entry.detail}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </aside>
+          <AgentChatTracePanel
+            logs={chat.logs}
+            copy={copy}
+            className={classNames?.[AgentChatSlot.INSPECTOR]}
+            showDiagnostics={showDiagnostics}
+            onCopyDiagnostics={handleCopyDiagnostics}
+            onClose={() => setIsTraceOpen(false)}
+          />
         )}
       </section>
     </TooltipProvider>

@@ -9,6 +9,7 @@ import type { AgentMessageRole } from "./enums";
 import type {
   AgentChatMessageItem,
   AgentChatThread,
+  AgentPersistedMessageMetadata,
   AgentThreadAdapter,
 } from "./types";
 import {
@@ -94,10 +95,15 @@ export function useAgentThreads({
   );
 
   const saveThreadMessage = useCallback(
-    async (threadId: string, role: AgentMessageRole, content: string) => {
+    async (
+      threadId: string,
+      role: AgentMessageRole,
+      content: string,
+      metadata?: AgentPersistedMessageMetadata,
+    ) => {
       if (!content.trim() || !threadAdapter?.saveMessage) return;
       try {
-        await threadAdapter.saveMessage(threadId, { role, content });
+        await threadAdapter.saveMessage(threadId, { role, content, metadata });
       } catch {
         // Non-blocking persistence failure should not disrupt live streaming
       }

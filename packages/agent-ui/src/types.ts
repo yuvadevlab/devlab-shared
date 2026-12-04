@@ -200,6 +200,16 @@ export interface AgentChatTransportConfig {
   }) => Record<string, unknown>;
 }
 
+import type { AgentMentionItem, AgentSlashCommand } from "./composer-commands";
+
+export type { AgentMentionItem, AgentSlashCommand };
+
+/** Persisted telemetry/context metadata attached to a saved thread message. */
+export interface AgentPersistedMessageMetadata {
+  usage?: AgentTurnUsage;
+  compactions?: AgentCompactionEvent[];
+}
+
 /** Optional persistence adapter if the consumer stores threads externally. */
 export interface AgentThreadAdapter {
   listThreads?: () => Promise<AgentChatThread[]>;
@@ -207,7 +217,11 @@ export interface AgentThreadAdapter {
   createThread?: (title: string) => Promise<AgentChatThread>;
   saveMessage?: (
     threadId: string,
-    message: { role: AgentMessageRole; content: string },
+    message: {
+      role: AgentMessageRole;
+      content: string;
+      metadata?: AgentPersistedMessageMetadata;
+    },
   ) => Promise<void>;
   deleteThread?: (threadId: string) => Promise<void>;
 }
@@ -274,6 +288,8 @@ export interface AgentChatProps {
   starterPrompts?: AgentStarterPrompt[];
   models?: AgentModelOption[];
   defaultModelId?: string;
+  slashCommands?: AgentSlashCommand[];
+  mentions?: AgentMentionItem[];
   copy?: Partial<AgentChatCopy>;
   classNames?: Partial<Record<AgentChatSlot, string>>;
   style?: CSSProperties;

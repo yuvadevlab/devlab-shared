@@ -22,7 +22,9 @@ import { useAgentRunActions } from "./use-agent-run-actions";
 import { useAgentThreads } from "./use-agent-threads";
 import type {
   AgentChatMessageItem,
+  AgentCompactionEvent,
   AgentTraceLogItem,
+  AgentTurnUsage,
   UseAgentChatOptions,
 } from "./types";
 
@@ -122,6 +124,8 @@ export function useAgentChat({
       setMessages((prev) => [...prev, userMsg, assistantSeed]);
 
       let assistantText = "";
+      let capturedUsage: AgentTurnUsage | undefined;
+      const capturedCompactions: AgentCompactionEvent[] = [];
       try {
         const headers = await resolveHeaders();
         const body = buildGatewayRequestBody({
@@ -145,6 +149,14 @@ export function useAgentChat({
             if (event.type === "token") assistantText += event.content;
             else if (event.type === "token_replace")
               assistantText = event.content;
+            else if (event.type === "usage") capturedUsage = { ...event };
+            else if (event.type === "context_compaction")
+              capturedCompactions.push({
+                beforeTokens: event.beforeTokens,
+                afterTokens: event.afterTokens,
+                strategy: event.strategy,
+                timestamp: event.timestamp ?? new Date().toISOString(),
+              });
             dispatchAgentStreamEvent({
               event,
               assistantId,
@@ -158,10 +170,21 @@ export function useAgentChat({
             });
           },
         });
+        const metadata =
+          capturedUsage || capturedCompactions.length > 0
+            ? {
+                usage: capturedUsage,
+                compactions:
+                  capturedCompactions.length > 0
+                    ? capturedCompactions
+                    : undefined,
+              }
+            : undefined;
         void saveThreadMessage(
           targetThreadId,
           AgentMessageRole.ASSISTANT,
           assistantText,
+          metadata,
         );
         setStatus((curr) =>
           curr === AgentStreamStatus.AWAITING_APPROVAL
@@ -216,6 +239,8 @@ export function useAgentChat({
     threads,
     activeThreadId,
     messages,
+    setMessages,
+    resetTurnUi,
     status,
     error,
     canRetry: Boolean(lastFailedPrompt),
