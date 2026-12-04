@@ -1,5 +1,17 @@
 # @yuva-devlab/agent-ui
 
+## 2.0.0
+
+### Minor Changes
+
+- 668df9e: Add shared Markdown component with semantic callouts and streaming cursors, slash commands, @ mentions, persisted message usage metadata, and smart viewport auto-scroll.
+
+### Patch Changes
+
+- 15c528a: Keep user message bubbles compact and add like/dislike `onFeedback` support on completed assistant messages.
+- Updated dependencies [668df9e]
+  - @yuva-devlab/ui@5.1.0
+
 ## 1.0.0
 
 ### Minor Changes

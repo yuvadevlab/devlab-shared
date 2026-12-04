@@ -1,5 +1,11 @@
 # @yuva-devlab/ui
 
+## 5.1.0
+
+### Minor Changes
+
+- 668df9e: Add shared Markdown component with semantic callouts and streaming cursors, slash commands, @ mentions, persisted message usage metadata, and smart viewport auto-scroll.
+
 ## 5.0.0
 
 ### Minor Changes
