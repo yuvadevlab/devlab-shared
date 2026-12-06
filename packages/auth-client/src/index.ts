@@ -10,4 +10,5 @@ export * from "./constants";
 export * from "./hooks";
 export * from "./jwt";
 export * from "./provider";
+export * from "./rbac";
 export * from "./types";

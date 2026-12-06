@@ -153,6 +153,26 @@ app.use(
 
 ---
 
+## RBAC & Tenant Isolation Helpers
+
+`@yuva-devlab/auth-server` exports canonical RBAC enums (`DevLabAuthRole`), metadata keys (`DEVLAB_IS_PUBLIC_KEY`, `DEVLAB_ROLES_KEY`), and tenant-isolation helpers (`isPlatformAdminUser`, `extractAuthTenantId`, `hasTenantAccess`):
+
+```typescript
+import {
+  DevLabAuthRole,
+  extractAuthRoles,
+  hasTenantAccess,
+  isPlatformAdminUser,
+  type DevLabRequestUser,
+} from "@yuva-devlab/auth-server";
+
+// Inside a NestJS RolesGuard or Express middleware:
+const isAdmin = isPlatformAdminUser(req.user); // true for super_admin, admin, or M2M key
+const canRead = hasTenantAccess(req.user, resource.tenantId);
+```
+
+---
+
 ## Author & Attribution
 
 - **Author**: Yuva DevLab (`yuva.devlab@gmail.com`)
