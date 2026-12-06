@@ -16,6 +16,44 @@ export enum AuthQueryParamKey {
   TOKEN = "token",
   /** Alternative OAuth access token parameter */
   ACCESS_TOKEN = "access_token",
+  /** Auth error code query parameter */
+  ERROR = "error",
+  /** Auth prompt behavior query parameter */
+  PROMPT = "prompt",
+}
+
+/**
+ * Standard authentication error codes exchanged during SSO redirects.
+ */
+export enum AuthErrorCode {
+  /** Session or JWT has expired and requires re-authentication */
+  SESSION_EXPIRED = "session_expired",
+}
+
+/**
+ * Standard authentication prompt directives for the Portal login screen.
+ */
+export enum AuthPrompt {
+  /** Force interactive login prompt */
+  LOGIN = "login",
+}
+
+/**
+ * Canonical DevLab ecosystem RBAC roles matching DevLab Portal's UserRole enum.
+ */
+export enum DevLabUserRole {
+  /** Ecosystem-wide super administrator */
+  SUPER_ADMIN = "super_admin",
+  /** Organization/platform administrator */
+  ADMIN = "admin",
+  /** Application builder / developer */
+  DEVELOPER = "developer",
+  /** Operations / runtime operator */
+  OPERATOR = "operator",
+  /** Read-only auditor / viewer */
+  READ_ONLY = "read_only",
+  /** Standard workspace member */
+  MEMBER = "member",
 }
 
 /**

@@ -213,6 +213,85 @@ export function TopNavbar() {
 
 ---
 
+## Framework Integration Guides (Next.js, React SPA, TanStack Router)
+
+### 1. Next.js Edge Middleware (`@yuva-devlab/auth-client/next`)
+
+Replace boilerplate `middleware.ts` files with `createDevLabMiddleware`:
+
+```ts
+// src/middleware.ts
+import { NextResponse } from "next/server";
+import { createDevLabMiddleware } from "@yuva-devlab/auth-client/next";
+
+export const middleware = createDevLabMiddleware({
+  appId: "ai-studio",
+  portalWebUrl:
+    process.env.NEXT_PUBLIC_DEVLAB_PORTAL_WEB_URL ||
+    "https://portal.yuvadevlab.com",
+  nextResponse: NextResponse,
+  publicRoutes: [
+    "/",
+    "/features",
+    "/about",
+    "/privacy-policy",
+    "/terms-of-service",
+  ],
+  publicRoutePrefixes: ["/blog/"],
+});
+```
+
+### 2. TanStack Router (`beforeLoad`) & React Router (`loader`)
+
+Use `ensureRouteAuthenticated` in protected route `beforeLoad` hooks so public marketing routes stay accessible while protected routes redirect to Portal SSO:
+
+```ts
+import { ensureRouteAuthenticated } from "@yuva-devlab/auth-client";
+
+export const Route = createFileRoute("/_console")({
+  beforeLoad: () => {
+    ensureRouteAuthenticated({
+      appId: "orchestr-ai",
+      portalWebUrl: import.meta.env.VITE_PORTAL_WEB_URL,
+      publicRoutes: ["/"],
+    });
+  },
+});
+```
+
+### 3. Safe `401 Unauthorized` API Redirects (All Frameworks)
+
+Use `handleUnauthorizedRedirect` inside your API client so a `401` on a public marketing/SEO page never kicks visitors to login:
+
+```ts
+import { handleUnauthorizedRedirect } from "@yuva-devlab/auth-client";
+
+if (response.status === 401) {
+  handleUnauthorizedRedirect({
+    appId: "ai-studio",
+    portalWebUrl: portalUrl,
+    publicRoutes: ["/", "/features", "/about"],
+  });
+}
+```
+
+### 4. RBAC Helpers (`isPlatformAdmin`, `canManageWorkspaceResources`)
+
+```ts
+import {
+  DevLabUserRole,
+  isPlatformAdmin,
+  canManageWorkspaceResources,
+  useDevLabAuth,
+} from "@yuva-devlab/auth-client";
+
+const { user } = useDevLabAuth();
+const showAdminProviders = isPlatformAdmin(user); // super_admin | admin
+const canEditApps = canManageWorkspaceResources(user); // super_admin | admin | developer | operator
+```
+
+---
+
 ## Kill-Switch & Maintenance Mode
 
 When an application is deactivated via the DevLab Portal kill-switch, `<AppUnavailableScreen />` automatically renders an enterprise maintenance view adhering to DevLab design tokens:

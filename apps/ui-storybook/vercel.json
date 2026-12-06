@@ -4,6 +4,7 @@
   "buildCommand": "pnpm --filter @yuva-devlab/ui-storybook^... build && pnpm --filter @yuva-devlab/ui-storybook build-storybook",
   "outputDirectory": "storybook-static",
   "installCommand": "pnpm install",
+  "ignoreCommand": "git log -1 --pretty=%B | grep -qiE \"(sync/main-to-dev|reverse merge|merge main into dev|chore\\(sync\\))\" && exit 0 || exit 1",
   "headers": [
     {
       "source": "/favicon.svg",
