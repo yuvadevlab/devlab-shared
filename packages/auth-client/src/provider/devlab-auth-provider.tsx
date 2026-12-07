@@ -5,8 +5,11 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import { AccessDeniedScreen } from "@/components/access-denied-screen";
 import { AppUnavailableScreen } from "@/components/app-unavailable-screen";
+import { hasAppAccess, isPublicRoute } from "@/rbac/rbac";
 import {
+  AuthPrompt,
   AuthQueryParamKey,
   AuthStorageKey,
   DEFAULT_PORTAL_API_URL,
@@ -22,9 +25,10 @@ import {
 } from "@/types";
 import { DevLabAuthContext } from "./auth-context";
 import {
-  parseJwtPayload,
+  buildAuthUserFromJwt,
   persistSession,
   purgeSession,
+  readStoredSession,
   redirectToPortalLogin,
 } from "./auth-helpers";
 
@@ -37,6 +41,11 @@ export { redirectToPortalLogin } from "./auth-helpers";
 export const DevLabAuthProvider: React.FC<DevLabAuthProviderProps> = ({
   clientId,
   appId,
+  appName,
+  appAliases,
+  enforceAppAccess = false,
+  publicRoutes = [],
+  publicRoutePrefixes = [],
   authUrl,
   gatewayUrl,
   portalUrl,
@@ -110,33 +119,8 @@ export const DevLabAuthProvider: React.FC<DevLabAuthProviderProps> = ({
           params.get(AuthQueryParamKey.ACCESS_TOKEN);
 
         if (urlToken) {
-          const payload = parseJwtPayload(urlToken);
-          if (payload && payload.sub) {
-            const parsedUser: AuthUser = {
-              id: String(payload.sub),
-              email:
-                typeof payload.email === "string" ? payload.email : undefined,
-              name: typeof payload.name === "string" ? payload.name : undefined,
-              roles: Array.isArray(payload.roles)
-                ? (payload.roles as string[])
-                : typeof payload.role === "string"
-                  ? [payload.role]
-                  : [],
-              tenantId:
-                typeof payload.tenant_id === "string"
-                  ? payload.tenant_id
-                  : typeof payload.tenantId === "string"
-                    ? payload.tenantId
-                    : undefined,
-              tenantSlug:
-                typeof payload.tenant_slug === "string"
-                  ? payload.tenant_slug
-                  : undefined,
-              tenantName:
-                typeof payload.tenant_name === "string"
-                  ? payload.tenant_name
-                  : undefined,
-            };
+          const parsedUser = buildAuthUserFromJwt(urlToken);
+          if (parsedUser) {
             login(urlToken, parsedUser);
 
             params.delete(AuthQueryParamKey.TOKEN);
@@ -152,13 +136,10 @@ export const DevLabAuthProvider: React.FC<DevLabAuthProviderProps> = ({
           }
         }
 
-        const storedToken =
-          localStorage.getItem(AuthStorageKey.TOKEN) ||
-          localStorage.getItem(AuthStorageKey.ACCESS_TOKEN_LEGACY);
-        const storedUser = localStorage.getItem(AuthStorageKey.USER);
-        if (storedToken && storedUser) {
-          setToken(storedToken);
-          setUser(JSON.parse(storedUser) as AuthUser);
+        const stored = readStoredSession();
+        if (stored) {
+          setToken(stored.token);
+          setUser(stored.user);
         }
       }
     } catch {
@@ -175,13 +156,10 @@ export const DevLabAuthProvider: React.FC<DevLabAuthProviderProps> = ({
           setToken(null);
           setUser(null);
         } else {
-          const storedToken =
-            localStorage.getItem(AuthStorageKey.TOKEN) ||
-            localStorage.getItem(AuthStorageKey.ACCESS_TOKEN_LEGACY);
-          const storedUser = localStorage.getItem(AuthStorageKey.USER);
-          if (storedToken && storedUser) {
-            setToken(storedToken);
-            setUser(JSON.parse(storedUser) as AuthUser);
+          const stored = readStoredSession();
+          if (stored) {
+            setToken(stored.token);
+            setUser(stored.user);
           }
         }
       }
@@ -227,6 +205,39 @@ export const DevLabAuthProvider: React.FC<DevLabAuthProviderProps> = ({
     if (customUnavailableScreen) return <>{customUnavailableScreen}</>;
     return (
       <AppUnavailableScreen status={appStatus} onRetry={refreshAppStatus} />
+    );
+  }
+
+  const currentPath =
+    typeof window !== "undefined" ? window.location.pathname : "/";
+  const isProtectedRoute = !isPublicRoute(
+    currentPath,
+    publicRoutes,
+    publicRoutePrefixes,
+  );
+  const acceptedApps = [effectiveClientId, ...(appAliases ?? [])].filter(
+    Boolean,
+  );
+  if (
+    enforceAppAccess &&
+    !isLoading &&
+    user &&
+    acceptedApps.length > 0 &&
+    isProtectedRoute &&
+    !hasAppAccess(user, acceptedApps)
+  ) {
+    return (
+      <AccessDeniedScreen
+        appName={appName}
+        userEmail={user.email}
+        portalUrl={effectiveAuthUrl}
+        onSwitchAccount={() => {
+          logout();
+          redirectToPortalLogin(effectiveClientId, effectiveAuthUrl, {
+            prompt: AuthPrompt.LOGIN,
+          });
+        }}
+      />
     );
   }
 

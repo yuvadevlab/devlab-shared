@@ -4,6 +4,7 @@
  * @module @yuva-devlab/auth-client
  */
 
+export * from "./access-denied-screen";
 export * from "./app-unavailable-screen";
 export * from "./user-button";
 export * from "./auth-card";

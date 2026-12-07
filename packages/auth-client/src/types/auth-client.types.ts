@@ -30,6 +30,8 @@ export interface AuthUser {
   readonly name?: string;
   /** Granted role slugs */
   readonly roles: readonly string[];
+  /** Authorized application IDs (`*` for wildcard access) */
+  readonly apps?: readonly string[];
   /** Tenant isolation partition ID */
   readonly tenantId?: string;
   /** Tenant human-readable slug identifier */
@@ -84,6 +86,16 @@ export interface DevLabAuthProviderProps {
   readonly clientId?: string;
   /** Application identifier (alias for clientId) */
   readonly appId?: string;
+  /** Human-readable application name shown on error screens */
+  readonly appName?: string;
+  /** Additional application ID aliases accepted in `claims.apps` */
+  readonly appAliases?: readonly string[];
+  /** When true, enforces `claims.apps` entitlement across non-public routes for all React/Next/TanStack apps */
+  readonly enforceAppAccess?: boolean;
+  /** Exact public route paths exempt from `enforceAppAccess` */
+  readonly publicRoutes?: readonly string[];
+  /** Public route prefixes exempt from `enforceAppAccess` */
+  readonly publicRoutePrefixes?: readonly string[];
   /** Base URL of the central identity / authentication provider */
   readonly authUrl?: string;
   /** Optional gateway base URL for fetching app status */

@@ -104,6 +104,8 @@ export interface ApiKeyValidationResult {
   readonly appId?: string;
   /** Target application display name */
   readonly appName?: string;
+  /** Tenant ID owning the target application */
+  readonly tenantId?: string | null;
   /** Scopes and permissions granted to this key */
   readonly scopes?: readonly string[];
   /** Allowed requests per minute limit */
