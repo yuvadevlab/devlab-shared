@@ -214,4 +214,22 @@ export const GENERAL_LAYOUT_NAV_COMPONENTS: ComponentMeta[] = [
       "Segmented content switcher organizing views within a single container.",
     keywords: ["tab", "switch", "segment", "view"],
   },
+  {
+    name: "Show",
+    slug: "show",
+    href: "/components/show",
+    category: "Layout",
+    description:
+      "Declarative conditional rendering primitive that replaces inline JSX ternaries.",
+    keywords: ["conditional", "show", "ternary", "if", "toggle"],
+  },
+  {
+    name: "Read-Only Boundary",
+    slug: "read-only-boundary",
+    href: "/components/read-only-boundary",
+    category: "Layout",
+    description:
+      "Declarative write-mode boundary using a native disabled fieldset and optional status banner.",
+    keywords: ["readonly", "disabled", "fieldset", "form", "rbac"],
+  },
 ];

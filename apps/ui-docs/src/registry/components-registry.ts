@@ -72,7 +72,10 @@ const REGISTRY: Record<
   "prompt-input": () => import("@/registry/components/prompt-input"),
   queue: () => import("@/registry/components/queue"),
   reasoning: () => import("@/registry/components/reasoning"),
+  "permission-gate": () => import("@/registry/components/permission-gate"),
   "radio-group": () => import("@/registry/components/radio-group"),
+  "read-only-boundary": () =>
+    import("@/registry/components/read-only-boundary"),
   resizable: () => import("@/registry/components/resizable"),
   "scroll-area": () => import("@/registry/components/scroll-area"),
   "search-input": () => import("@/registry/components/search-input"),
@@ -83,6 +86,7 @@ const REGISTRY: Record<
   separator: () => import("@/registry/components/separator"),
   sheet: () => import("@/registry/components/sheet"),
   shimmer: () => import("@/registry/components/shimmer"),
+  show: () => import("@/registry/components/show"),
   sidebar: () => import("@/registry/components/sidebar"),
   skeleton: () => import("@/registry/components/skeleton"),
   slider: () => import("@/registry/components/slider"),
