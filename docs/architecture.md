@@ -6,7 +6,7 @@
 
 ### 1.1 Executive Product Summary
 
-**DevLab Shared** (`@yuva-devlab/*`) is the foundational architectural backbone and shared design system powering the entire DevLab multi-repo ecosystem (`orchestrai`, `finai`, `devlab-portal`, `devlab-guard`, `devlab-logs`, `incidentai`).
+**DevLab Shared** (`@yuva-devlab/*`) is the foundational architectural backbone and shared design system powering the deployed DevLab multi-repo ecosystem ([DevLab Portal](https://github.com/yuvadevlab/devlab-portal), [DevLab AI Studio](https://github.com/yuvadevlab/devlab-ai-studio), and [FinAI](https://github.com/yuvadevlab/fin-ai)).
 
 In enterprise microservice and multi-agent platforms, code duplication, inconsistent UI paradigms, fragmented error hierarchies, divergent logging formats, and bespoke authentication guards quickly lead to platform fragility and maintenance overhead. DevLab Shared solves this by centralizing:
 
@@ -17,12 +17,12 @@ In enterprise microservice and multi-agent platforms, code duplication, inconsis
 
 ### 1.2 Target Personas & Primary Use Cases
 
-| Persona                                    | Operational Context                                                         | Primary Pain Points Addressed                                                                                                           |
-| :----------------------------------------- | :-------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
-| **Frontend Engineer**                      | Building user interfaces in OrchestrAI Console, FinAI Web, or DevLab Portal | Eliminates UI drift and CSS conflicts; provides accessible, dark-mode native components with zero styling boilerplate.                  |
-| **Backend & Distributed Systems Engineer** | Developing Fastify/NestJS APIs, BullMQ workers, and background daemons      | Provides unified structured logging, standard error codes, resilient retry/circuit breaker policies, and instant JWT validation.        |
-| **AI / Machine Learning Engineer**         | Integrating LLM providers and building agent workflows                      | Provides unified multi-provider abstractions, embeddings-based semantic caching, and token usage tracking across all services.          |
-| **Platform Maintainer & DevOps**           | Enforcing ecosystem-wide code quality and consistency                       | Provides centralized ESLint, Prettier, and TypeScript configurations, automated Changeset releases, and zero-leak credential redaction. |
+| Persona                                    | Operational Context                                                    | Primary Pain Points Addressed                                                                                                           |
+| :----------------------------------------- | :--------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| **Frontend Engineer**                      | Building user interfaces in DevLab Portal, AI Studio, or FinAI Web     | Eliminates UI drift and CSS conflicts; provides accessible, dark-mode native components with zero styling boilerplate.                  |
+| **Backend & Distributed Systems Engineer** | Developing Fastify/NestJS APIs, BullMQ workers, and background daemons | Provides unified structured logging, standard error codes, resilient retry/circuit breaker policies, and instant JWT validation.        |
+| **AI / Machine Learning Engineer**         | Integrating LLM providers and building agent workflows                 | Provides unified multi-provider abstractions, embeddings-based semantic caching, and token usage tracking across all services.          |
+| **Platform Maintainer & DevOps**           | Enforcing ecosystem-wide code quality and consistency                  | Provides centralized ESLint, Prettier, and TypeScript configurations, automated Changeset releases, and zero-leak credential redaction. |
 
 ---
 
@@ -32,7 +32,7 @@ In enterprise microservice and multi-agent platforms, code duplication, inconsis
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                               DEVLAB SHARED ARCHITECTURAL LAYERS                                       │
 └────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-                  [Apps: UI Docs Showcase (:3006) | Storybook (:6006)]
+                  [Apps: UI Docs Showcase (:3030) | Storybook (:6005)]
                                      │
     ┌────────────────────────────────┼────────────────────────────────┬──────────────────────────┐
     ▼                                ▼                                ▼                          ▼
@@ -45,7 +45,9 @@ In enterprise microservice and multi-agent platforms, code duplication, inconsis
 
 ### 2.1 Application Layer Breakdown
 
-#### 1. UI Documentation Showcase (`apps/ui-docs` — Port `3006`)
+#### 1. UI Documentation Showcase (`apps/ui-docs` — Port `3030`)
+
+- **Live URLs:** https://ui-docs-dev-yuvadevlab.vercel.app (Dev) · https://ui-docs-yuvadevlab.vercel.app (Prod)
 
 - **Technology Stack**: Next.js 15, React 19, Pure Platform CSS (W3C Cascade Layers), `@yuva-devlab/ui`.
 - **Purpose**: Live interactive documentation portal showcasing all UI components, tokens, accessibility guidelines, and code snippets.
@@ -54,7 +56,9 @@ In enterprise microservice and multi-agent platforms, code duplication, inconsis
   - **Color Palette & Token Inspector**: Displays semantic color tokens, typography scales, spacing grids, and elevation shadows.
   - **Code Export & Snippets**: One-click copying of JSX snippets for seamless integration into consumer apps.
 
-#### 2. Storybook Showcase (`apps/ui-storybook` — Port `6006`)
+#### 2. Storybook Showcase (`apps/ui-storybook` — Port `6005`)
+
+- **Live URLs:** https://ui-storybook-dev-yuvadevlab.vercel.app (Dev) · https://ui-storybook-yuvadevlab.vercel.app (Prod)
 
 - **Technology Stack**: Storybook v8, Vite, React 19.
 - **Purpose**: Isolated component testing and visual regression environment.
@@ -134,33 +138,24 @@ In enterprise microservice and multi-agent platforms, code duplication, inconsis
 
 ```mermaid
 graph TD
-    Shared["@yuva-devlab/shared (devlab-shared)"]
+    Shared["@yuva-devlab/* (devlab-shared)"]
 
     Portal["devlab-portal (:3000, :4000)"]
-    FinAI["finai (:3001, :4001)"]
-    OrchestrAI["orchestrai (:3002, :4002)"]
-    Logs["devlab-logs (:3003, :4003)"]
-    Guard["devlab-guard (:8000)"]
-    IncidentAI["incidentai (:8001)"]
+    FinAI["fin-ai (:3001, :4001)"]
+    AIStudio["devlab-ai-studio (:3002, :4002, :8002)"]
 
-    Shared -->|"UI, Resilience, Semantic Cache"| OrchestrAI
-    Shared -->|"UI, Logger, Errors, Resilience"| FinAI
-    Shared -->|"UI, Auth Server, Auth React, Billing"| Portal
-    Shared -->|"Centralized Regex, Error Models"| Guard
-    Shared -->|"Logger, Structured Spans, Types"| Logs
-    Shared -->|"Errors, Resilience, Outbox"| IncidentAI
+    Shared -->|"UI, Auth Client, Auth Server, Logger"| Portal
+    Shared -->|"UI, Auth Client, Auth Server, Agent UI"| FinAI
+    Shared -->|"UI, Auth Client, Auth Server, Logger"| AIStudio
 ```
 
 ### 3.1 Inter-Repository Consumption Matrix
 
-| Ecosystem Consumer  | Imported Packages                                                                                  | Purpose & Operational Behavior                                                                                            |
-| :------------------ | :------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------ |
-| **`orchestrai`**    | `@yuva-devlab/ui`, `@yuva-devlab/semantic-cache`, `@yuva-devlab/resilience`, `@yuva-devlab/tokens` | Powers Operator Studio UI; executes sub-1ms semantic cache lookups; applies circuit breakers to LLM provider calls.       |
-| **`finai`**         | `@yuva-devlab/ui`, `@yuva-devlab/logger`, `@yuva-devlab/errors`, `@yuva-devlab/tokens`             | Renders financial dashboard widgets; writes structured audit logs for banking transactions; formats standard error codes. |
-| **`devlab-portal`** | `@yuva-devlab/ui`, `@yuva-devlab/auth-server`, `@yuva-devlab/auth-client`, `@yuva-devlab/billing`  | Powers admin console; verifies API keys via Redis; manages tenant subscription tiers and token quotas.                    |
-| **`devlab-guard`**  | `@yuva-devlab/regex`, `@yuva-devlab/errors`                                                        | Enforces shared regex patterns during static analysis; reports compliance errors.                                         |
-| **`devlab-logs`**   | `@yuva-devlab/logger`, `@yuva-devlab/tokens`                                                       | Standardizes telemetry envelopes across Go and Node.js ingestion pipelines.                                               |
-| **`incidentai`**    | `@yuva-devlab/errors`, `@yuva-devlab/resilience`, `@yuva-devlab/events`                            | Implements retry loops for sandbox reproductions; standardizes postmortem incident error structures.                      |
+| Ecosystem Consumer     | Imported Packages                                                                                                                     | Purpose & Operational Behavior                                                             |
+| :--------------------- | :------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------- |
+| **`devlab-portal`**    | `@yuva-devlab/ui`, `@yuva-devlab/tokens`, `@yuva-devlab/auth-client`, `@yuva-devlab/logger`                                           | Powers the central SSO console, app/IAM registry, and RS256/JWKS API.                      |
+| **`devlab-ai-studio`** | `@yuva-devlab/auth-client`, `@yuva-devlab/auth-server`, `@yuva-devlab/logger`, `@yuva-devlab/tokens`                                  | Secures Control Plane (`:4002`) & AI Gateway (`:8002`) via Portal JWKS + M2M `dlk_*` keys. |
+| **`fin-ai`**           | `@yuva-devlab/auth-client`, `@yuva-devlab/auth-server`, `@yuva-devlab/agent-ui`, `@yuva-devlab/agent-protocol`, `@yuva-devlab/tokens` | Powers personal finance UI, Portal SSO login, and streaming AI advisor chat.               |
 
 ---
 

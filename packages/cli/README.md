@@ -26,12 +26,12 @@ The CLI enforces the standard mathematical port formula across all DevLab reposi
 
 $$\text{Production Port} = \text{Development Port} + 10$$
 
-| Tier               | Dev Port Range  | Prod Port Range |             Formula             | Examples                                                                                                  |
-| :----------------- | :-------------: | :-------------: | :-----------------------------: | :-------------------------------------------------------------------------------------------------------- |
-| **Web Frontends**  | `3000` – `3009` | `3010` – `3019` | $3000 + N \rightarrow 3010 + N$ | `3000` (Portal), `3001` (FinAI), `3002` (Orchestrai), `3003` (Logs), `3004` (KnowledgeAI)                 |
-| **Backend APIs**   | `4000` – `4009` | `4010` – `4019` | $4000 + N \rightarrow 4010 + N$ | `4000` (Portal API), `4001` (FinAI API), `4002` (Gateway), `4003` (Logs Ingest), `4004` (KnowledgeAI API) |
-| **Dedicated APIs** | `8000` – `8009` | `8010` – `8019` | $8000 + N \rightarrow 8010 + N$ | `8000` (DevLab Guard), `8001` (IncidentAI)                                                                |
-| **Infrastructure** |   Fixed Ports   |   Fixed Ports   |         Direct Binding          | `5432` (PostgreSQL), `6379` (Redis), `19092` (Redpanda), `11434` (Ollama)                                 |
+| Tier               | Dev Port Range  | Prod Port Range |    Formula     | Deployed Services                                                                         |
+| :----------------- | :-------------: | :-------------: | :------------: | :---------------------------------------------------------------------------------------- |
+| **Web Frontends**  | `3000` – `3030` |  Vercel HTTPS   |       —        | `3000` (Portal), `3001` (FinAI), `3002` (AI Studio), `3030` (UI Docs), `6005` (Storybook) |
+| **Backend APIs**   | `4000` – `4009` | Cloud Run HTTPS |       —        | `4000` (Portal API), `4001` (FinAI API), `4002` (AI Studio API)                           |
+| **AI Gateways**    | `8000` – `8009` | Cloud Run HTTPS |       —        | `8002` (AI Studio Gateway)                                                                |
+| **Infrastructure** |   Fixed Ports   |  Managed Cloud  | Direct Binding | `5432` (PostgreSQL / Neon), `6379` (Redis / Upstash), `11434` (Ollama)                    |
 
 ---
 

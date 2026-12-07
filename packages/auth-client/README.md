@@ -251,7 +251,7 @@ import { ensureRouteAuthenticated } from "@yuva-devlab/auth-client";
 export const Route = createFileRoute("/_console")({
   beforeLoad: () => {
     ensureRouteAuthenticated({
-      appId: "orchestr-ai",
+      appId: "ai-studio",
       portalWebUrl: import.meta.env.VITE_PORTAL_WEB_URL,
       publicRoutes: ["/"],
     });

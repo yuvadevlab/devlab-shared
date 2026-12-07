@@ -5,9 +5,9 @@ Enterprise-grade authentication SDK and FastAPI security guards for the Yuva Dev
 ## Features
 
 - **Strict Typing:** 100% type-annotated with `py.typed` marker (PEP 561) and strict mypy compliance.
-- **RS256 JWKS Verification:** Validates DevLab Portal SSO tokens without network overhead using local in-memory public key caching.
-- **M2M API Key Validation:** Authenticates machine-to-machine callers (`dlk_...`) via DevLab Portal API with local TTL caching.
-- **FastAPI Dependency Injection:** Drop-in `Depends(get_current_principal)`, `require_role`, and `require_scope` guards.
+- **RS256 JWKS Verification:** Validates DevLab Portal SSO tokens without network overhead using local in-memory public key caching with automatic `kid`-miss refresh cooldown on key rotation.
+- **M2M API Key Validation:** Authenticates machine-to-machine callers (`dlk_...`) via DevLab Portal API, extracting `tenant_id`, `user_id`, and `scope` with local TTL caching.
+- **Per-App & Permission Enforcement:** Enforces `apps` JWT claims (`has_app_access`, `require_app_access`), `require_permission`, `require_role`, `require_scope`, and unified `DevLabAuth` dependency injection.
 - **ASGI Middleware:** Global route protection via `DevLabAuthMiddleware`.
 
 ## Installation
