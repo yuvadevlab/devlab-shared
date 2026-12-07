@@ -12,6 +12,7 @@
   },
   "include": [
     ".storybook/**/*",
+    "stories/**/*",
     "../../packages/ui/src/**/*.stories.tsx",
     "../../packages/ui/src/**/*.stories.ts"
   ]

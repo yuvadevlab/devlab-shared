@@ -20,6 +20,7 @@ class DevLabAuth:
         self.portal_url = (
             portal_url or os.getenv("DEVLAB_PORTAL_API_URL") or "http://localhost:4000"
         )
+        self.required_app_id = required_app_id
         self.jwks_validator = JwksValidator(
             portal_url=self.portal_url, cache_ttl_seconds=jwks_cache_ttl
         )
@@ -37,7 +38,9 @@ class DevLabAuth:
 
         if cred.startswith("dlk_"):
             return await self.m2m_validator.validate_key_async(cred)
-        return self.jwks_validator.validate_token(cred)
+        principal = self.jwks_validator.validate_token(cred)
+        self._enforce_app_access(principal)
+        return principal
 
     def authenticate_sync(self, credential: str) -> AuthPrincipal:
         """Dispatches credential to M2M or JWKS validator synchronously."""
@@ -47,4 +50,12 @@ class DevLabAuth:
 
         if cred.startswith("dlk_"):
             return self.m2m_validator.validate_key_sync(cred)
-        return self.jwks_validator.validate_token(cred)
+        principal = self.jwks_validator.validate_token(cred)
+        self._enforce_app_access(principal)
+        return principal
+
+    def _enforce_app_access(self, principal: AuthPrincipal) -> None:
+        if self.required_app_id and not principal.has_app_access(self.required_app_id):
+            raise PermissionError(
+                f"User '{principal.email or principal.id}' lacks access to '{self.required_app_id}'"
+            )

@@ -6,6 +6,7 @@ const config: StorybookConfig = {
     "../../../packages/ui/src/**/*.mdx",
     "../../../packages/ui/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
     "../../../packages/agent-ui/src/**/*.stories.@(js|jsx|mjs|ts|tsx)",
+    "../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)",
   ],
   /** Copies .storybook/public/* into the storybook-static output directory. */
   staticDirs: ["./public"],

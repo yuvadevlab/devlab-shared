@@ -10,7 +10,8 @@ export interface ComponentMeta {
     | "Data Display"
     | "Feedback & Overlays"
     | "Utility"
-    | "AI Elements";
+    | "AI Elements"
+    | "Auth Client";
   description: string;
   keywords: string[];
 }
@@ -24,6 +25,7 @@ export const ALL_CATEGORIES = [
   "Feedback & Overlays",
   "Utility",
   "AI Elements",
+  "Auth Client",
 ] as const;
 
 export type ComponentCategory = (typeof ALL_CATEGORIES)[number];

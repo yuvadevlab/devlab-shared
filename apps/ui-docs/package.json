@@ -13,6 +13,7 @@
     "@types/mdx": "^2.0.14",
     "@yuva-devlab/agent-protocol": "workspace:*",
     "@yuva-devlab/agent-ui": "workspace:*",
+    "@yuva-devlab/auth-client": "workspace:*",
     "@yuva-devlab/tokens": "workspace:*",
     "@yuva-devlab/ui": "workspace:*",
     "clsx": "^2.1.1",

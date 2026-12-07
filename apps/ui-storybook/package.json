@@ -9,6 +9,7 @@
   "dependencies": {
     "@yuva-devlab/agent-protocol": "workspace:*",
     "@yuva-devlab/agent-ui": "workspace:*",
+    "@yuva-devlab/auth-client": "workspace:*",
     "@yuva-devlab/tokens": "workspace:*",
     "@yuva-devlab/ui": "workspace:*",
     "lucide-react": "^0.575.0",
