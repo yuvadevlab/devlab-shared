@@ -101,7 +101,7 @@ export function useAgentThreads({
       content: string,
       metadata?: AgentPersistedMessageMetadata,
     ) => {
-      if (!content.trim() || !threadAdapter?.saveMessage) return;
+      if ((!content.trim() && !metadata) || !threadAdapter?.saveMessage) return;
       try {
         await threadAdapter.saveMessage(threadId, { role, content, metadata });
       } catch {

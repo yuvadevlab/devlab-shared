@@ -18,7 +18,11 @@ import {
   AgentStreamStatus,
 } from "./enums";
 import { reduceAssistantMessageEvent } from "./sse-parser";
-import type { AgentChatMessageItem, AgentTraceLogItem } from "./types";
+import type {
+  AgentChatMessageItem,
+  AgentPersistedMessageMetadata,
+  AgentTraceLogItem,
+} from "./types";
 
 /** Creates optimistic user and empty assistant messages for a new turn. */
 export function createOptimisticTurnMessages(
@@ -189,6 +193,27 @@ export function createProvisionalThread(prompt: string): {
     id: `local-${Date.now()}`,
     title: summarizeThreadTitle(prompt),
     updatedAt: new Date().toISOString(),
+  };
+}
+
+/** Builds persisted turn metadata (usage, compactions, activities, toolCalls) when present. */
+export function buildPersistedTurnMetadata(
+  message: AgentChatMessageItem,
+): AgentPersistedMessageMetadata | undefined {
+  const hasPayload =
+    Boolean(message.usage) ||
+    Boolean(message.compactions?.length) ||
+    Boolean(message.activities?.length) ||
+    Boolean(message.toolCalls?.length);
+  if (!hasPayload) return undefined;
+  return {
+    turnId: message.id,
+    ...(message.usage ? { usage: message.usage } : {}),
+    ...(message.compactions?.length
+      ? { compactions: message.compactions }
+      : {}),
+    ...(message.activities?.length ? { activities: message.activities } : {}),
+    ...(message.toolCalls?.length ? { toolCalls: message.toolCalls } : {}),
   };
 }
 

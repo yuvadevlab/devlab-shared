@@ -204,27 +204,11 @@ import type { AgentMentionItem, AgentSlashCommand } from "./composer-commands";
 
 export type { AgentMentionItem, AgentSlashCommand };
 
-/** Persisted telemetry/context metadata attached to a saved thread message. */
-export interface AgentPersistedMessageMetadata {
-  usage?: AgentTurnUsage;
-  compactions?: AgentCompactionEvent[];
-}
-
-/** Optional persistence adapter if the consumer stores threads externally. */
-export interface AgentThreadAdapter {
-  listThreads?: () => Promise<AgentChatThread[]>;
-  loadThread?: (threadId: string) => Promise<AgentChatMessageItem[]>;
-  createThread?: (title: string) => Promise<AgentChatThread>;
-  saveMessage?: (
-    threadId: string,
-    message: {
-      role: AgentMessageRole;
-      content: string;
-      metadata?: AgentPersistedMessageMetadata;
-    },
-  ) => Promise<void>;
-  deleteThread?: (threadId: string) => Promise<void>;
-}
+import type {
+  AgentPersistedMessageMetadata,
+  AgentThreadAdapter,
+} from "./types.persistence";
+export type { AgentPersistedMessageMetadata, AgentThreadAdapter };
 
 /** Custom slot and domain card renderers injected by consumer apps. */
 export interface AgentChatRenderers {
