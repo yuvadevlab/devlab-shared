@@ -1,5 +1,11 @@
 # @yuva-devlab/auth-py
 
+## 0.4.0
+
+### Minor Changes
+
+- e58344e: Add app-access claims (`apps`), M2M `tenant_id`/`user_id`/`scope` extraction, JWKS kid-miss refresh cooldown, and FastAPI `require_app_access`/`require_permission`/`DevLabAuth` dependency enforcement.
+
 ## 0.3.1
 
 ### Patch Changes
