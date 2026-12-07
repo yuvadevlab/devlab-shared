@@ -223,6 +223,9 @@ importers:
       '@yuva-devlab/agent-ui':
         specifier: workspace:*
         version: link:../../packages/agent-ui
+      '@yuva-devlab/auth-client':
+        specifier: workspace:*
+        version: link:../../packages/auth-client
       '@yuva-devlab/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
@@ -278,6 +281,9 @@ importers:
       '@yuva-devlab/agent-ui':
         specifier: workspace:*
         version: link:../../packages/agent-ui
+      '@yuva-devlab/auth-client':
+        specifier: workspace:*
+        version: link:../../packages/auth-client
       '@yuva-devlab/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens

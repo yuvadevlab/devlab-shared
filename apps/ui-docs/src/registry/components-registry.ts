@@ -13,6 +13,9 @@ const REGISTRY: Record<
   alert: () => import("@/registry/components/alert"),
   "alert-dialog": () => import("@/registry/components/alert-dialog"),
   "aspect-ratio": () => import("@/registry/components/aspect-ratio"),
+  "auth-access-states": () =>
+    import("@/registry/components/auth-access-states"),
+  "auth-sign-in": () => import("@/registry/components/auth-sign-in"),
   avatar: () => import("@/registry/components/avatar"),
   badge: () => import("@/registry/components/badge"),
   box: () => import("@/registry/components/box"),

@@ -37,8 +37,11 @@ class JwksValidator:
         email = payload.get("email")
         name = payload.get("name")
         role = payload.get("role")
-        tenant_id = payload.get("tenant_id")
-        app_id = payload.get("app_id")
+        tenant_id = payload.get("tenant_id") or payload.get("tenantId")
+        app_id = payload.get("appId") or payload.get("app_id")
+
+        raw_apps = payload.get("apps")
+        apps: list[str] | None = [str(a) for a in raw_apps] if isinstance(raw_apps, list) else None
 
         raw_scopes = payload.get("scopes") or []
         if isinstance(raw_scopes, str):
@@ -58,6 +61,7 @@ class JwksValidator:
             role=role,
             tenant_id=tenant_id,
             app_id=app_id,
+            apps=apps,
             scopes=scopes,
             is_m2m=False,
             metadata=payload,

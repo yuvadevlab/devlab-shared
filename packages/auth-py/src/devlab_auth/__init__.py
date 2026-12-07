@@ -19,6 +19,7 @@ __all__ = [
 try:
     from devlab_auth.fastapi import (
         get_current_principal,
+        require_app_access,
         require_role,
         require_scope,
         set_devlab_auth,
@@ -28,6 +29,7 @@ try:
     __all__ += [
         "DevLabAuthMiddleware",
         "get_current_principal",
+        "require_app_access",
         "require_role",
         "require_scope",
         "set_devlab_auth",
