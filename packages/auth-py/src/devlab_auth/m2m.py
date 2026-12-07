@@ -32,12 +32,9 @@ class M2mApiKeyValidator:
             return self.cache[api_key]
 
         async with httpx.AsyncClient(timeout=4.0) as client:
-            response = await client.post(
+            response = await client.get(
                 self.validate_url,
-                headers={
-                    "Authorization": f"Bearer {api_key}",
-                    "Content-Type": "application/json",
-                },
+                headers={"Authorization": f"Bearer {api_key}"},
             )
             if response.status_code != 200:
                 raise ValueError(f"M2M validation failed with status {response.status_code}")
@@ -57,12 +54,9 @@ class M2mApiKeyValidator:
             return self.cache[api_key]
 
         with httpx.Client(timeout=4.0) as client:
-            response = client.post(
+            response = client.get(
                 self.validate_url,
-                headers={
-                    "Authorization": f"Bearer {api_key}",
-                    "Content-Type": "application/json",
-                },
+                headers={"Authorization": f"Bearer {api_key}"},
             )
             if response.status_code != 200:
                 raise ValueError(f"M2M validation failed with status {response.status_code}")
@@ -84,6 +78,7 @@ class M2mApiKeyValidator:
             id=str(data.get("keyId") or "m2m-key"),
             name=data.get("name"),
             app_id=data.get("appId"),
+            tenant_id=data.get("tenantId") or data.get("tenant_id"),
             role="service",
             scopes=scopes,
             is_m2m=True,

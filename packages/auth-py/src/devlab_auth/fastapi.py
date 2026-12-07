@@ -91,3 +91,19 @@ def require_scope(scope: str) -> Callable[..., Coroutine[Any, Any, AuthPrincipal
         return principal
 
     return scope_checker
+
+
+def require_app_access(*app_ids: str) -> Callable[..., Coroutine[Any, Any, AuthPrincipal]]:
+    """FastAPI dependency factory enforcing per-app entitlement from `apps` JWT claims."""
+
+    async def app_checker(
+        principal: AuthPrincipal = Security(get_current_principal),
+    ) -> AuthPrincipal:
+        if not principal.has_app_access(*app_ids):
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f"Access denied for application: {', '.join(app_ids)}",
+            )
+        return principal
+
+    return app_checker
