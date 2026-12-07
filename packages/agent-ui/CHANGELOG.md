@@ -1,5 +1,11 @@
 # @yuva-devlab/agent-ui
 
+## 2.0.1
+
+### Patch Changes
+
+- e19d4e2: Use "AI Studio Gateway" instead of generic "AI Gateway" / "gateway service" in connection error copy.
+
 ## 2.0.0
 
 ### Minor Changes
