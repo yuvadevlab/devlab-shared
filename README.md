@@ -8,7 +8,12 @@
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="License" />
 </p>
 
-**DevLab Shared** is the foundational monorepo hosting 19 enterprise-grade packages, shared schemas, UI components, resilience pipelines, cognitive contracts, and development tooling for the entire **Yuva DevLab Platform Ecosystem** (OrchestrAI, FinAI, IncidentAI, DevLab Portal, DevLab Logs).
+**DevLab Shared** is the foundational monorepo hosting 19 enterprise-grade packages, shared schemas, UI components, resilience pipelines, cognitive contracts, and development tooling for the deployed **Yuva DevLab Platform Ecosystem** ([DevLab Portal](https://github.com/yuvadevlab/devlab-portal), [DevLab AI Studio](https://github.com/yuvadevlab/devlab-ai-studio), and [FinAI](https://github.com/yuvadevlab/fin-ai)).
+
+### Live Showcase Apps
+
+- **UI Docs (`apps/ui-docs`, `:3030`):** https://ui-docs-dev-yuvadevlab.vercel.app (Dev) · https://ui-docs-yuvadevlab.vercel.app (Prod)
+- **UI Storybook (`apps/ui-storybook`, `:6005`):** https://ui-storybook-dev-yuvadevlab.vercel.app (Dev) · https://ui-storybook-yuvadevlab.vercel.app (Prod)
 
 ---
 
@@ -104,6 +109,14 @@ pnpm changeset publish
 2. **Detailed JSDoc**: Every exported symbol must have comprehensive JSDoc annotations with descriptions, parameters, and return types.
 3. **Strict Utility Framework Prohibition**: Never reference the legacy utility-first CSS framework in code, comments, or documentation. All styling is pure platform CSS and W3C Cascade Layers (`@layer dl-*`).
 4. **Publishable Standard**: All packages must build dual ESM/CJS outputs via `tsup` and declare `publishConfig: { access: "public" }`.
+
+---
+
+## 📜 Architecture, Governance & Agent Guidelines
+
+- **Architecture & Release Runbook:** [`docs/architecture.md`](docs/architecture.md) · [`docs/deployment.md`](docs/deployment.md)
+- **Agent Guidelines & Rules:** [`AGENTS.md`](AGENTS.md) · [`.agents/rules/00-core-invariants.md`](.agents/rules/00-core-invariants.md)
+- **Specialized Agents (`.agents/agents/`):** [`core-architect.agent.md`](.agents/agents/core-architect.agent.md) · [`design-system.agent.md`](.agents/agents/design-system.agent.md) · [`resilience-rag.agent.md`](.agents/agents/resilience-rag.agent.md)
 
 ---
 
