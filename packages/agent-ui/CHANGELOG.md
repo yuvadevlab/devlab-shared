@@ -1,5 +1,11 @@
 # @yuva-devlab/agent-ui
 
+## 2.0.2
+
+### Patch Changes
+
+- a5a6a3c: Eliminate duplicate streaming shimmer in compact mode and elevate AgentChat UI to Claude/Gemini editorial styling with structured Markdown tables and starter cards.
+
 ## 2.0.1
 
 ### Patch Changes
