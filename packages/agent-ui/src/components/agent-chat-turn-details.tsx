@@ -93,7 +93,7 @@ export function AgentChatTurnDetails({
           isStreaming={isStreamingTurn && Boolean(message.isReasoningStreaming)}
           durationMs={message.reasoningDurationMs}
           defaultOpen={false}
-          autoCollapse={false}
+          autoCollapse={true}
         >
           <ReasoningTrigger
             label={
@@ -111,6 +111,7 @@ export function AgentChatTurnDetails({
           activities={message.activities}
           plan={message.plan}
           defaultExpanded={features?.timelineDefaultExpanded}
+          isStreaming={isStreamingTurn}
           copy={copy}
           onRetryStep={
             message.runId && onRetryStep

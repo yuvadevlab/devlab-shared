@@ -4,7 +4,7 @@
  * @module @yuva-devlab/agent-ui/components
  */
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
   Ban,
@@ -31,6 +31,7 @@ export interface ExecutionTimelineProps {
   activities?: AgentActivityPayload[];
   plan?: { title?: string; description?: string; steps: AgentPlanStep[] };
   defaultExpanded?: boolean;
+  isStreaming?: boolean;
   copy: AgentChatCopy;
   onRetryStep?: (stepId: string) => void;
 }
@@ -61,11 +62,20 @@ export function ExecutionTimeline({
   activities = [],
   plan,
   defaultExpanded = false,
+  isStreaming = false,
   copy,
   onRetryStep,
 }: ExecutionTimelineProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);
   const [openItems, setOpenItems] = useState<Record<string, boolean>>({});
+  const wasStreamingRef = useRef(isStreaming);
+
+  useEffect(() => {
+    if (wasStreamingRef.current && !isStreaming) {
+      setExpanded(false);
+    }
+    wasStreamingRef.current = isStreaming;
+  }, [isStreaming]);
 
   const items: AgentActivityPayload[] =
     activities.length > 0

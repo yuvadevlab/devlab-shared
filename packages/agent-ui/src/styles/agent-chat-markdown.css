@@ -1,12 +1,115 @@
 /**
  * @file packages/agent-ui/src/styles/agent-chat-markdown.css
- * @description Plain user text styling for chat messages (Markdown prose is provided by @yuva-devlab/ui).
+ * @description Editorial Markdown and user text styling for Claude/Gemini-grade chat readability.
  */
 
 @layer dl-components {
   .dl-agent-chat__plain {
     white-space: pre-wrap;
     word-break: break-word;
-    line-height: 1.6;
+    line-height: 1.62;
+    font-size: 14.5px;
+  }
+
+  .dl-message--assistant .dl-message__content h2,
+  .dl-message--assistant .dl-message__content h3 {
+    margin: 1.1em 0 0.45em;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+  }
+
+  .dl-message--assistant .dl-message__content h3:first-child {
+    margin-top: 0;
+  }
+
+  .dl-message--assistant .dl-message__content p {
+    margin: 0.55em 0;
+  }
+
+  .dl-message--assistant .dl-message__content ul,
+  .dl-message--assistant .dl-message__content ol {
+    margin: 0.5em 0 0.75em;
+    padding-left: 1.35em;
+    display: grid;
+    gap: 0.3em;
+  }
+
+  .dl-message--assistant .dl-message__content table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0.85em 0;
+    font-size: 13.5px;
+    border: 1px solid var(--dl-chat-border);
+    border-radius: 10px;
+  }
+
+  .dl-message--assistant .dl-message__content th,
+  .dl-message--assistant .dl-message__content td {
+    padding: 9px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--dl-chat-border);
+    word-break: normal;
+  }
+
+  .dl-message--assistant .dl-message__content th {
+    background: color-mix(
+      in oklab,
+      var(--dl-chat-accent) 6%,
+      var(--dl-chat-surface)
+    );
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .dl-message--assistant .dl-message__content tr:last-child td {
+    border-bottom: none;
+  }
+
+  .dl-message--assistant .dl-message__content blockquote {
+    margin: 0.75em 0;
+    padding: 8px 14px;
+    border-left: 3px solid var(--dl-chat-accent);
+    background: color-mix(in oklab, var(--dl-chat-accent) 6%, transparent);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .dl-agent-chat__starters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 680px;
+    margin-top: 10px;
+  }
+
+  .dl-agent-chat__starters button {
+    justify-content: flex-start;
+    text-align: left;
+    height: auto;
+    white-space: normal;
+    word-break: break-word;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--dl-chat-border);
+    background: var(--dl-chat-surface);
+    line-height: 1.45;
+    transition:
+      border-color 150ms ease,
+      transform 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .dl-agent-chat__starters button:hover {
+    border-color: color-mix(
+      in oklab,
+      var(--dl-chat-accent) 45%,
+      var(--dl-chat-border)
+    );
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
   }
 }
