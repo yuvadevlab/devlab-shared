@@ -23,6 +23,7 @@ import {
   AgentFeedbackRating,
   AgentMessageRole,
   AgentStreamStatus,
+  AgentStreamViewMode,
 } from "../enums";
 import type {
   AgentChatFeaturesConfig,
@@ -138,6 +139,8 @@ export function AgentChatViewport({
   const isStreaming =
     status === AgentStreamStatus.CONNECTING ||
     status === AgentStreamStatus.STREAMING;
+  const isCompactMode =
+    features?.streamViewMode === AgentStreamViewMode.COMPACT;
 
   return (
     <div className={`dl-agent-chat__viewport-wrap ${className ?? ""}`.trim()}>
@@ -171,7 +174,10 @@ export function AgentChatViewport({
                     />
                   )}
                   {(msg.content ||
-                    (isLast && isStreaming && !msg.reasoning)) && (
+                    (isLast &&
+                      isStreaming &&
+                      !msg.reasoning &&
+                      !isCompactMode)) && (
                     <MessageContent
                       className={
                         isUser ? userBubbleClassName : assistantBubbleClassName
