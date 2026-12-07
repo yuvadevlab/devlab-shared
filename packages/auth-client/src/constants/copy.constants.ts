@@ -16,3 +16,13 @@ export const UNAVAILABLE_COPY = Object.freeze({
     "Access to this application has been temporarily deactivated by platform administrators. Please contact your organization owner for assistance.",
   RETRY_BTN: "Check Status Again",
 });
+
+/**
+ * Text strings displayed within the AccessDeniedScreen component.
+ */
+export const ACCESS_DENIED_COPY = Object.freeze({
+  TITLE: "Access Restricted",
+  DESC: "Your account does not have permission to access this application. Ask your organization administrator to grant access in DevLab Portal.",
+  SWITCH_ACCOUNT_BTN: "Switch Account",
+  BACK_TO_PORTAL_BTN: "Go to DevLab Portal",
+});

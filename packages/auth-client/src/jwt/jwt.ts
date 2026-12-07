@@ -19,6 +19,10 @@ export interface JwtClaims {
   email?: string;
   /** User role string representation */
   role?: string;
+  /** Optional array of assigned roles */
+  roles?: readonly string[];
+  /** Authorized application IDs (`*` for wildcard access) */
+  apps?: readonly string[];
   /** Multi-tenant workspace identifier */
   tenant_id?: string;
   /** Arbitrary custom claims */

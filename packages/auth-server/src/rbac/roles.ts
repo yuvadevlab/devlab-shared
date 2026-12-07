@@ -140,3 +140,24 @@ export function hasTenantAccess(
   const callerTenantId = extractAuthTenantId(user);
   return Boolean(callerTenantId && resourceTenantId === callerTenantId);
 }
+
+/**
+ * Checks whether a caller is entitled to access a target application based on `apps` JWT claims.
+ * Platform admins and M2M callers are always permitted; legacy tokens without `apps` are allowed.
+ *
+ * @param user - Authenticated request user
+ * @param appIdOrAliases - Canonical app ID or list of accepted aliases (e.g. `["devlab-ai-studio", "ai-studio"]`)
+ * @returns `true` if access is permitted, `false` otherwise
+ */
+export function hasAppAccess(
+  user: (DevLabRequestUser & { apps?: readonly string[] }) | null | undefined,
+  appIdOrAliases: string | readonly string[],
+): boolean {
+  if (!user) return false;
+  if (isPlatformAdminUser(user)) return true;
+  if (!Array.isArray(user.apps)) return true;
+  if (user.apps.includes("*")) return true;
+  const candidates =
+    typeof appIdOrAliases === "string" ? [appIdOrAliases] : appIdOrAliases;
+  return candidates.some((id) => user.apps?.includes(id));
+}

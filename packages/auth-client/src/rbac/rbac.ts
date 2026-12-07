@@ -74,6 +74,8 @@ export interface RoleAwareUser {
   role?: string;
   /** Optional array of assigned roles */
   roles?: readonly string[];
+  /** Authorized application IDs (`*` for wildcard access) */
+  apps?: readonly string[];
 }
 
 /**
@@ -135,4 +137,23 @@ export function canManageWorkspaceResources(
     DevLabUserRole.DEVELOPER,
     DevLabUserRole.OPERATOR,
   ]);
+}
+
+/**
+ * Returns `true` if the user is entitled to access the given application (`apps` claim or admin role).
+ *
+ * @param user - Authenticated user or JWT claims object
+ * @param appIdOrAliases - Canonical app ID or list of accepted aliases
+ */
+export function hasAppAccess(
+  user: RoleAwareUser | null | undefined,
+  appIdOrAliases: string | readonly string[],
+): boolean {
+  if (!user) return false;
+  if (isPlatformAdmin(user)) return true;
+  if (!Array.isArray(user.apps)) return true;
+  if (user.apps.includes("*")) return true;
+  const candidates =
+    typeof appIdOrAliases === "string" ? [appIdOrAliases] : appIdOrAliases;
+  return candidates.some((id) => user.apps?.includes(id));
 }

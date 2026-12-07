@@ -28,6 +28,8 @@ export enum AuthQueryParamKey {
 export enum AuthErrorCode {
   /** Session or JWT has expired and requires re-authentication */
   SESSION_EXPIRED = "session_expired",
+  /** Authenticated user lacks entitlement for the requested application */
+  ACCESS_DENIED = "access_denied",
 }
 
 /**
