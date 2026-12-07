@@ -1,5 +1,12 @@
 # @yuva-devlab/sdk
 
+## 0.2.20
+
+### Patch Changes
+
+- Updated dependencies [fb3fae9]
+  - @yuva-devlab/auth-server@1.3.0
+
 ## 0.2.19
 
 ### Patch Changes

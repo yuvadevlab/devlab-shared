@@ -1,5 +1,11 @@
 # @yuva-devlab/auth-server
 
+## 1.3.0
+
+### Minor Changes
+
+- fb3fae9: Add `hasAppAccess` entitlement helper, universal theme-inheriting `<AccessDeniedScreen>`, `enforceAppAccess` support in `<DevLabAuthProvider>`, cookie-first session hydration for Switch Account, and `tenantId` on `ApiKeyValidationResult`.
+
 ## 1.2.0
 
 ### Minor Changes
