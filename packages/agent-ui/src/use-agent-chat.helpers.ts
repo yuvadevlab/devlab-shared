@@ -124,7 +124,7 @@ export function formatFriendlyStreamError(error: unknown): string {
     lower.includes("load failed") ||
     lower.includes("econnrefused")
   ) {
-    return "Unable to reach the AI Gateway. Please make sure the gateway service is running and try again.";
+    return "Unable to reach the AI Studio Gateway. Please make sure the AI Studio Gateway service is running and try again.";
   }
 
   if (
