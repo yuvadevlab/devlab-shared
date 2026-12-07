@@ -46,13 +46,14 @@
     max-width: min(68ch, 84%);
     border-radius: 18px;
     padding: 10px 16px;
+    color: var(--foreground, inherit);
     background: color-mix(
       in oklab,
-      var(--dl-chat-accent) 10%,
+      var(--dl-chat-accent) 12%,
       var(--dl-chat-surface)
     );
     border: 1px solid
-      color-mix(in oklab, var(--dl-chat-accent) 18%, var(--dl-chat-border));
+      color-mix(in oklab, var(--dl-chat-accent) 24%, var(--dl-chat-border));
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   }
 
