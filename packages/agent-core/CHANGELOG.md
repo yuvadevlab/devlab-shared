@@ -1,5 +1,14 @@
 # @yuva-devlab/agent-core
 
+## 0.3.3
+
+### Patch Changes
+
+- Updated dependencies [e6dd312]
+  - @yuva-devlab/agent-protocol@0.4.1
+  - @yuva-devlab/errors@0.2.1
+  - @yuva-devlab/logger@1.3.4
+
 ## 0.3.2
 
 ### Patch Changes

@@ -1,5 +1,21 @@
 # @yuva-devlab/sdk
 
+## 0.2.21
+
+### Patch Changes
+
+- Updated dependencies [e6dd312]
+  - @yuva-devlab/ai-client@0.5.0
+  - @yuva-devlab/auth-server@1.3.1
+  - @yuva-devlab/errors@0.2.1
+  - @yuva-devlab/logger@1.3.4
+  - @yuva-devlab/resilience@0.2.2
+  - @yuva-devlab/agent-core@0.3.3
+  - @yuva-devlab/billing@0.2.5
+  - @yuva-devlab/events@0.2.8
+  - @yuva-devlab/rag@0.2.5
+  - @yuva-devlab/semantic-cache@0.2.5
+
 ## 0.2.20
 
 ### Patch Changes

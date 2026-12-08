@@ -1,5 +1,14 @@
 # @yuva-devlab/auth-server
 
+## 1.3.1
+
+### Patch Changes
+
+- e6dd312: Harden PKCE S256 SSO handoff, JWKS edge verification, fail-closed RBAC, native Anthropic Messages SSE streaming, ReadOnlyBoundary interaction blocking, AgentUI confirmation/turn summaries, and standardized constants across packages.
+- Updated dependencies [e6dd312]
+  - @yuva-devlab/errors@0.2.1
+  - @yuva-devlab/logger@1.3.4
+
 ## 1.3.0
 
 ### Minor Changes

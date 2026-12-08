@@ -1,5 +1,12 @@
 # @yuva-devlab/supervisor
 
+## 0.3.9
+
+### Patch Changes
+
+- Updated dependencies [e6dd312]
+  - @yuva-devlab/logger@1.3.4
+
 ## 0.3.8
 
 ### Patch Changes
