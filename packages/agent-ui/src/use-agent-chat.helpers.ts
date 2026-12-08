@@ -12,12 +12,9 @@ import {
   type PhaseStatus,
 } from "@yuva-devlab/agent-protocol";
 import type { PromptInputAttachmentItem } from "@yuva-devlab/ui";
-import {
-  AgentApprovalState,
-  AgentMessageRole,
-  AgentStreamStatus,
-} from "./enums";
+import { AgentMessageRole, AgentStreamStatus } from "./enums";
 import { reduceAssistantMessageEvent } from "./sse-parser";
+import { getActionOutcomeSummaries } from "./use-agent-confirmation.helpers";
 import type {
   AgentChatMessageItem,
   AgentPersistedMessageMetadata,
@@ -45,66 +42,6 @@ export function createOptimisticTurnMessages(
       createdAt: new Date(now + 1).toISOString(),
     },
   };
-}
-
-/** Updates a pending confirmation's approval state and syncs matching tool call status across history. */
-export function markConfirmationResolved(
-  messages: AgentChatMessageItem[],
-  actionId: string,
-  approved: boolean,
-): AgentChatMessageItem[] {
-  return messages.map((msg) => {
-    const hasMatch = msg.confirmations?.some((c) => c.actionId === actionId);
-    if (!hasMatch) return msg;
-    return {
-      ...msg,
-      confirmations: msg.confirmations?.map((conf) =>
-        conf.actionId === actionId
-          ? {
-              ...conf,
-              state: approved
-                ? AgentApprovalState.ACCEPTED
-                : AgentApprovalState.REJECTED,
-            }
-          : conf,
-      ),
-      toolCalls: msg.toolCalls?.map((tool) =>
-        tool.status === "running"
-          ? {
-              ...tool,
-              status: approved ? "success" : "error",
-              ...(approved ? {} : { errorText: "Cancelled" }),
-            }
-          : tool,
-      ),
-    };
-  });
-}
-
-/** Builds gateway turn history with compact confirmation outcome summaries so follow-up turns do not re-propose executed items. */
-export function buildGatewayHistoryPayload(
-  messages: AgentChatMessageItem[],
-  userMsg: AgentChatMessageItem,
-): Array<{ role: AgentMessageRole; content: string }> {
-  return [...messages, userMsg].map((m) => {
-    if (m.role !== AgentMessageRole.ASSISTANT || !m.confirmations?.length) {
-      return { role: m.role, content: m.content };
-    }
-    const outcomes = m.confirmations
-      .map((c) => {
-        const label = c.card.title || c.tool;
-        if (c.state === AgentApprovalState.ACCEPTED) {
-          return `[Executed: ${label}]`;
-        }
-        if (c.state === AgentApprovalState.REJECTED) {
-          return `[Cancelled: ${label}]`;
-        }
-        return null;
-      })
-      .filter((s): s is string => Boolean(s));
-    const suffix = outcomes.length > 0 ? `\n${outcomes.join(" ")}` : "";
-    return { role: m.role, content: `${m.content}${suffix}`.trim() };
-  });
 }
 
 /** Dispatches a single SSE event against the target assistant message and hook setters. */
@@ -239,7 +176,10 @@ export function createProvisionalThread(prompt: string): {
 export function buildPersistedTurnMetadata(
   message: AgentChatMessageItem,
 ): AgentPersistedMessageMetadata | undefined {
+  const actionOutcomes = getActionOutcomeSummaries(message);
   const hasPayload =
+    Boolean(message.runId) ||
+    actionOutcomes.length > 0 ||
     Boolean(message.usage) ||
     Boolean(message.compactions?.length) ||
     Boolean(message.activities?.length) ||
@@ -247,12 +187,14 @@ export function buildPersistedTurnMetadata(
   if (!hasPayload) return undefined;
   return {
     turnId: message.id,
+    ...(message.runId ? { runId: message.runId } : {}),
     ...(message.usage ? { usage: message.usage } : {}),
     ...(message.compactions?.length
       ? { compactions: message.compactions }
       : {}),
     ...(message.activities?.length ? { activities: message.activities } : {}),
     ...(message.toolCalls?.length ? { toolCalls: message.toolCalls } : {}),
+    ...(actionOutcomes.length ? { actionOutcomes } : {}),
   };
 }
 

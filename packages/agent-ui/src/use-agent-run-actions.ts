@@ -14,25 +14,30 @@ import { AgentStreamStatus } from "./enums";
 import { postAgentConfirmation, reconnectAgentStream } from "./stream-client";
 import type { AgentChatMessageItem, AgentChatTransportConfig } from "./types";
 import {
+  formatFriendlyStreamError,
   applyReconnectEvent,
-  markConfirmationResolved,
 } from "./use-agent-chat.helpers";
+import { markConfirmationResolved } from "./use-agent-confirmation.helpers";
 
 export function useAgentRunActions(params: {
   transport: AgentChatTransportConfig;
   activeThreadId?: string;
+  messages: AgentChatMessageItem[];
   abortRef: RefObject<AbortController | null>;
   resolveHeaders: () => Promise<Record<string, string>>;
   setMessages: Dispatch<SetStateAction<AgentChatMessageItem[]>>;
   setStatus: Dispatch<SetStateAction<AgentStreamStatus>>;
+  setError: Dispatch<SetStateAction<string | null>>;
 }) {
   const {
     transport,
     activeThreadId,
+    messages,
     abortRef,
     resolveHeaders,
     setMessages,
     setStatus,
+    setError,
   } = params;
 
   const resolveConfirmation = useCallback(
@@ -41,22 +46,58 @@ export function useAgentRunActions(params: {
       approved: boolean,
       editedParams?: Record<string, string | number | boolean>,
     ) => {
-      setMessages((prev) => markConfirmationResolved(prev, actionId, approved));
-      if (transport.onConfirmAction) {
-        await transport.onConfirmAction(actionId, approved, editedParams);
-      } else if (transport.confirmUrl) {
-        await postAgentConfirmation({
-          url: transport.confirmUrl,
-          headers: await resolveHeaders(),
-          actionId,
-          approved,
-          threadId: activeThreadId,
-          editedParams,
-        });
+      setError(null);
+      const sourceMessage = messages.find((message) =>
+        message.confirmations?.some(
+          (confirmation) => confirmation.actionId === actionId,
+        ),
+      );
+      const confirmation = sourceMessage?.confirmations?.find(
+        (item) => item.actionId === actionId,
+      );
+      const runId = sourceMessage?.runId;
+      try {
+        if (transport.onConfirmAction) {
+          await transport.onConfirmAction(
+            actionId,
+            approved,
+            editedParams,
+            runId,
+            confirmation?.version,
+          );
+        } else if (transport.confirmUrl) {
+          await postAgentConfirmation({
+            url: transport.confirmUrl,
+            headers: await resolveHeaders(),
+            actionId,
+            approved,
+            threadId: activeThreadId,
+            editedParams,
+          });
+        } else {
+          throw new Error("No agent confirmation endpoint is configured.");
+        }
+      } catch (error) {
+        setError(formatFriendlyStreamError(error));
+        setStatus(
+          runId ? AgentStreamStatus.AWAITING_APPROVAL : AgentStreamStatus.ERROR,
+        );
+        return;
       }
-      setStatus(AgentStreamStatus.IDLE);
+      setMessages((prev) =>
+        markConfirmationResolved(prev, actionId, approved, !runId),
+      );
+      setStatus(runId ? AgentStreamStatus.STREAMING : AgentStreamStatus.IDLE);
     },
-    [activeThreadId, resolveHeaders, setMessages, setStatus, transport],
+    [
+      activeThreadId,
+      messages,
+      resolveHeaders,
+      setMessages,
+      setStatus,
+      setError,
+      transport,
+    ],
   );
 
   const retryStep = useCallback(

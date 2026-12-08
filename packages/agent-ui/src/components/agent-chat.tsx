@@ -175,7 +175,7 @@ export function AgentChat({
             logCount={chat.logs.length}
             copy={copy}
             className={classNames?.[AgentChatSlot.HEADER]}
-            actionsSlot={renderers?.renderHeaderActions?.()}
+            actionsSlot={renderers?.renderHeaderActions?.(chat.sendMessage)}
             onToggleSidebar={shell.toggleSidebar}
             onCreateThread={chat.createThread}
             onToggleTrace={() => setIsTraceOpen((prev) => !prev)}

@@ -17,10 +17,12 @@ import type {
 /** Persisted telemetry/context metadata attached to a saved thread message. */
 export interface AgentPersistedMessageMetadata {
   turnId?: string;
+  runId?: string;
   usage?: AgentTurnUsage;
   compactions?: AgentCompactionEvent[];
   activities?: AgentActivityPayload[];
   toolCalls?: AgentToolCallState[];
+  actionOutcomes?: string[];
 }
 
 /** Optional persistence adapter if the consumer stores threads externally. */
