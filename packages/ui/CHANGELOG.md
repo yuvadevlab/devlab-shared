@@ -1,5 +1,11 @@
 # @yuva-devlab/ui
 
+## 5.2.2
+
+### Patch Changes
+
+- 24c89b0: Smooth streamed chat updates, stabilize auto-follow, and keep tool status details visible on mobile.
+
 ## 5.2.1
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @yuva-devlab/agent-ui
 
+## 3.0.2
+
+### Patch Changes
+
+- 24c89b0: Smooth streamed chat updates, stabilize auto-follow, and keep tool status details visible on mobile.
+- Updated dependencies [24c89b0]
+  - @yuva-devlab/ui@5.2.2
+
 ## 3.0.1
 
 ### Patch Changes
