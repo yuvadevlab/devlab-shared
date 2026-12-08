@@ -1,0 +1,22 @@
+import { Meta, Title, Canvas, Controls } from "@storybook/blocks";
+import * as ShowStories from "./show.stories";
+
+<Meta of={ShowStories} />
+
+<Title />
+
+# Show
+
+Declarative conditional rendering primitive replacing inline JSX ternaries.
+
+## Truthy
+
+<Canvas of={ShowStories.Truthy} />
+
+## Fallback
+
+<Canvas of={ShowStories.WithFallback} />
+
+## Component Properties
+
+<Controls />

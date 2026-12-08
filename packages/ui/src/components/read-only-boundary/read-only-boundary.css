@@ -1,0 +1,26 @@
+@layer dl-components {
+  .dl-readonly-boundary {
+    display: contents;
+  }
+
+  .dl-readonly-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 0.875rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md, 0.5rem);
+    background-color: var(--muted);
+    color: var(--muted-foreground);
+    font-size: var(--text-body-sm, 0.875rem);
+  }
+
+  .dl-readonly-fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-inline-size: 0;
+    display: contents;
+  }
+}

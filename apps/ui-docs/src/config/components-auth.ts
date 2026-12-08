@@ -33,4 +33,13 @@ export const AUTH_COMPONENTS: ComponentMeta[] = [
       "unavailable",
     ],
   },
+  {
+    name: "Permission Gate",
+    slug: "permission-gate",
+    href: "/components/permission-gate",
+    category: "Auth Client",
+    description:
+      "Declarative RBAC boundary component and usePermissionCheck hook from @yuva-devlab/auth-client.",
+    keywords: ["auth", "rbac", "permission", "role", "gate", "guard"],
+  },
 ];
