@@ -71,6 +71,8 @@ export interface BaseAuthSessionProps extends BaseAuthFormProps {
 export interface SignInProps extends BaseAuthSessionProps {
   /** URL for the forgot password navigation link */
   readonly forgotPasswordUrl?: string;
+  /** Optional target application ID enforced during login (`allowedApps`) */
+  readonly appId?: string;
 }
 
 /**

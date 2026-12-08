@@ -43,3 +43,46 @@ export const DEFAULT_OPENID_CONFIG_PATH = "/.well-known/openid-configuration";
  * Default polling interval in milliseconds for re-verifying application status.
  */
 export const APP_STATUS_POLL_INTERVAL_MS = 10_000;
+
+/**
+ * Standard reset password path relative to the portal base URL.
+ */
+export const PLATFORM_RESET_PASSWORD_PATH = "/reset-password";
+
+/**
+ * API endpoint path for initiating a password reset flow.
+ */
+export const PLATFORM_FORGOT_PASSWORD_API_PATH = "/auth/forgot-password";
+
+/**
+ * Canonical robots header name applied by Edge auth middleware.
+ */
+export const ROBOTS_NOINDEX_HEADER = "X-Robots-Tag";
+
+/**
+ * Canonical robots header value preventing search indexing of protected routes.
+ */
+export const ROBOTS_NOINDEX_VALUE = "noindex, nofollow, noarchive";
+
+/**
+ * Default Next.js public metadata and icon asset paths bypassed by auth middleware.
+ */
+export const DEFAULT_PUBLIC_ASSET_PATHS = new Set([
+  "/apple-icon",
+  "/opengraph-image",
+  "/icon.svg",
+  "/favicon.ico",
+  "/manifest.webmanifest",
+  "/robots.txt",
+  "/sitemap.xml",
+]);
+
+/**
+ * Standard HTTP methods, headers, and media types used by @yuva-devlab/auth-client.
+ */
+export const AUTH_HTTP = Object.freeze({
+  METHOD_POST: "POST",
+  HEADER_CONTENT_TYPE: "Content-Type",
+  HEADER_ACCEPT: "Accept",
+  MEDIA_TYPE_JSON: "application/json",
+});

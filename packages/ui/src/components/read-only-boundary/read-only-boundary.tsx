@@ -39,7 +39,12 @@ export function ReadOnlyBoundary({
           {banner}
         </div>
       ) : null}
-      <fieldset disabled={readOnly} className="dl-readonly-fieldset">
+      <fieldset
+        disabled={readOnly}
+        inert={readOnly || undefined}
+        aria-disabled={readOnly || undefined}
+        className="dl-readonly-fieldset"
+      >
         {children}
       </fieldset>
     </div>

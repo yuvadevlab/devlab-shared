@@ -32,9 +32,9 @@ class AuthPrincipal(BaseModel):
         return prefix in self.scopes
 
     def is_platform_admin(self) -> bool:
-        """Returns True for M2M service callers or platform admins (super_admin/admin)."""
+        """Returns True for global M2M service callers or platform admins (super_admin/admin)."""
         if self.is_m2m:
-            return True
+            return not bool(self.tenant_id)
         return self.role in ("super_admin", "admin")
 
     def has_role(self, *required_roles: str) -> bool:
@@ -54,7 +54,7 @@ class AuthPrincipal(BaseModel):
         if self.is_platform_admin():
             return True
         if self.apps is None:
-            return True
+            return False
         if "*" in self.apps:
             return True
         return any(app_id in self.apps for app_id in app_ids if app_id)

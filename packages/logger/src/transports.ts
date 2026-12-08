@@ -5,6 +5,13 @@
  */
 
 import fs from "node:fs";
+import {
+  DEFAULT_LOG_BATCH_SIZE,
+  DEFAULT_LOG_FLUSH_INTERVAL_MS,
+  DEFAULT_LOG_INGEST_TIMEOUT_MS,
+  DEFAULT_LOGS_INGEST_PATH,
+  LOGGER_HTTP,
+} from "./constants";
 import type { CanonicalLogEvent, LogLevel } from "./types";
 
 /**
@@ -37,8 +44,8 @@ export class HttpBatchTransport {
   constructor(
     private readonly ingestUrl: string,
     private readonly apiKey?: string,
-    private readonly batchSize: number = 100,
-    private readonly flushIntervalMs: number = 1000,
+    private readonly batchSize: number = DEFAULT_LOG_BATCH_SIZE,
+    private readonly flushIntervalMs: number = DEFAULT_LOG_FLUSH_INTERVAL_MS,
   ) {
     this.timer = setInterval(() => {
       void this.flush();
@@ -68,19 +75,19 @@ export class HttpBatchTransport {
     const batch = this.buffer.splice(0, this.batchSize);
 
     try {
-      const endpoint = `${this.ingestUrl.replace(/\/$/, "")}/api/v1/logs/batch`;
+      const endpoint = `${this.ingestUrl.replace(/\/$/, "")}${DEFAULT_LOGS_INGEST_PATH}`;
       const headers: Record<string, string> = {
-        "Content-Type": "application/json",
+        [LOGGER_HTTP.HEADER_CONTENT_TYPE]: LOGGER_HTTP.MEDIA_TYPE_JSON,
       };
       if (this.apiKey) {
-        headers["x-api-key"] = this.apiKey;
+        headers[LOGGER_HTTP.HEADER_API_KEY] = this.apiKey;
       }
 
       const res = await fetch(endpoint, {
-        method: "POST",
+        method: LOGGER_HTTP.METHOD_POST,
         headers,
         body: JSON.stringify(batch),
-        signal: AbortSignal.timeout(3000),
+        signal: AbortSignal.timeout(DEFAULT_LOG_INGEST_TIMEOUT_MS),
       });
 
       if (!res.ok) {

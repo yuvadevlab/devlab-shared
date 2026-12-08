@@ -4,8 +4,12 @@
  * @module @yuva-devlab/auth-server
  */
 
+import { ErrorCode } from "@yuva-devlab/errors";
 import { Logger, loggerWithConfig } from "@yuva-devlab/logger";
 import {
+  AUTH_SERVER_ERROR_MESSAGES,
+  AuthHttpHeader,
+  AuthMediaType,
   DEFAULT_API_KEY_HEADER,
   DEFAULT_AUTH_HEADER,
   DEFAULT_BEARER_PREFIX,
@@ -67,15 +71,18 @@ export function createAppKillSwitchMiddleware(
       );
 
       res.statusCode = HTTP_STATUS_SERVICE_UNAVAILABLE;
-      res.setHeader("Content-Type", "application/json");
+      res.setHeader(
+        AuthHttpHeader.CONTENT_TYPE,
+        AuthMediaType.APPLICATION_JSON,
+      );
       res.end(
         JSON.stringify({
           error: {
-            code: "APP_DEACTIVATED",
+            code: ErrorCode.APP_DEACTIVATED,
             message:
               status === AppStatus.MAINTENANCE
-                ? "Application is currently undergoing scheduled maintenance"
-                : "Application has been deactivated by platform administrators",
+                ? AUTH_SERVER_ERROR_MESSAGES.APP_MAINTENANCE
+                : AUTH_SERVER_ERROR_MESSAGES.APP_DEACTIVATED,
             status,
           },
         }),

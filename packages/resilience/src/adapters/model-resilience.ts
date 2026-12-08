@@ -5,6 +5,7 @@
  */
 
 import { ResiliencePipeline } from "@/pipeline";
+import { MODEL_RESILIENCE_DEFAULTS } from "@/constants";
 import type { FallbackHandler } from "@/fallback";
 
 /**
@@ -39,24 +40,26 @@ export function createModelResiliencePipeline<T>(
 ): ResiliencePipeline<T> {
   const modelName = options.modelName ?? "llm_provider";
   const builder = ResiliencePipeline.builder<T>()
-    .withTimeout(options.timeoutMs ?? 60000, {
+    .withTimeout(options.timeoutMs ?? MODEL_RESILIENCE_DEFAULTS.TIMEOUT_MS, {
       operationName: `model_completion:${modelName}`,
     })
     .withBulkhead({
       name: `bulkhead:model:${modelName}`,
-      maxConcurrent: options.maxConcurrency ?? 8,
-      maxQueueSize: 20,
+      maxConcurrent:
+        options.maxConcurrency ?? MODEL_RESILIENCE_DEFAULTS.MAX_CONCURRENT,
+      maxQueueSize: MODEL_RESILIENCE_DEFAULTS.MAX_QUEUE_SIZE,
     })
     .withCircuitBreaker({
       name: `circuit_breaker:model:${modelName}`,
-      failureThreshold: options.failureThreshold ?? 5,
-      successThreshold: 2,
-      cooldownMs: options.cooldownMs ?? 15000,
+      failureThreshold:
+        options.failureThreshold ?? MODEL_RESILIENCE_DEFAULTS.FAILURE_THRESHOLD,
+      successThreshold: MODEL_RESILIENCE_DEFAULTS.SUCCESS_THRESHOLD,
+      cooldownMs: options.cooldownMs ?? MODEL_RESILIENCE_DEFAULTS.COOLDOWN_MS,
     })
     .withRetry({
-      maxAttempts: options.maxRetries ?? 3,
-      initialDelayMs: 500,
-      maxDelayMs: 8000,
+      maxAttempts: options.maxRetries ?? MODEL_RESILIENCE_DEFAULTS.MAX_ATTEMPTS,
+      initialDelayMs: MODEL_RESILIENCE_DEFAULTS.INITIAL_DELAY_MS,
+      maxDelayMs: MODEL_RESILIENCE_DEFAULTS.MAX_DELAY_MS,
       backoffStrategy: "exponential",
       jitterStrategy: "full",
     });

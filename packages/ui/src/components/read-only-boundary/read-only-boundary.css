@@ -23,4 +23,17 @@
     min-inline-size: 0;
     display: contents;
   }
+
+  .dl-readonly-fieldset[disabled],
+  .dl-readonly-fieldset[disabled] * {
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+
+  .dl-readonly-fieldset[disabled] [role="slider"],
+  .dl-readonly-fieldset[disabled] [role="switch"],
+  .dl-readonly-fieldset[disabled] [role="combobox"],
+  .dl-readonly-fieldset[disabled] [role="checkbox"] {
+    opacity: 0.6;
+  }
 }

@@ -5,6 +5,7 @@
  */
 
 import { ResiliencePipeline } from "@/pipeline";
+import { TOOL_RESILIENCE_DEFAULTS } from "@/constants";
 import type { FallbackHandler } from "@/fallback";
 
 /**
@@ -37,7 +38,7 @@ export function createToolResiliencePipeline<T>(
 ): ResiliencePipeline<T> {
   const toolName = options.toolName ?? "agent_tool";
   const builder = ResiliencePipeline.builder<T>()
-    .withTimeout(options.timeoutMs ?? 15000, {
+    .withTimeout(options.timeoutMs ?? TOOL_RESILIENCE_DEFAULTS.TIMEOUT_MS, {
       operationName: `tool_execution:${toolName}`,
     })
     .withBulkhead({
@@ -48,13 +49,13 @@ export function createToolResiliencePipeline<T>(
     .withCircuitBreaker({
       name: `circuit_breaker:tool:${toolName}`,
       failureThreshold: options.failureThreshold ?? 3,
-      successThreshold: 1,
-      cooldownMs: options.cooldownMs ?? 10000,
+      successThreshold: TOOL_RESILIENCE_DEFAULTS.SUCCESS_THRESHOLD,
+      cooldownMs: options.cooldownMs ?? TOOL_RESILIENCE_DEFAULTS.COOLDOWN_MS,
     })
     .withRetry({
-      maxAttempts: 2,
-      initialDelayMs: 300,
-      maxDelayMs: 3000,
+      maxAttempts: TOOL_RESILIENCE_DEFAULTS.MAX_ATTEMPTS,
+      initialDelayMs: TOOL_RESILIENCE_DEFAULTS.INITIAL_DELAY_MS,
+      maxDelayMs: TOOL_RESILIENCE_DEFAULTS.MAX_DELAY_MS,
       backoffStrategy: "exponential",
       jitterStrategy: "full",
     });

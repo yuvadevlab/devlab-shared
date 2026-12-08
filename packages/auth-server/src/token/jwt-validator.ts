@@ -7,7 +7,14 @@
 import crypto from "node:crypto";
 import { UnauthorizedError } from "@yuva-devlab/errors";
 import { Logger, loggerWithConfig } from "@yuva-devlab/logger";
-import { DEFAULT_JWKS_CACHE_TTL_MS, DEFAULT_JWKS_PATH } from "@/constants";
+import {
+  AuthHttpHeader,
+  AuthMediaType,
+  DEFAULT_JWKS_CACHE_TTL_MS,
+  DEFAULT_JWKS_FETCH_TIMEOUT_MS,
+  DEFAULT_JWKS_PATH,
+  SUPPORTED_JWT_ALGORITHM,
+} from "@/constants";
 import type { JwksConfig, JwtPayload } from "@/types";
 
 const logger = loggerWithConfig(new Logger("JwksValidator"));
@@ -96,8 +103,8 @@ export class JwksValidator {
 
     try {
       const res = await fetch(this.jwksUri, {
-        headers: { Accept: "application/json" },
-        signal: AbortSignal.timeout(5000),
+        headers: { [AuthHttpHeader.ACCEPT]: AuthMediaType.APPLICATION_JSON },
+        signal: AbortSignal.timeout(DEFAULT_JWKS_FETCH_TIMEOUT_MS),
       });
 
       if (!res.ok) {
@@ -170,9 +177,9 @@ export class JwksValidator {
     const { header, payload, rawHeader, rawPayload, signature } =
       this.parseUnverified(token);
 
-    if (header.alg && header.alg !== "RS256") {
+    if (header.alg && header.alg !== SUPPORTED_JWT_ALGORITHM) {
       throw new UnauthorizedError(
-        `Unsupported signing algorithm: ${header.alg}. Expected RS256`,
+        `Unsupported signing algorithm: ${header.alg}. Expected ${SUPPORTED_JWT_ALGORITHM}`,
       );
     }
 
