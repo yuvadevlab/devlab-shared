@@ -68,13 +68,22 @@ export function persistSession(token: string, user: AuthUser): void {
 }
 
 /**
- * Purges session token and user profile from browser storage and cookie.
+ * Purges session token and user profile from browser storage and cookies,
+ * optionally notifying a backend logout revocation endpoint.
  */
-export function purgeSession(): void {
+export function purgeSession(options?: { logoutUrl?: string }): void {
   try {
+    if (options?.logoutUrl && typeof fetch === "function") {
+      void fetch(options.logoutUrl, {
+        method: "POST",
+        keepalive: true,
+        credentials: "include",
+      }).catch(() => undefined);
+    }
     localStorage.removeItem(AuthStorageKey.TOKEN);
     localStorage.removeItem(AuthStorageKey.ACCESS_TOKEN_LEGACY);
     if (typeof document !== "undefined") {
+      document.cookie = `${AuthStorageKey.TOKEN}=; path=/; max-age=0; SameSite=Lax`;
       document.cookie = `${AuthStorageKey.ACCESS_TOKEN_LEGACY}=; path=/; max-age=0; SameSite=Lax`;
     }
     localStorage.removeItem(AuthStorageKey.USER);

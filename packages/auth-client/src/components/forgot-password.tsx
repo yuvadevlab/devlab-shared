@@ -11,11 +11,18 @@ import { AuthCard } from "./auth-card";
 import { AuthInput } from "./auth-input";
 import { ForgotPasswordSuccess } from "./forgot-password-success";
 import type { ForgotPasswordProps } from "@/types";
+import { AuthQueryParamKey } from "../constants/auth.constants";
+import {
+  AUTH_HTTP,
+  PLATFORM_FORGOT_PASSWORD_API_PATH,
+  PLATFORM_LOGIN_PATH,
+  PLATFORM_RESET_PASSWORD_PATH,
+} from "../constants/endpoints.constants";
 
 export const ForgotPassword: React.FC<ForgotPasswordProps> = ({
   onSuccess,
   onError,
-  signInUrl = "/login",
+  signInUrl = PLATFORM_LOGIN_PATH,
   apiBaseUrl = "",
   brand,
   theme,
@@ -43,10 +50,12 @@ export const ForgotPassword: React.FC<ForgotPasswordProps> = ({
     setLoading(true);
 
     try {
-      const endpoint = `${apiBaseUrl}/auth/forgot-password`;
+      const endpoint = `${apiBaseUrl}${PLATFORM_FORGOT_PASSWORD_API_PATH}`;
       const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        method: AUTH_HTTP.METHOD_POST,
+        headers: {
+          [AUTH_HTTP.HEADER_CONTENT_TYPE]: AUTH_HTTP.MEDIA_TYPE_JSON,
+        },
         body: JSON.stringify({ email: email.trim() }),
       });
 
@@ -74,7 +83,12 @@ export const ForgotPassword: React.FC<ForgotPasswordProps> = ({
       if (data.resetUrl) {
         setDevResetUrl(data.resetUrl);
       } else if (data.resetToken) {
-        setDevResetUrl(`/reset-password?token=${data.resetToken}`);
+        const resetParams = new URLSearchParams({
+          [AuthQueryParamKey.TOKEN]: data.resetToken,
+        });
+        setDevResetUrl(
+          `${PLATFORM_RESET_PASSWORD_PATH}?${resetParams.toString()}`,
+        );
       }
 
       setIsSubmitted(true);

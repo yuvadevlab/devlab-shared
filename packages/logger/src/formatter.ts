@@ -5,6 +5,11 @@
  */
 
 import type { LogLevel, CorrelationContext, CanonicalLogEvent } from "./types";
+import {
+  ANONYMOUS_USER_ID,
+  LOG_REQUEST_ID_DISPLAY_LENGTH,
+  LOG_USER_ID_DISPLAY_LENGTH,
+} from "./constants";
 
 const ANSI_COLORS: Record<LogLevel, string> = {
   debug: "\x1b[35m", // Magenta
@@ -24,14 +29,16 @@ export function buildContextTags(context?: CorrelationContext): string {
 
   if (context.requestId) {
     const shortReq =
-      context.requestId.length > 8
-        ? context.requestId.slice(0, 8)
+      context.requestId.length > LOG_REQUEST_ID_DISPLAY_LENGTH
+        ? context.requestId.slice(0, LOG_REQUEST_ID_DISPLAY_LENGTH)
         : context.requestId;
     parts.push(`[req:${shortReq}]`);
   }
-  if (context.userId && context.userId !== "anonymous") {
+  if (context.userId && context.userId !== ANONYMOUS_USER_ID) {
     const shortUser =
-      context.userId.length > 12 ? context.userId.slice(0, 12) : context.userId;
+      context.userId.length > LOG_USER_ID_DISPLAY_LENGTH
+        ? context.userId.slice(0, LOG_USER_ID_DISPLAY_LENGTH)
+        : context.userId;
     parts.push(`[usr:${shortUser}]`);
   }
   if (context.tenantId) {

@@ -15,6 +15,7 @@ import {
 } from "./stream-client";
 import { reduceAssistantMessageEvent } from "./sse-parser";
 import {
+  buildGatewayHistoryPayload,
   buildPersistedTurnMetadata,
   createOptimisticTurnMessages,
   dispatchAgentStreamEvent,
@@ -118,10 +119,7 @@ export function useAgentChat({
         attachments,
       );
       const assistantId = assistantSeed.id;
-      const historyPayload = [...messages, userMsg].map((m) => ({
-        role: m.role,
-        content: m.content,
-      }));
+      const historyPayload = buildGatewayHistoryPayload(messages, userMsg);
       setMessages((prev) => [...prev, userMsg, assistantSeed]);
 
       let latestAssistant: AgentChatMessageItem = assistantSeed;

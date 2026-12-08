@@ -97,7 +97,7 @@ export function extractAuthRoles(user?: DevLabRequestUser | null): string[] {
  * @param user - Authenticated request user
  */
 export function isPlatformAdminUser(user?: DevLabRequestUser | null): boolean {
-  if (isM2mCaller(user)) return true;
+  if (isM2mCaller(user)) return !extractAuthTenantId(user);
   const roles = extractAuthRoles(user);
   return (
     roles.includes(DevLabAuthRole.SUPER_ADMIN) ||
@@ -155,7 +155,7 @@ export function hasAppAccess(
 ): boolean {
   if (!user) return false;
   if (isPlatformAdminUser(user)) return true;
-  if (!Array.isArray(user.apps)) return true;
+  if (!Array.isArray(user.apps)) return false;
   if (user.apps.includes("*")) return true;
   const candidates =
     typeof appIdOrAliases === "string" ? [appIdOrAliases] : appIdOrAliases;

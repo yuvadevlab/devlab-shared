@@ -6,7 +6,17 @@
 
 import { ForbiddenError, UnauthorizedError } from "@yuva-devlab/errors";
 import { Logger, loggerWithConfig } from "@yuva-devlab/logger";
-import { DEFAULT_API_KEY_CACHE_TTL_MS } from "@/constants";
+import {
+  API_KEY_PREFIX,
+  AUTH_SERVER_ERROR_MESSAGES,
+  AuthHttpHeader,
+  AuthMediaType,
+  DEFAULT_API_KEY_CACHE_TTL_MS,
+  DEFAULT_API_KEY_VALIDATE_PATH,
+  DEFAULT_BEARER_PREFIX,
+  DEFAULT_M2M_VALIDATE_TIMEOUT_MS,
+  WILDCARD_SCOPE,
+} from "@/constants";
 import type { ApiKeyValidationResult, M2mConfig } from "@/types";
 
 const logger = loggerWithConfig(new Logger("M2mApiKeyValidator"));
@@ -35,14 +45,12 @@ export class M2mApiKeyValidator {
 
   public async validateKey(rawKey: string): Promise<ApiKeyValidationResult> {
     const trimmed = rawKey.trim();
-    if (!trimmed.startsWith("dlk_")) {
-      throw new UnauthorizedError("Malformed API key: expected 'dlk_' prefix");
+    if (!trimmed.startsWith(API_KEY_PREFIX)) {
+      throw new UnauthorizedError(AUTH_SERVER_ERROR_MESSAGES.MALFORMED_API_KEY);
     }
 
     if (!this.authUrl) {
-      throw new UnauthorizedError(
-        "M2mApiKeyValidator: authUrl or portalUrl must be explicitly configured for validation",
-      );
+      throw new UnauthorizedError(AUTH_SERVER_ERROR_MESSAGES.MISSING_AUTH_URL);
     }
 
     const now = Date.now();
@@ -52,13 +60,13 @@ export class M2mApiKeyValidator {
     }
 
     try {
-      const url = `${this.authUrl}/api/v1/api-keys/validate`;
+      const url = `${this.authUrl}${DEFAULT_API_KEY_VALIDATE_PATH}`;
       const res = await fetch(url, {
         headers: {
-          Accept: "application/json",
-          Authorization: `Bearer ${trimmed}`,
+          [AuthHttpHeader.ACCEPT]: AuthMediaType.APPLICATION_JSON,
+          [AuthHttpHeader.AUTHORIZATION]: `${DEFAULT_BEARER_PREFIX}${trimmed}`,
         },
-        signal: AbortSignal.timeout(5000),
+        signal: AbortSignal.timeout(DEFAULT_M2M_VALIDATE_TIMEOUT_MS),
       });
 
       if (!res.ok) {
@@ -69,7 +77,9 @@ export class M2mApiKeyValidator {
 
       const body = (await res.json()) as ApiKeyValidationResult;
       if (!body.valid) {
-        throw new UnauthorizedError(body.reason ?? "Invalid machine API key");
+        throw new UnauthorizedError(
+          body.reason ?? AUTH_SERVER_ERROR_MESSAGES.INVALID_API_KEY,
+        );
       }
 
       this.keyCache.set(trimmed, {
@@ -86,7 +96,7 @@ export class M2mApiKeyValidator {
         err,
       });
       throw new UnauthorizedError(
-        "Authentication service unreachable for API key verification",
+        AUTH_SERVER_ERROR_MESSAGES.AUTH_SERVICE_UNREACHABLE,
       );
     }
   }
@@ -101,8 +111,8 @@ export class M2mApiKeyValidator {
     ) {
       const keyScopes = result.scopes ?? [];
       const hasWildcard =
-        keyScopes.includes("*") ||
-        keyScopes.includes(`${this.requiredClientId}:*`) ||
+        keyScopes.includes(WILDCARD_SCOPE) ||
+        keyScopes.includes(`${this.requiredClientId}:${WILDCARD_SCOPE}`) ||
         keyScopes.includes(this.requiredClientId);
       if (!hasWildcard) {
         throw new ForbiddenError(
@@ -116,7 +126,7 @@ export class M2mApiKeyValidator {
 
     if (this.requiredScopes && this.requiredScopes.length > 0) {
       const keyScopes = result.scopes ?? [];
-      const hasWildcard = keyScopes.includes("*");
+      const hasWildcard = keyScopes.includes(WILDCARD_SCOPE);
       if (!hasWildcard) {
         const hasAll = this.requiredScopes.every((scope) =>
           keyScopes.includes(scope),

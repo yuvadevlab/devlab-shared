@@ -32,6 +32,8 @@ const initialState: ThemeProviderState = {
   resolvedTheme: "dark",
 };
 
+import { THEME_DEFAULTS } from "./constants/theme.constants";
+
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
 /**
@@ -41,12 +43,12 @@ const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
  */
 export function ThemeProvider({
   children,
-  brand: initialBrand = "finai",
-  defaultTheme = "system",
-  storageKey = "yd-theme",
-  brandStorageKey = "yd-brand",
-  attribute = "data-theme",
-  brandAttribute = "data-brand",
+  brand: initialBrand = THEME_DEFAULTS.BRAND,
+  defaultTheme = THEME_DEFAULTS.THEME,
+  storageKey = THEME_DEFAULTS.STORAGE_KEY,
+  brandStorageKey = THEME_DEFAULTS.BRAND_STORAGE_KEY,
+  attribute = THEME_DEFAULTS.ATTRIBUTE,
+  brandAttribute = THEME_DEFAULTS.BRAND_ATTRIBUTE,
   enableSystem = true,
   ...props
 }: ThemeProviderProps) {

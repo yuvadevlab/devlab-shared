@@ -23,3 +23,13 @@ export const SSE_RESPONSE_HEADERS = {
   ACCEL_BUFFERING: "X-Accel-Buffering",
   ACCEL_BUFFERING_VALUE: "no",
 } as const;
+
+/**
+ * Standard SSE frame data line prefix.
+ */
+export const SSE_DATA_PREFIX = "data:";
+
+/**
+ * Standard SSE stream completion sentinel payload.
+ */
+export const SSE_DONE_SENTINEL = "[DONE]";

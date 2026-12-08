@@ -11,18 +11,14 @@ import {
   AuthQueryParamKey,
   AuthStorageKey,
 } from "../constants/auth.constants";
+import {
+  DEFAULT_PUBLIC_ASSET_PATHS,
+  ROBOTS_NOINDEX_HEADER,
+  ROBOTS_NOINDEX_VALUE,
+} from "../constants/endpoints.constants";
 import { isJwtExpired } from "../jwt/jwt";
+import { verifyEdgeJwt } from "../jwt/edge-verify";
 import { buildPortalLoginUrl, isPublicRoute } from "../rbac/rbac";
-
-const DEFAULT_PUBLIC_ASSET_PATHS = new Set([
-  "/apple-icon",
-  "/opengraph-image",
-  "/icon.svg",
-  "/favicon.ico",
-  "/manifest.webmanifest",
-  "/robots.txt",
-  "/sitemap.xml",
-]);
 
 /**
  * Minimal Next.js NextRequest structural interface (avoids hard Next.js version coupling).
@@ -80,6 +76,8 @@ export interface DevLabMiddlewareConfig {
   appId: string;
   /** Base URL of the DevLab Portal web application */
   portalWebUrl: string;
+  /** Optional Portal API base URL; when set, verifies RS256 JWKS signatures on Edge requests */
+  portalApiUrl?: string;
   /** `NextResponse` from `next/server` */
   nextResponse: NextResponseFactory;
   /** Exact public marketing/SEO route paths that never require authentication */
@@ -113,7 +111,9 @@ export function createDevLabMiddleware(config: DevLabMiddlewareConfig) {
   ]);
   const cookieMaxAge = config.cookieMaxAgeSeconds ?? 604_800;
 
-  return function devLabMiddleware(request: NextRequestLike): NextResponseLike {
+  return async function devLabMiddleware(
+    request: NextRequestLike,
+  ): Promise<NextResponseLike> {
     const { pathname, searchParams } = request.nextUrl;
 
     if (
@@ -133,7 +133,15 @@ export function createDevLabMiddleware(config: DevLabMiddlewareConfig) {
       cleanUrl.searchParams.delete(AuthQueryParamKey.TOKEN);
       cleanUrl.searchParams.delete(AuthQueryParamKey.ACCESS_TOKEN);
 
-      if (isJwtExpired(tokenParam)) {
+      const isTokenValid = config.portalApiUrl
+        ? Boolean(
+            await verifyEdgeJwt(tokenParam, {
+              portalApiUrl: config.portalApiUrl,
+            }),
+          )
+        : !isJwtExpired(tokenParam);
+
+      if (!isTokenValid) {
         return config.nextResponse.redirect(
           buildPortalLoginUrl({
             portalWebUrl: config.portalWebUrl,
@@ -167,7 +175,14 @@ export function createDevLabMiddleware(config: DevLabMiddlewareConfig) {
       request.cookies.get(AuthStorageKey.TOKEN)?.value ||
       request.cookies.get(AuthStorageKey.ACCESS_TOKEN_LEGACY)?.value;
 
-    const isAuthenticated = Boolean(cookieToken && !isJwtExpired(cookieToken));
+    const isAuthenticated = Boolean(
+      cookieToken &&
+      (config.portalApiUrl
+        ? await verifyEdgeJwt(cookieToken, {
+            portalApiUrl: config.portalApiUrl,
+          })
+        : !isJwtExpired(cookieToken)),
+    );
     if (!isAuthenticated) {
       const response = config.nextResponse.redirect(
         buildPortalLoginUrl({
@@ -178,7 +193,7 @@ export function createDevLabMiddleware(config: DevLabMiddlewareConfig) {
           prompt: cookieToken ? AuthPrompt.LOGIN : undefined,
         }),
       );
-      response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+      response.headers.set(ROBOTS_NOINDEX_HEADER, ROBOTS_NOINDEX_VALUE);
       if (cookieToken) {
         response.cookies.delete(AuthStorageKey.TOKEN);
         response.cookies.delete(AuthStorageKey.ACCESS_TOKEN_LEGACY);
@@ -187,7 +202,7 @@ export function createDevLabMiddleware(config: DevLabMiddlewareConfig) {
     }
 
     const response = config.nextResponse.next();
-    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    response.headers.set(ROBOTS_NOINDEX_HEADER, ROBOTS_NOINDEX_VALUE);
     return response;
   };
 }

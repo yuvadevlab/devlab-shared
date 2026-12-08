@@ -75,11 +75,11 @@ export const DevLabAuthProvider: React.FC<DevLabAuthProviderProps> = ({
           status?: string;
           isActive?: boolean;
         };
-        if (data.status === "INACTIVE" || data.isActive === false) {
+        if (data.status === AppStatus.INACTIVE || data.isActive === false) {
           setAppStatus(AppStatus.INACTIVE);
           return;
         }
-        if (data.status === "MAINTENANCE") {
+        if (data.status === AppStatus.MAINTENANCE) {
           setAppStatus(AppStatus.MAINTENANCE);
           return;
         }

@@ -10,6 +10,7 @@ import {
   AuthQueryParamKey,
   DevLabUserRole,
 } from "../constants/auth.constants";
+import { PLATFORM_LOGIN_PATH } from "../constants/endpoints.constants";
 
 /**
  * Options for building a DevLab Portal SSO login redirect URL.
@@ -45,7 +46,7 @@ export function buildPortalLoginUrl(options: PortalLoginUrlOptions): string {
   if (options.prompt) {
     params.set(AuthQueryParamKey.PROMPT, options.prompt);
   }
-  return `${base}/login?${params.toString()}`;
+  return `${base}${PLATFORM_LOGIN_PATH}?${params.toString()}`;
 }
 
 /**
@@ -151,7 +152,7 @@ export function hasAppAccess(
 ): boolean {
   if (!user) return false;
   if (isPlatformAdmin(user)) return true;
-  if (!Array.isArray(user.apps)) return true;
+  if (!Array.isArray(user.apps)) return false;
   if (user.apps.includes("*")) return true;
   const candidates =
     typeof appIdOrAliases === "string" ? [appIdOrAliases] : appIdOrAliases;
