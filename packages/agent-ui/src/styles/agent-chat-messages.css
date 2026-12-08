@@ -16,8 +16,8 @@
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    overflow-anchor: none;
     padding: 28px 20px 24px;
-    scroll-behavior: smooth;
   }
 
   .dl-agent-chat__stream {
@@ -234,5 +234,11 @@
   .dl-agent-chat__trace-empty {
     color: var(--muted-foreground);
     font-size: 11px;
+  }
+
+  @media (max-width: 640px) {
+    .dl-agent-chat__viewport {
+      padding: 16px 12px;
+    }
   }
 }
