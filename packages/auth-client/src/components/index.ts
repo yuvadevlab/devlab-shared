@@ -6,6 +6,7 @@
 
 export * from "./access-denied-screen";
 export * from "./app-unavailable-screen";
+export * from "./permission-gate";
 export * from "./user-button";
 export * from "./auth-card";
 export * from "./auth-input";

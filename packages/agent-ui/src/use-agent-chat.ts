@@ -5,6 +5,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AgentStreamEventType } from "@yuva-devlab/agent-protocol";
 import type { PromptInputAttachmentItem } from "@yuva-devlab/ui";
 import { AgentMessageRole, AgentStreamStatus } from "./enums";
 import {
@@ -12,7 +13,9 @@ import {
   resolveTransportHeaders,
   streamAgentGateway,
 } from "./stream-client";
+import { reduceAssistantMessageEvent } from "./sse-parser";
 import {
+  buildPersistedTurnMetadata,
   createOptimisticTurnMessages,
   dispatchAgentStreamEvent,
   formatFriendlyStreamError,
@@ -22,9 +25,7 @@ import { useAgentRunActions } from "./use-agent-run-actions";
 import { useAgentThreads } from "./use-agent-threads";
 import type {
   AgentChatMessageItem,
-  AgentCompactionEvent,
   AgentTraceLogItem,
-  AgentTurnUsage,
   UseAgentChatOptions,
 } from "./types";
 
@@ -123,9 +124,7 @@ export function useAgentChat({
       }));
       setMessages((prev) => [...prev, userMsg, assistantSeed]);
 
-      let assistantText = "";
-      let capturedUsage: AgentTurnUsage | undefined;
-      const capturedCompactions: AgentCompactionEvent[] = [];
+      let latestAssistant: AgentChatMessageItem = assistantSeed;
       try {
         const headers = await resolveHeaders();
         const body = buildGatewayRequestBody({
@@ -146,17 +145,10 @@ export function useAgentChat({
           body,
           signal: controller.signal,
           onEvent: (event) => {
-            if (event.type === "token") assistantText += event.content;
-            else if (event.type === "token_replace")
-              assistantText = event.content;
-            else if (event.type === "usage") capturedUsage = { ...event };
-            else if (event.type === "context_compaction")
-              capturedCompactions.push({
-                beforeTokens: event.beforeTokens,
-                afterTokens: event.afterTokens,
-                strategy: event.strategy,
-                timestamp: event.timestamp ?? new Date().toISOString(),
-              });
+            latestAssistant = reduceAssistantMessageEvent(
+              latestAssistant,
+              event,
+            ).message;
             dispatchAgentStreamEvent({
               event,
               assistantId,
@@ -168,23 +160,21 @@ export function useAgentChat({
               setStatus,
               onPhaseChange,
             });
+            if (event.type === AgentStreamEventType.CONFIRMATION_REQUIRED) {
+              void saveThreadMessage(
+                targetThreadId,
+                AgentMessageRole.ASSISTANT,
+                latestAssistant.content,
+                buildPersistedTurnMetadata(latestAssistant),
+              );
+            }
           },
         });
-        const metadata =
-          capturedUsage || capturedCompactions.length > 0
-            ? {
-                usage: capturedUsage,
-                compactions:
-                  capturedCompactions.length > 0
-                    ? capturedCompactions
-                    : undefined,
-              }
-            : undefined;
         void saveThreadMessage(
           targetThreadId,
           AgentMessageRole.ASSISTANT,
-          assistantText,
-          metadata,
+          latestAssistant.content,
+          buildPersistedTurnMetadata(latestAssistant),
         );
         setStatus((curr) =>
           curr === AgentStreamStatus.AWAITING_APPROVAL
