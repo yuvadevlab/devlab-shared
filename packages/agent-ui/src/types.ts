@@ -4,7 +4,6 @@
  * @module @yuva-devlab/agent-ui/types
  */
 
-import type { CSSProperties, ReactNode } from "react";
 import type {
   AgentActivityPayload,
   AgentCard,
@@ -18,11 +17,8 @@ import type {
   PhaseStatus,
 } from "@yuva-devlab/agent-protocol";
 import type { PromptInputAttachmentItem } from "@yuva-devlab/ui";
-import type { AgentChatCopy } from "./constants";
 import type {
   AgentApprovalState,
-  AgentChatLayout,
-  AgentChatSlot,
   AgentFeedbackRating,
   AgentMessageRole,
   AgentStreamStatus,
@@ -53,6 +49,8 @@ export interface AgentConfirmationState {
   tool: string;
   card: AgentCard;
   state: AgentApprovalState;
+  outcomeSummary?: string;
+  result?: unknown;
   version?: number;
   reason?: string;
   expectedOutcome?: string;
@@ -115,6 +113,7 @@ export interface AgentChatMessageItem {
   activities?: AgentActivityPayload[];
   toolCalls?: AgentToolCallState[];
   confirmations?: AgentConfirmationState[];
+  actionOutcomes?: string[];
   sources?: AgentSourceReference[];
   cards?: AgentCard[];
   compactions?: AgentCompactionEvent[];
@@ -185,6 +184,8 @@ export interface AgentChatTransportConfig {
     actionId: string,
     approved: boolean,
     editedParams?: Record<string, string | number | boolean>,
+    runId?: string,
+    version?: number,
   ) => Promise<void>;
   appSlug: string;
   profileSlug?: string;
@@ -210,25 +211,6 @@ import type {
 } from "./types.persistence";
 export type { AgentPersistedMessageMetadata, AgentThreadAdapter };
 
-/** Custom slot and domain card renderers injected by consumer apps. */
-export interface AgentChatRenderers {
-  toolRenderers?: Record<string, (tool: AgentToolCallState) => ReactNode>;
-  cardRenderers?: Record<string, (card: AgentCard) => ReactNode>;
-  renderConfirmation?: (
-    confirmation: AgentConfirmationState,
-    onResolve: (
-      actionId: string,
-      approved: boolean,
-      editedParams?: Record<string, string | number | boolean>,
-    ) => void,
-  ) => ReactNode;
-  renderEmptyState?: (onSelectPrompt: (prompt: string) => void) => ReactNode;
-  renderHeaderActions?: () => ReactNode;
-  renderSidebarHeader?: () => ReactNode;
-  renderMessageFooter?: (message: AgentChatMessageItem) => ReactNode;
-  renderComposerFooter?: () => ReactNode;
-}
-
 /** Options accepted by {@link useAgentChat}. */
 export interface UseAgentChatOptions {
   transport: AgentChatTransportConfig;
@@ -249,40 +231,4 @@ export interface UseAgentChatOptions {
 export type AgentStarterPrompt =
   string | { label: string; prompt: string; icon?: string };
 
-/** Top-level props for {@link AgentChat}. */
-export interface AgentChatProps {
-  transport: AgentChatTransportConfig;
-  threadAdapter?: AgentThreadAdapter;
-  initialThreads?: AgentChatThread[];
-  initialMessages?: AgentChatMessageItem[];
-  layout?: AgentChatLayout;
-  showSidebar?: boolean;
-  /** Initial desktop sidebar open state when uncontrolled (defaults to true). */
-  defaultSidebarOpen?: boolean;
-  /** Controlled desktop sidebar open state. */
-  sidebarOpen?: boolean;
-  /** Callback fired when the sidebar open state changes. */
-  onSidebarOpenChange?: (open: boolean) => void;
-  /** Controlled fullscreen focus mode state. */
-  fullscreen?: boolean;
-  /** Callback fired when fullscreen focus mode toggles. */
-  onFullscreenChange?: (open: boolean) => void;
-  showTraceInspector?: boolean;
-  features?: AgentChatFeaturesConfig;
-  starterPrompts?: AgentStarterPrompt[];
-  models?: AgentModelOption[];
-  defaultModelId?: string;
-  slashCommands?: AgentSlashCommand[];
-  mentions?: AgentMentionItem[];
-  copy?: Partial<AgentChatCopy>;
-  classNames?: Partial<Record<AgentChatSlot, string>>;
-  style?: CSSProperties;
-  renderers?: AgentChatRenderers;
-  onPhaseChange?: (phase: ExecutionPhase, status: PhaseStatus) => void;
-  onStatusChange?: (status: AgentStreamStatus) => void;
-  /** Callback fired when the user submits thumbs-up or thumbs-down feedback on an assistant message. */
-  onFeedback?: (
-    message: AgentChatMessageItem,
-    rating: AgentFeedbackRating,
-  ) => Promise<void> | void;
-}
+export type { AgentChatProps, AgentChatRenderers } from "./agent-chat.types";

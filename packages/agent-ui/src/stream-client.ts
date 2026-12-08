@@ -4,7 +4,10 @@
  * @module @yuva-devlab/agent-ui/stream-client
  */
 
-import type { AgentStreamEvent } from "@yuva-devlab/agent-protocol";
+import {
+  AgentStreamEventType,
+  type AgentStreamEvent,
+} from "@yuva-devlab/agent-protocol";
 import type { PromptInputAttachmentItem } from "@yuva-devlab/ui";
 import { parseAgentSseChunk } from "./sse-parser";
 import type { AgentChatTransportConfig } from "./types";
@@ -57,6 +60,52 @@ export interface StreamAgentGatewayParams {
   onEvent: (event: AgentStreamEvent) => void;
 }
 
+function createFrameEventDispatcher(
+  onEvent: (event: AgentStreamEvent) => void,
+) {
+  type TokenEvent = Extract<
+    AgentStreamEvent,
+    { type: typeof AgentStreamEventType.TOKEN }
+  >;
+  let pendingToken: TokenEvent | null = null;
+  let frameId: number | null = null;
+
+  const flush = () => {
+    if (frameId !== null && typeof cancelAnimationFrame === "function") {
+      cancelAnimationFrame(frameId);
+    }
+    frameId = null;
+    if (!pendingToken) return;
+    const event = pendingToken;
+    pendingToken = null;
+    onEvent(event);
+  };
+
+  return {
+    dispatch(event: AgentStreamEvent) {
+      if (event.type !== AgentStreamEventType.TOKEN) {
+        flush();
+        onEvent(event);
+        return;
+      }
+
+      pendingToken = pendingToken
+        ? { ...event, content: pendingToken.content + event.content }
+        : event;
+      if (frameId !== null) return;
+      if (typeof requestAnimationFrame !== "function") {
+        flush();
+        return;
+      }
+      frameId = requestAnimationFrame(() => {
+        frameId = null;
+        flush();
+      });
+    },
+    flush,
+  };
+}
+
 /**
  * Executes a POST SSE stream request and dispatches decoded {@link AgentStreamEvent} frames.
  */
@@ -81,16 +130,21 @@ export async function streamAgentGateway({
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let sseBuffer = "";
+  const dispatcher = createFrameEventDispatcher(onEvent);
 
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    sseBuffer += decoder.decode(value, { stream: true });
-    const { events, remainder } = parseAgentSseChunk(sseBuffer);
-    sseBuffer = remainder;
-    for (const event of events) {
-      onEvent(event);
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      sseBuffer += decoder.decode(value, { stream: true });
+      const { events, remainder } = parseAgentSseChunk(sseBuffer);
+      sseBuffer = remainder;
+      for (const event of events) {
+        dispatcher.dispatch(event);
+      }
     }
+  } finally {
+    dispatcher.flush();
   }
 }
 
@@ -133,14 +187,20 @@ export async function reconnectAgentStream(params: {
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let sseBuffer = "";
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    sseBuffer += decoder.decode(value, { stream: true });
-    const { events, remainder } = parseAgentSseChunk(sseBuffer);
-    sseBuffer = remainder;
-    for (const event of events) {
-      params.onEvent(event);
+  const dispatcher = createFrameEventDispatcher(params.onEvent);
+
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      sseBuffer += decoder.decode(value, { stream: true });
+      const { events, remainder } = parseAgentSseChunk(sseBuffer);
+      sseBuffer = remainder;
+      for (const event of events) {
+        dispatcher.dispatch(event);
+      }
     }
+  } finally {
+    dispatcher.flush();
   }
 }
