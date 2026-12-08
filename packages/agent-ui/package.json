@@ -1,6 +1,6 @@
 {
   "name": "@yuva-devlab/agent-ui",
-  "version": "2.0.2",
+  "version": "3.0.1",
   "description": "Reusable, customizable, theme-adaptive Agentic Chat UI composite built on @yuva-devlab/ui and @yuva-devlab/agent-protocol",
   "repository": {
     "type": "git",
@@ -46,8 +46,8 @@
     "clean": "rm -rf dist node_modules .turbo"
   },
   "peerDependencies": {
-    "@yuva-devlab/agent-protocol": "^0.4.0",
-    "@yuva-devlab/ui": "^5.1.0",
+    "@yuva-devlab/agent-protocol": "^0.4.1",
+    "@yuva-devlab/ui": "^5.2.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

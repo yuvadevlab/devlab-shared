@@ -1,5 +1,17 @@
 # @yuva-devlab/ui
 
+## 5.2.1
+
+### Patch Changes
+
+- e6dd312: Harden PKCE S256 SSO handoff, JWKS edge verification, fail-closed RBAC, native Anthropic Messages SSE streaming, ReadOnlyBoundary interaction blocking, AgentUI confirmation/turn summaries, and standardized constants across packages.
+
+## 5.2.0
+
+### Minor Changes
+
+- b85744d: Add `<Show>` and `<ReadOnlyBoundary>` primitives to `@yuva-devlab/ui` (with Storybook and UI Docs entries) and `<PermissionGate>` + `usePermissionCheck` to `@yuva-devlab/auth-client`.
+
 ## 5.1.0
 
 ### Minor Changes
