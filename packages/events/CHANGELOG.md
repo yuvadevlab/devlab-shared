@@ -1,5 +1,13 @@
 # @yuva-devlab/events
 
+## 0.2.8
+
+### Patch Changes
+
+- Updated dependencies [e6dd312]
+  - @yuva-devlab/errors@0.2.1
+  - @yuva-devlab/logger@1.3.4
+
 ## 0.2.7
 
 ### Patch Changes

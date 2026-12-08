@@ -1,5 +1,13 @@
 # @yuva-devlab/billing
 
+## 0.2.5
+
+### Patch Changes
+
+- Updated dependencies [e6dd312]
+  - @yuva-devlab/errors@0.2.1
+  - @yuva-devlab/logger@1.3.4
+
 ## 0.2.4
 
 ### Patch Changes
