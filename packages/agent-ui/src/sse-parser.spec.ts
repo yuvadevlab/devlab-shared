@@ -94,6 +94,13 @@ describe("reduceAssistantMessageEvent", () => {
     expect(msg.toolCalls?.[0]?.retryCount).toBe(1);
 
     msg = reduceAssistantMessageEvent(msg, {
+      type: AgentStreamEventType.TOOL_CALL,
+      tool: "fetch_holdings",
+      runId: "run-99",
+      callId: "call-2",
+      category: AgentToolCategory.DATABASE,
+    }).message;
+    msg = reduceAssistantMessageEvent(msg, {
       type: AgentStreamEventType.TOOL_RESULT,
       tool: "fetch_holdings",
       callId: "call-1",
@@ -102,6 +109,7 @@ describe("reduceAssistantMessageEvent", () => {
       durationMs: 42,
     }).message;
     expect(msg.toolCalls?.[0]?.status).toBe("success");
+    expect(msg.toolCalls?.[1]?.status).toBe("running");
 
     const conf = reduceAssistantMessageEvent(msg, {
       type: AgentStreamEventType.CONFIRMATION_REQUIRED,

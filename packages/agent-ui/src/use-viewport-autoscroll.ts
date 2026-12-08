@@ -4,8 +4,17 @@
  * @module @yuva-devlab/agent-ui/use-viewport-autoscroll
  */
 
-import { useEffect, useRef, useState, type WheelEvent } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type WheelEvent,
+} from "react";
 import { AGENT_CHAT_DEFAULTS } from "./constants";
+
+const useClientLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /** Manages smart auto-scroll and "jump to latest" state for a streaming chat viewport. */
 export function useViewportAutoScroll(
@@ -16,6 +25,7 @@ export function useViewportAutoScroll(
   const isPinnedRef = useRef(true);
   const prevCountRef = useRef(messageCount);
   const [showJumpButton, setShowJumpButton] = useState(false);
+  const hasMessages = messageCount > 0;
 
   const scrollToBottom = () => {
     const el = scrollRef.current;
@@ -24,14 +34,14 @@ export function useViewportAutoScroll(
     el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   };
 
-  useEffect(() => {
+  useClientLayoutEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
     const isNewTurn = messageCount > prevCountRef.current;
     prevCountRef.current = messageCount;
     if (isNewTurn) {
       isPinnedRef.current = true;
-      el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+      el.scrollTop = el.scrollHeight;
       return;
     }
     if (isPinnedRef.current) {
@@ -39,13 +49,25 @@ export function useViewportAutoScroll(
     }
   }, [messageCount, latestTick]);
 
+  useClientLayoutEffect(() => {
+    const el = scrollRef.current;
+    const content = el?.firstElementChild;
+    if (!el || !content || typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver(() => {
+      if (isPinnedRef.current) el.scrollTop = el.scrollHeight;
+    });
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, [hasMessages]);
+
   const handleScroll = () => {
     const el = scrollRef.current;
     if (!el) return;
     const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
     const isFar =
       distanceFromBottom > AGENT_CHAT_DEFAULTS.AUTO_SCROLL_THRESHOLD_PX;
-    if (!isFar) isPinnedRef.current = true;
+    isPinnedRef.current = !isFar;
     setShowJumpButton(isFar);
   };
 

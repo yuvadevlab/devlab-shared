@@ -5,7 +5,7 @@
  */
 
 import { useState } from "react";
-import { ArrowDown, Bot, Sparkles, User } from "lucide-react";
+import { ArrowDown, Bot, User } from "lucide-react";
 import {
   Button,
   Markdown,
@@ -14,8 +14,6 @@ import {
   MessageAvatar,
   MessageContent,
   Shimmer,
-  Suggestion,
-  SuggestionList,
 } from "@yuva-devlab/ui";
 import { type AgentChatCopy } from "../constants";
 import { useViewportAutoScroll } from "../use-viewport-autoscroll";
@@ -31,6 +29,7 @@ import type {
   AgentChatRenderers,
   AgentStarterPrompt,
 } from "../types";
+import { AgentChatEmptyState } from "./agent-chat-empty-state";
 import { AgentChatTurnDetails } from "./agent-chat-turn-details";
 
 export interface AgentChatViewportProps {
@@ -97,42 +96,15 @@ export function AgentChatViewport({
   };
 
   if (messages.length === 0) {
-    if (renderers?.renderEmptyState) {
-      return (
-        <div className={`dl-agent-chat__viewport ${className ?? ""}`.trim()}>
-          {renderers.renderEmptyState(onSelectPrompt)}
-        </div>
-      );
-    }
-
     return (
-      <div className={`dl-agent-chat__viewport ${className ?? ""}`.trim()}>
-        <div
-          className={`dl-agent-chat__empty ${emptyStateClassName ?? ""}`.trim()}
-        >
-          <div className="dl-agent-chat__empty-badge">
-            <Sparkles size={20} />
-          </div>
-          <h3>{copy.emptyTitle}</h3>
-          <p>{copy.emptyDescription}</p>
-          {starterPrompts.length > 0 && (
-            <SuggestionList className="dl-agent-chat__starters">
-              {starterPrompts.map((item, idx) => {
-                const label = typeof item === "string" ? item : item.label;
-                const prompt = typeof item === "string" ? item : item.prompt;
-                return (
-                  <Suggestion
-                    key={`${label}-${idx}`}
-                    onClick={() => onSelectPrompt(prompt)}
-                  >
-                    {label}
-                  </Suggestion>
-                );
-              })}
-            </SuggestionList>
-          )}
-        </div>
-      </div>
+      <AgentChatEmptyState
+        starterPrompts={starterPrompts}
+        copy={copy}
+        className={className}
+        emptyStateClassName={emptyStateClassName}
+        renderers={renderers}
+        onSelectPrompt={onSelectPrompt}
+      />
     );
   }
 

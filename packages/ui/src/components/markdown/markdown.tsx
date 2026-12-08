@@ -55,7 +55,7 @@ function extractCallout(
  * Shared GFM Markdown renderer with built-in streaming typing indicator,
  * blinking cursor, and theme-aware semantic callouts (`[!TIP]`, `[!NOTE]`, `[!WARNING]`, `[!SUCCESS]`).
  */
-export function Markdown({
+export const Markdown = React.memo(function Markdown({
   content,
   streaming = false,
   className,
@@ -108,4 +108,4 @@ export function Markdown({
       </ReactMarkdown>
     </div>
   );
-}
+});

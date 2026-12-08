@@ -14,8 +14,8 @@ import {
   streamAgentGateway,
 } from "./stream-client";
 import { reduceAssistantMessageEvent } from "./sse-parser";
+import { buildGatewayHistoryPayload } from "./use-agent-confirmation.helpers";
 import {
-  buildGatewayHistoryPayload,
   buildPersistedTurnMetadata,
   createOptimisticTurnMessages,
   dispatchAgentStreamEvent,
@@ -30,9 +30,7 @@ import type {
   UseAgentChatOptions,
 } from "./types";
 
-/**
- * Manages agentic chat state, SSE streaming, thread switching, and HITL confirmations.
- */
+/** Manages agentic chat state, streaming, thread switching, and confirmations. */
 export function useAgentChat({
   transport,
   threadAdapter,
@@ -62,7 +60,6 @@ export function useAgentChat({
   useEffect(() => {
     onStatusChange?.(status);
   }, [onStatusChange, status]);
-
   const stopGeneration = useCallback(() => {
     abortRef.current?.abort();
     abortRef.current = null;
@@ -204,10 +201,12 @@ export function useAgentChat({
   const { resolveConfirmation, retryStep, reconnectRun } = useAgentRunActions({
     transport,
     activeThreadId,
+    messages,
     abortRef,
     resolveHeaders,
     setMessages,
     setStatus,
+    setError,
   });
 
   const dismissError = useCallback(() => {
