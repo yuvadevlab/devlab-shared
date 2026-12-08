@@ -1,5 +1,11 @@
 # @yuva-devlab/ui
 
+## 5.2.0
+
+### Minor Changes
+
+- b85744d: Add `<Show>` and `<ReadOnlyBoundary>` primitives to `@yuva-devlab/ui` (with Storybook and UI Docs entries) and `<PermissionGate>` + `usePermissionCheck` to `@yuva-devlab/auth-client`.
+
 ## 5.1.0
 
 ### Minor Changes
