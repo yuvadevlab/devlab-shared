@@ -32,6 +32,7 @@ export const SignIn: React.FC<SignInProps> = ({
   legalConfig,
   legalFooter,
   showLegalFooter,
+  appId,
 }) => {
   const auth = useContext(DevLabAuthContext);
   const [email, setEmail] = useState("");
@@ -58,9 +59,11 @@ export const SignIn: React.FC<SignInProps> = ({
     setLoading(true);
 
     try {
+      const effectiveAppId = appId ?? auth?.clientId;
       const data = await executeAuthRequest(`${apiBaseUrl}/auth/login`, {
         email: email.trim(),
         password,
+        ...(effectiveAppId ? { appId: effectiveAppId } : {}),
       });
 
       const authUser = toAuthUser(data.user, email);

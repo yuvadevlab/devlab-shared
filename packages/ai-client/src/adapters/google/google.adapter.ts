@@ -4,9 +4,18 @@
  * @module @yuva-devlab/ai-client
  */
 
-import { DomainError, ErrorCode, ModelTimeoutError } from "@yuva-devlab/errors";
+import {
+  DomainError,
+  ErrorCode,
+  HttpStatus,
+  ModelTimeoutError,
+} from "@yuva-devlab/errors";
 import { Logger, loggerWithConfig } from "@yuva-devlab/logger";
-import { AI_DEFAULT_MODELS, AI_ENDPOINTS } from "@/constants";
+import {
+  AI_DEFAULT_MODELS,
+  AI_ENDPOINTS,
+  AI_EXECUTION_DEFAULTS,
+} from "@/constants";
 import {
   FinishReason,
   type ILLMProvider,
@@ -166,34 +175,21 @@ export class GoogleAdapter implements ILLMProvider {
     const model = request.model || defaultModel;
     const url = `${baseUrl}/models/${model}:streamGenerateContent?alt=sse&key=${apiKey}`;
 
-    let response = await fetch(url, {
+    const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(buildGeminiRequestBody(request)),
-      signal: AbortSignal.timeout(6000),
-    }).catch(() => null);
-
-    if (
-      !response ||
-      (!response.ok && (response.status === 503 || response.status === 404))
-    ) {
-      logger.warn("[stream] Primary model unavailable, using fallback", {
-        model,
-        status: response?.status,
-      });
-      const fallbackUrl = `${baseUrl}/models/gemini-2.5-flash:streamGenerateContent?alt=sse&key=${apiKey}`;
-      response = await fetch(fallbackUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(buildGeminiRequestBody(request)),
-      });
-    }
+      signal: AbortSignal.timeout(
+        request.timeoutMs ??
+          AI_EXECUTION_DEFAULTS.GEMINI_STREAM_CONNECT_TIMEOUT_MS,
+      ),
+    });
 
     if (!response.ok || !response.body) {
       throw new DomainError(
         `Gemini streaming error HTTP ${response.status}`,
         ErrorCode.MODEL_PROVIDER_ERROR,
-        502,
+        response.status >= 500 ? response.status : HttpStatus.BAD_GATEWAY,
       );
     }
 

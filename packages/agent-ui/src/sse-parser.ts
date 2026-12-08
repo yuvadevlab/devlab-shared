@@ -6,6 +6,8 @@
 
 import {
   AgentStreamEventType,
+  SSE_DATA_PREFIX,
+  SSE_DONE_SENTINEL,
   type AgentStreamEvent,
 } from "@yuva-devlab/agent-protocol";
 import { AgentApprovalState } from "./enums";
@@ -25,12 +27,12 @@ export function parseAgentSseChunk(buffer: string): {
   for (const frame of frames) {
     const dataLines = frame
       .split("\n")
-      .filter((line) => line.startsWith("data:"))
-      .map((line) => line.slice(5).trimStart());
+      .filter((line) => line.startsWith(SSE_DATA_PREFIX))
+      .map((line) => line.slice(SSE_DATA_PREFIX.length).trimStart());
 
     if (dataLines.length === 0) continue;
     const rawJson = dataLines.join("\n").trim();
-    if (!rawJson || rawJson === "[DONE]") continue;
+    if (!rawJson || rawJson === SSE_DONE_SENTINEL) continue;
 
     try {
       const parsed = JSON.parse(rawJson) as AgentStreamEvent;

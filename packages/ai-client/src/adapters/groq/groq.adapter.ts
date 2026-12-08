@@ -6,7 +6,11 @@
 
 import { DomainError, ErrorCode, ModelTimeoutError } from "@yuva-devlab/errors";
 import { Logger, loggerWithConfig } from "@yuva-devlab/logger";
-import { AI_DEFAULT_MODELS, AI_ENDPOINTS } from "@/constants";
+import {
+  AI_DEFAULT_MODELS,
+  AI_ENDPOINTS,
+  AI_EXECUTION_DEFAULTS,
+} from "@/constants";
 import {
   FinishReason,
   type ILLMProvider,
@@ -187,8 +191,14 @@ export class GroqAdapter implements ILLMProvider {
         model,
         messages: mapGroqMessages(request.messages),
         temperature: request.temperature,
+        max_tokens:
+          request.maxTokens ?? AI_EXECUTION_DEFAULTS.DEFAULT_MAX_OUTPUT_TOKENS,
         stream: true,
+        stream_options: { include_usage: true },
       }),
+      signal: AbortSignal.timeout(
+        request.timeoutMs ?? AI_EXECUTION_DEFAULTS.DEFAULT_TIMEOUT_MS,
+      ),
     });
 
     if (!response.ok || !response.body) {

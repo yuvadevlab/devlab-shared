@@ -5,6 +5,7 @@
  */
 
 import { ResiliencePipeline } from "@/pipeline";
+import { DB_RESILIENCE_DEFAULTS } from "@/constants";
 
 /**
  * Options tailoring resilience policies for database queries.
@@ -32,7 +33,7 @@ export function createDatabaseResiliencePipeline<T>(
 ): ResiliencePipeline<T> {
   const operationName = options.operationName ?? "database_query";
   return ResiliencePipeline.builder<T>()
-    .withTimeout(options.timeoutMs ?? 5000, {
+    .withTimeout(options.timeoutMs ?? DB_RESILIENCE_DEFAULTS.TIMEOUT_MS, {
       operationName: `db:${operationName}`,
     })
     .withBulkhead({
@@ -42,8 +43,8 @@ export function createDatabaseResiliencePipeline<T>(
     })
     .withRetry({
       maxAttempts: options.maxRetries ?? 3,
-      initialDelayMs: 100,
-      maxDelayMs: 2000,
+      initialDelayMs: DB_RESILIENCE_DEFAULTS.INITIAL_DELAY_MS,
+      maxDelayMs: DB_RESILIENCE_DEFAULTS.MAX_DELAY_MS,
       backoffStrategy: "exponential",
       jitterStrategy: "full",
     })

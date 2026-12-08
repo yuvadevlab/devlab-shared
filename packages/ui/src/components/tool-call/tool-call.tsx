@@ -96,6 +96,19 @@ export const ToolCallHeader = React.forwardRef<
 );
 ToolCallHeader.displayName = "ToolCallHeader";
 
+function formatToolArgValue(val: unknown): string {
+  if (val === null || val === undefined) return "";
+  if (typeof val !== "object") return String(val);
+  try {
+    const serialized = JSON.stringify(val);
+    return serialized.length > 120
+      ? `${serialized.slice(0, 117)}...`
+      : serialized;
+  } catch {
+    return String(val);
+  }
+}
+
 export const ToolCallArgs = React.forwardRef<HTMLDivElement, ToolCallArgsProps>(
   ({ className, args, ...props }, ref) => {
     const isObject = typeof args === "object" && args !== null;
@@ -105,7 +118,7 @@ export const ToolCallArgs = React.forwardRef<HTMLDivElement, ToolCallArgsProps>(
         {isObject ? (
           Object.entries(args).map(([key, val]) => (
             <span key={key} className="dl-tool-call__arg-pill">
-              <strong>{key}:</strong> {String(val)}
+              <strong>{key}:</strong> {formatToolArgValue(val)}
             </span>
           ))
         ) : (

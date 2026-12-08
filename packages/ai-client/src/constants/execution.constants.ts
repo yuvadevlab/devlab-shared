@@ -16,4 +16,40 @@ export const AI_EXECUTION_DEFAULTS = Object.freeze({
   DEFAULT_MAX_OUTPUT_TOKENS: 4096,
   /** Default retry limit for self-healing structured JSON output extraction */
   DEFAULT_MAX_REPAIR_RETRIES: 2,
+  /** Stream connection timeout in milliseconds for Google Gemini SSE requests */
+  GEMINI_STREAM_CONNECT_TIMEOUT_MS: 6_000,
 });
+
+/** Canonical AI structured response format identifiers */
+export enum AiResponseFormat {
+  JSON_OBJECT = "json_object",
+}
+
+/** Standard DOM AbortError name */
+export const DOM_ABORT_ERROR_NAME = "AbortError";
+
+/** Standard OpenAI-compatible finish reason values */
+export enum OpenAiFinishReason {
+  LENGTH = "length",
+  TOOL_CALLS = "tool_calls",
+}
+
+/** Google Gemini finish reason values */
+export enum GeminiFinishReason {
+  MAX_TOKENS = "MAX_TOKENS",
+}
+
+/** Anthropic stop reason values */
+export enum AnthropicStopReason {
+  MAX_TOKENS = "max_tokens",
+}
+
+/** Anthropic content block types */
+export enum AnthropicContentBlockType {
+  TEXT = "text",
+}
+
+/** Ollama done reason values */
+export enum OllamaDoneReason {
+  LENGTH = "length",
+}

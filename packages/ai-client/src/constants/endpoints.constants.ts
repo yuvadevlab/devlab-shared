@@ -27,4 +27,6 @@ export const AI_ENDPOINTS = Object.freeze({
   CLINE_DEFAULT_BASE_URL: "https://api.cline.bot/api/v1",
   /** Required Anthropic API version header value */
   ANTHROPIC_VERSION_HEADER: "2023-06-01",
+  /** Ollama REST chat API path relative to base URL */
+  OLLAMA_CHAT_PATH: "/api/chat",
 });

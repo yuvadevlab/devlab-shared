@@ -41,3 +41,46 @@ export const HTTP_STATUS_FORBIDDEN = 403;
 
 /** HTTP Status Code returned when an application is deactivated or killed */
 export const HTTP_STATUS_SERVICE_UNAVAILABLE = 503;
+
+/** Canonical prefix for machine-to-machine API keys */
+export const API_KEY_PREFIX = "dlk_";
+
+/** Canonical wildcard scope identifier */
+export const WILDCARD_SCOPE = "*";
+
+/** Default API key validation path relative to the auth server base URL */
+export const DEFAULT_API_KEY_VALIDATE_PATH = "/api/v1/api-keys/validate";
+
+/** Standard HTTP headers used by @yuva-devlab/auth-server */
+export const AuthHttpHeader = {
+  ACCEPT: "Accept",
+  AUTHORIZATION: "Authorization",
+  CONTENT_TYPE: "Content-Type",
+} as const;
+
+/** Standard media types used by @yuva-devlab/auth-server */
+export const AuthMediaType = {
+  APPLICATION_JSON: "application/json",
+} as const;
+
+/** Default timeout in milliseconds when fetching remote JWKS public keys */
+export const DEFAULT_JWKS_FETCH_TIMEOUT_MS = 5_000;
+
+/** Default timeout in milliseconds when validating M2M API keys */
+export const DEFAULT_M2M_VALIDATE_TIMEOUT_MS = 5_000;
+
+/** Canonical asymmetric JWT signing algorithm enforced by DevLab auth */
+export const SUPPORTED_JWT_ALGORITHM = "RS256";
+
+/** Centralized error messages for @yuva-devlab/auth-server */
+export const AUTH_SERVER_ERROR_MESSAGES = Object.freeze({
+  MALFORMED_API_KEY: "Malformed API key: expected 'dlk_' prefix",
+  MISSING_AUTH_URL:
+    "M2mApiKeyValidator: authUrl or portalUrl must be explicitly configured for validation",
+  INVALID_API_KEY: "Invalid machine API key",
+  AUTH_SERVICE_UNREACHABLE:
+    "Authentication service unreachable for API key verification",
+  APP_MAINTENANCE: "Application is currently undergoing scheduled maintenance",
+  APP_DEACTIVATED:
+    "Application has been deactivated by platform administrators",
+});

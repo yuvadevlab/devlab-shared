@@ -24,6 +24,7 @@ import {
   type AnthropicResponse,
   extractAnthropicSystemAndMessages,
 } from "./anthropic.types";
+import { parseAnthropicSseStream } from "./anthropic-stream.helper";
 
 const logger = loggerWithConfig(new Logger("AnthropicAdapter"));
 
@@ -176,17 +177,61 @@ export class AnthropicAdapter implements ILLMProvider {
   }
 
   /**
-   * Streams completion tokens.
+   * Streams completion tokens via Anthropic Messages SSE API.
    *
    * @param request - Validated completion request.
-   * @returns Async iterable yielding token deltas.
+   * @returns Async iterable yielding token and reasoning deltas plus usage.
    */
   public async *stream(request: LLMRequest): AsyncIterable<LLMStreamChunk> {
-    const res = await this.complete(request);
-    yield {
-      delta: res.text,
-      finishReason: res.finishReason,
-      usage: res.usage,
-    };
+    const { apiKey, baseUrl, defaultModel } = await this.resolveCredentials();
+    const model = request.model || defaultModel;
+    const { system, messages } = extractAnthropicSystemAndMessages(
+      request.messages,
+    );
+
+    const response = await fetch(`${baseUrl}/messages`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": apiKey,
+        "anthropic-version": AI_ENDPOINTS.ANTHROPIC_VERSION_HEADER,
+      },
+      body: JSON.stringify({
+        model,
+        ...(system
+          ? {
+              system: [
+                {
+                  type: "text",
+                  text: system,
+                  cache_control: { type: "ephemeral" },
+                },
+              ],
+            }
+          : {}),
+        messages,
+        max_tokens:
+          request.maxTokens ?? AI_EXECUTION_DEFAULTS.DEFAULT_MAX_OUTPUT_TOKENS,
+        temperature: request.temperature,
+        stop_sequences: request.stop,
+        stream: true,
+      }),
+      signal: AbortSignal.timeout(
+        request.timeoutMs ?? AI_EXECUTION_DEFAULTS.DEFAULT_TIMEOUT_MS,
+      ),
+    });
+
+    if (!response.ok || !response.body) {
+      const errorText = await response.text().catch(() => "");
+      throw new DomainError(
+        `Anthropic streaming error HTTP ${response.status}: ${errorText}`,
+        response.status === 429
+          ? ErrorCode.MODEL_RATE_LIMIT
+          : ErrorCode.MODEL_PROVIDER_ERROR,
+        response.status,
+      );
+    }
+
+    yield* parseAnthropicSseStream(response.body);
   }
 }
