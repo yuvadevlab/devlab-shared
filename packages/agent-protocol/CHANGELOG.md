@@ -1,5 +1,11 @@
 # @yuva-devlab/agent-protocol
 
+## 0.4.1
+
+### Patch Changes
+
+- e6dd312: Harden PKCE S256 SSO handoff, JWKS edge verification, fail-closed RBAC, native Anthropic Messages SSE streaming, ReadOnlyBoundary interaction blocking, AgentUI confirmation/turn summaries, and standardized constants across packages.
+
 ## 0.4.0
 
 ### Minor Changes

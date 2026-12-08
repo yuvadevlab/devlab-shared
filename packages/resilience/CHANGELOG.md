@@ -1,5 +1,13 @@
 # @yuva-devlab/resilience
 
+## 0.2.2
+
+### Patch Changes
+
+- e6dd312: Harden PKCE S256 SSO handoff, JWKS edge verification, fail-closed RBAC, native Anthropic Messages SSE streaming, ReadOnlyBoundary interaction blocking, AgentUI confirmation/turn summaries, and standardized constants across packages.
+- Updated dependencies [e6dd312]
+  - @yuva-devlab/errors@0.2.1
+
 ## 0.2.1
 
 ### Patch Changes

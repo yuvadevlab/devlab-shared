@@ -1,5 +1,14 @@
 # @yuva-devlab/agent-ui
 
+## 3.0.1
+
+### Patch Changes
+
+- e6dd312: Harden PKCE S256 SSO handoff, JWKS edge verification, fail-closed RBAC, native Anthropic Messages SSE streaming, ReadOnlyBoundary interaction blocking, AgentUI confirmation/turn summaries, and standardized constants across packages.
+- Updated dependencies [e6dd312]
+  - @yuva-devlab/agent-protocol@0.4.1
+  - @yuva-devlab/ui@5.2.1
+
 ## 3.0.0
 
 ### Patch Changes
