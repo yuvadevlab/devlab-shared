@@ -1,0 +1,34 @@
+name: ▲ Deploy UI Storybook to Vercel
+run-name: "▲ Deploy UI Storybook [Staging → Prod] — ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/ui-storybook/**"
+      - "packages/tokens/**"
+      - "packages/ui/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/deploy-ui-storybook.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-ui-storybook-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: yuvadevlab/.github/.github/workflows/reusable-deploy-vercel.yml@main
+    with:
+      app-dir: "apps/ui-storybook"
+      vercel-org-id: "team_fW0qyZrycvNcoUp9wonfwATQ"
+      vercel-project-id: "prj_BaehPUWl4mFEy3YG4EWzEfsuBGau"
+      staging-alias: "ui-storybook-staging-yuvadevlab.vercel.app"
+      node-version: "22"
+    secrets: inherit

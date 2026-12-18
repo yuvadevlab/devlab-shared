@@ -1,0 +1,34 @@
+name: ▲ Deploy UI Docs to Vercel
+run-name: "▲ Deploy UI Docs [Staging → Prod] — ${{ github.sha }}"
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/ui-docs/**"
+      - "packages/tokens/**"
+      - "packages/ui/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/workflows/deploy-ui-docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-ui-docs-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: yuvadevlab/.github/.github/workflows/reusable-deploy-vercel.yml@main
+    with:
+      app-dir: "apps/ui-docs"
+      vercel-org-id: "team_fW0qyZrycvNcoUp9wonfwATQ"
+      vercel-project-id: "prj_VADRmMjykX5GRtkCPVltiRkMqX4G"
+      staging-alias: "ui-docs-staging-yuvadevlab.vercel.app"
+      node-version: "22"
+    secrets: inherit
