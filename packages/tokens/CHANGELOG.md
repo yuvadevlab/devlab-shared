@@ -1,5 +1,11 @@
 # @yuva-devlab/tokens
 
+## 2.4.0
+
+### Minor Changes
+
+- b9a8cdf: Update QuantAI brand theme tokens with the crisp slate-blue light palette and refined neutral charcoal-slate dark palette.
+
 ## 2.3.0
 
 ### Minor Changes
