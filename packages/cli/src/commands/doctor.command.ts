@@ -1,7 +1,6 @@
 /**
  * @file packages/cli/src/commands/doctor.command.ts
  * @description Comprehensive developer environment diagnostic suite.
- * @author yuva.devlab@gmail.com
  */
 
 import { execSync } from "node:child_process";

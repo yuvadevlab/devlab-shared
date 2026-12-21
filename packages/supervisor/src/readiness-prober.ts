@@ -2,7 +2,6 @@
  * @file packages/supervisor/src/readiness-prober.ts
  * @description Asynchronous health verification prober for managed application endpoints.
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 import { ProcessLogLevel } from "./types";

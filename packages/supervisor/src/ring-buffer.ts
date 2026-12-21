@@ -2,7 +2,6 @@
  * @file packages/supervisor/src/ring-buffer.ts
  * @description In-memory high-throughput circular log buffer with ANSI retention and fast search filtering.
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 import type { ProcessLogEntry, ProcessLogLevel } from "./types";

@@ -2,7 +2,6 @@
  * @file packages/supervisor/src/supervisor-events.ts
  * @description Event emission, log buffer management, and lifecycle coordination for supervisor.
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 import { ReadinessProber } from "./readiness-prober";

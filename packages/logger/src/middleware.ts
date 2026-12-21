@@ -1,7 +1,6 @@
 /**
  * @file packages/logger/src/middleware.ts
  * @description HTTP request logging and correlation tracing middleware for Express and NestJS.
- * @author yuva.devlab@gmail.com
  */
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

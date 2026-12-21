@@ -2,7 +2,6 @@
  * @file packages/supervisor/src/stream-handler.ts
  * @description Stream multiplexer, line splitter, severity analyzer, and disk logging engine.
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 import path from "node:path";

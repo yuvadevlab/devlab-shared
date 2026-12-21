@@ -1,7 +1,6 @@
 /**
  * @file packages/logger/src/types.ts
  * @description Canonical type definitions for Yuva DevLab structured logging and telemetry.
- * @author yuva.devlab@gmail.com
  */
 
 /** Allowed log severity levels */

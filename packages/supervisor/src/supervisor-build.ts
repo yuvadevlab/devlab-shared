@@ -2,7 +2,6 @@
  * @file packages/supervisor/src/supervisor-build.ts
  * @description Executes on-demand production build commands with attached stream logging.
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 import { ProcessTreeManager } from "./process-tree";

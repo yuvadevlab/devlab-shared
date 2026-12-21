@@ -2,7 +2,6 @@
  * @file packages/supervisor/src/process-runner.ts
  * @description Child process spawning, detached process group isolation, and exit handling.
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 import os from "node:os";

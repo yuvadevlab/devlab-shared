@@ -1,7 +1,6 @@
 /**
  * @file packages/cli/src/utils/terminal.util.ts
  * @description ANSI terminal formatting, banners, and table rendering utilities.
- * @author yuva.devlab@gmail.com
  */
 
 import chalk from "chalk";

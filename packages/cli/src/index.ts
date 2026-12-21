@@ -1,7 +1,6 @@
 /**
  * @file packages/cli/src/index.ts
  * @description Main entrypoint for the Yuva DevLab Developer Platform CLI (devlab).
- * @author yuva.devlab@gmail.com
  */
 
 import { Command } from "commander";

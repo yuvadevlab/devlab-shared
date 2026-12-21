@@ -2,7 +2,6 @@
  * @file packages/supervisor/src/port-prober.ts
  * @description TCP port probe, occupancy inspection, and conflict resolution utility.
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 import net from "node:net";

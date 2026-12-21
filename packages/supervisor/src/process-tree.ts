@@ -2,7 +2,6 @@
  * @file packages/supervisor/src/process-tree.ts
  * @description Cross-platform process group spawner, process tree discovery, and signal escalation terminator.
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 import {

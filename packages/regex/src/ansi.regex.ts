@@ -2,7 +2,6 @@
  * @file packages/regex/src/ansi.regex.ts
  * @description Centralized ANSI escape sequences and terminal text sanitization patterns.
  * @module @yuva-devlab/regex
- * @author yuva.devlab@gmail.com
  */
 
 /**

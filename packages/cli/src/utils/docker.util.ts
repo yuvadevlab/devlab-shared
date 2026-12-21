@@ -1,7 +1,6 @@
 /**
  * @file packages/cli/src/utils/docker.util.ts
  * @description Docker daemon detection and root compose orchestration helpers.
- * @author yuva.devlab@gmail.com
  */
 
 import { execSync, spawn } from "node:child_process";

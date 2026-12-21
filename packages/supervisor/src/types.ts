@@ -2,7 +2,6 @@
  * @file packages/supervisor/src/types.ts
  * @description Strongly typed contracts, states, and configuration models for the DevLab Process Supervisor.
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 /**

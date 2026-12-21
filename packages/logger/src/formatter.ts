@@ -1,7 +1,6 @@
 /**
  * @file packages/logger/src/formatter.ts
  * @description Formatters for human-readable colorized text and canonical JSON telemetry.
- * @author yuva.devlab@gmail.com
  */
 
 import type { LogLevel, CorrelationContext, CanonicalLogEvent } from "./types";
