@@ -2,7 +2,6 @@
  * @file packages/cli/src/constants/ports.constants.ts
  * @description Canonical port taxonomy and environment offset rules for Yuva DevLab.
  * Follows the 3*** (Web), 4*** (API), 8*** (Dedicated API), and +10 (Prod) standard.
- * @author yuva.devlab@gmail.com
  */
 
 /**

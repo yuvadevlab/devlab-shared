@@ -2,7 +2,6 @@
  * @file packages/supervisor/src/status-builder.ts
  * @description Helper functions for assembling application status snapshots and tracking process metadata.
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 import type { ChildProcess } from "node:child_process";

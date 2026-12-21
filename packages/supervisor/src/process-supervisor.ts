@@ -2,7 +2,6 @@
  * @file packages/supervisor/src/process-supervisor.ts
  * @description Centralized process supervisor engine managing lifecycle, port allocation, and health checks.
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 import { EventEmitter } from "node:events";

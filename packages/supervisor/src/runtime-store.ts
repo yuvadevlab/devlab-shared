@@ -2,7 +2,6 @@
  * @file packages/supervisor/src/runtime-store.ts
  * @description Persistent local runtime cache storing active PID/PGID metadata to survive host/portal reloads.
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 import fs from "node:fs/promises";

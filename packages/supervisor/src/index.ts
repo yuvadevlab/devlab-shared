@@ -6,7 +6,6 @@
  * circular log ring-buffers, TCP port probing, stream parsing, and real-time event streaming.
  *
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 export * from "./types";

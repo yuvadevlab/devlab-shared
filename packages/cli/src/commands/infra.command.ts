@@ -1,7 +1,6 @@
 /**
  * @file packages/cli/src/commands/infra.command.ts
  * @description Local Docker infrastructure lifecycle management command.
- * @author yuva.devlab@gmail.com
  */
 
 import chalk from "chalk";

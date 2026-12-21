@@ -1,7 +1,6 @@
 /**
  * @file packages/cli/src/commands/status.command.ts
  * @description Real-time health, latency, and version inspection across all ecosystem APIs.
- * @author yuva.devlab@gmail.com
  */
 
 import chalk from "chalk";

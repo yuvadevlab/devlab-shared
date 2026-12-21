@@ -1,7 +1,6 @@
 /**
  * @file packages/logger/src/transports.ts
  * @description Transports for console output, disk persistence, and asynchronous HTTP batching.
- * @author yuva.devlab@gmail.com
  */
 
 import fs from "node:fs";

@@ -1,7 +1,6 @@
 /**
  * @file packages/logger/src/logger.ts
  * @description Isomorphic Logger class with automatic correlation context extraction and dual formatting.
- * @author yuva.devlab@gmail.com
  */
 
 /* eslint-disable no-console */

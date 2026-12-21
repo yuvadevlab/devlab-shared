@@ -2,7 +2,6 @@
  * @file packages/supervisor/src/supervisor-dependencies.ts
  * @description Dependency graph inspection and status evaluation for inter-app prerequisites.
  * @module @yuva-devlab/supervisor
- * @author yuva.devlab@gmail.com
  */
 
 import { PortProber } from "./port-prober";

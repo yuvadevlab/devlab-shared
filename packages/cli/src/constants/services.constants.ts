@@ -1,7 +1,6 @@
 /**
  * @file packages/cli/src/constants/services.constants.ts
  * @description Health probe endpoints and repository locations across Yuva DevLab.
- * @author yuva.devlab@gmail.com
  */
 
 /**

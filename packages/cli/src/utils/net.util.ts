@@ -1,7 +1,6 @@
 /**
  * @file packages/cli/src/utils/net.util.ts
  * @description TCP socket inspection and HTTP health check utilities.
- * @author yuva.devlab@gmail.com
  */
 
 import net from "node:net";

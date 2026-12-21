@@ -1,7 +1,6 @@
 /**
  * @file packages/logger/src/decorator.ts
  * @description TypeScript method decorator for automatic entry, timing, and error logging.
- * @author yuva.devlab@gmail.com
  */
 
 /* eslint-disable @typescript-eslint/no-explicit-any */

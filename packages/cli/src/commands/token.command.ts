@@ -1,7 +1,6 @@
 /**
  * @file packages/cli/src/commands/token.command.ts
  * @description JWT inspection, claims decoding, and Portal JWKS key diagnostic.
- * @author yuva.devlab@gmail.com
  */
 
 import chalk from "chalk";

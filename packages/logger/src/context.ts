@@ -1,7 +1,6 @@
 /**
  * @file packages/logger/src/context.ts
  * @description Asynchronous context propagation using Node.js AsyncLocalStorage.
- * @author yuva.devlab@gmail.com
  */
 
 import { AsyncLocalStorage } from "node:async_hooks";

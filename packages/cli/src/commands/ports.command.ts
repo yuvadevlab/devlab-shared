@@ -1,7 +1,6 @@
 /**
  * @file packages/cli/src/commands/ports.command.ts
  * @description Command to display the 3*** / 4*** / 8*** (+10) port matrix and probe active listeners.
- * @author yuva.devlab@gmail.com
  */
 
 import chalk from "chalk";

@@ -1,7 +1,6 @@
 /**
  * @file src/brands/ai-studio.tokens.ts
  * @description DevLab AI Studio brand definition with dark-first indigo/obsidian control plane palette and compact developer density.
- * @author yuva.devlab@gmail.com
  */
 
 import type { BrandDefinition } from "../schema/tokens.schema";
