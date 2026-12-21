@@ -1,5 +1,12 @@
 # @yuva-devlab/ui
 
+## 6.0.0
+
+### Patch Changes
+
+- Updated dependencies [b9a8cdf]
+  - @yuva-devlab/tokens@2.4.0
+
 ## 5.2.2
 
 ### Patch Changes
