@@ -1,5 +1,11 @@
 # @yuva-devlab/agent-ui
 
+## 5.0.0
+
+### Patch Changes
+
+- @yuva-devlab/ui@7.0.0
+
 ## 4.0.0
 
 ### Patch Changes
