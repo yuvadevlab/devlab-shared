@@ -4,7 +4,7 @@
  * @module @yuva-devlab/auth-client
  */
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { AuthUser } from "./auth-client.types";
 
 /**
@@ -33,12 +33,14 @@ export interface AuthLegalConfig {
 export interface BaseAuthFormProps {
   /** Optional base API URL */
   readonly apiBaseUrl?: string;
-  /** Optional brand theme preset (e.g. "finai", "orchestrai", "logs", "portal") */
+  /** Optional brand theme preset (e.g. "fin-ai", "orchestr-ai", "logs", "portal") */
   readonly brand?: string;
   /** Optional theme override */
   readonly theme?: string;
   /** Optional custom CSS class name for container styling */
   readonly className?: string;
+  /** Optional inline styles applied to the auth page and card containers */
+  readonly style?: CSSProperties;
   /** Optional logo node placed above the card title */
   readonly logo?: ReactNode;
   /** Optional icon node placed above the card title (alias for logo) */
