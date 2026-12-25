@@ -2,7 +2,7 @@
 
 import React from "react";
 import { THEME_CONFIGS, type ThemeName } from "@yuva-devlab/tokens";
-import { Badge, CodeBlock, Stack } from "@yuva-devlab/ui";
+import { Badge, CodeBlock, Heading, Stack, Text } from "@yuva-devlab/ui";
 import { useTheme } from "@/components/theme-provider";
 import type { InstallationStep } from "@/services/docs-service";
 
@@ -21,35 +21,33 @@ export function InstallationView({
   const brandLabel = THEME_CONFIGS[brand]?.label ?? brand;
 
   return (
-    <div className="dl-guide-view">
-      <Stack gap={10}>
-        <header className="dl-guide-header">
-          <Stack gap={2}>
-            <Badge variant="secondary" className="dl-guide-header__badge">
-              Guide · {brandLabel}
-            </Badge>
-            <h1 className="dl-guide-header__title">Installation & Setup</h1>
-            <p className="dl-guide-header__desc">
-              Complete guide to integrating DevLab UI and design tokens using
-              the active {brandLabel} theme preset.
-            </p>
-          </Stack>
-        </header>
-
-        <Stack gap={8}>
-          {steps.map((step) => (
-            <section key={step.id}>
-              <Stack gap={3}>
-                <h2 className="dl-guide-step__title">{step.title}</h2>
-                {step.description && (
-                  <p className="dl-guide-step__desc">{step.description}</p>
-                )}
-                <CodeBlock language={step.language} code={step.codeSnippet} />
-              </Stack>
-            </section>
-          ))}
-        </Stack>
+    <Stack gap={10} className="dl-guide-view">
+      <Stack as="header" gap={2} className="dl-guide-header">
+        <Badge variant="secondary" className="dl-guide-header__badge">
+          Guide · {brandLabel}
+        </Badge>
+        <Heading as="h1" size="h1" className="dl-guide-header__title">
+          Installation & Setup
+        </Heading>
+        <Text className="dl-guide-header__desc">
+          Complete guide to integrating DevLab UI and design tokens using the
+          active {brandLabel} theme preset.
+        </Text>
       </Stack>
-    </div>
+
+      <Stack gap={8}>
+        {steps.map((step) => (
+          <Stack as="section" key={step.id} gap={3}>
+            <Heading as="h2" size="h2" className="dl-guide-step__title">
+              {step.title}
+            </Heading>
+            {step.description && (
+              <Text className="dl-guide-step__desc">{step.description}</Text>
+            )}
+            <CodeBlock language={step.language} code={step.codeSnippet} />
+          </Stack>
+        ))}
+      </Stack>
+    </Stack>
   );
 }
