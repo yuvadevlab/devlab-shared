@@ -2,8 +2,7 @@
 
 import React from "react";
 import { THEME_CONFIGS, type ThemeName } from "@yuva-devlab/tokens";
-import { Badge, Stack } from "@yuva-devlab/ui";
-import { CopyCodeButton } from "@/components/copy-code-button";
+import { Badge, CodeBlock, Stack } from "@yuva-devlab/ui";
 import { useTheme } from "@/components/theme-provider";
 import type { InstallationStep } from "@/services/docs-service";
 
@@ -45,21 +44,7 @@ export function InstallationView({
                 {step.description && (
                   <p className="dl-guide-step__desc">{step.description}</p>
                 )}
-                <div className="dl-code-block">
-                  <div className="dl-code-block__action">
-                    <CopyCodeButton code={step.codeSnippet} />
-                  </div>
-                  {step.highlightedHtml ? (
-                    <div
-                      className="dl-code-block__content"
-                      dangerouslySetInnerHTML={{ __html: step.highlightedHtml }}
-                    />
-                  ) : (
-                    <pre className="dl-code-block__raw">
-                      <code>{step.codeSnippet}</code>
-                    </pre>
-                  )}
-                </div>
+                <CodeBlock language={step.language} code={step.codeSnippet} />
               </Stack>
             </section>
           ))}

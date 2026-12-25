@@ -1,6 +1,5 @@
 import "server-only";
 import { THEMES, THEME_CONFIGS, type ThemeName } from "@yuva-devlab/tokens";
-import { highlightCode } from "@/services/highlight-service";
 
 export interface InstallationStep {
   id: string;
@@ -8,7 +7,6 @@ export interface InstallationStep {
   description?: string;
   codeSnippet: string;
   language: string;
-  highlightedHtml?: string;
 }
 
 interface BrandExtensionExample {
@@ -187,13 +185,7 @@ export function TelemetryChart({ data }: { data: TelemetryPoint[] }) {
 export async function getInstallationSteps(
   brand: ThemeName = "portal",
 ): Promise<InstallationStep[]> {
-  const steps = buildInstallationSteps(brand);
-  return Promise.all(
-    steps.map(async (step) => ({
-      ...step,
-      highlightedHtml: await highlightCode(step.codeSnippet, step.language),
-    })),
-  );
+  return buildInstallationSteps(brand);
 }
 
 /**
