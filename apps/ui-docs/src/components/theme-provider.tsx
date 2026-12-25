@@ -20,7 +20,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [brand, setBrand] = useState<Brand>("orchestrai");
+  const [brand, setBrand] = useState<Brand>("portal");
   const [mode, setMode] = useState<Mode>("dark");
   const [fullTheme, setFullTheme] = useState<boolean>(false);
 

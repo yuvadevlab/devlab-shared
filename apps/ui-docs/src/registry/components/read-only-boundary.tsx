@@ -15,7 +15,7 @@ const VARIANTS: ComponentVariant[] = [
     description:
       "Disables all nested form controls with a native `<fieldset disabled>` and displays an optional status banner.",
     codeSnippet: `<ReadOnlyBoundary readOnly={!canWrite} banner="View-only access: contact an admin to edit.">
-  <Input defaultValue="finai-advisor" />
+  <Input defaultValue="fin-ai-advisor" />
   <Button type="submit">Save Draft</Button>
 </ReadOnlyBoundary>`,
     preview: (
@@ -27,7 +27,7 @@ const VARIANTS: ComponentVariant[] = [
           <div
             style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}
           >
-            <Input defaultValue="finai-advisor" />
+            <Input defaultValue="fin-ai-advisor" />
             <Button type="button">Save Draft</Button>
           </div>
         </ReadOnlyBoundary>

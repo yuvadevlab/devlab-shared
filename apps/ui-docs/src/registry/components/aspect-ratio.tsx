@@ -20,7 +20,7 @@ export default function AspectRatioDocPage() {
             <Flex
               align="center"
               justify="center"
-              className="dl-demo-slide dl-demo-slide--orchestrai"
+              className="dl-demo-slide dl-demo-slide--orchestr-ai"
             >
               <Stack align="center" gap={1}>
                 <p className="dl-demo-heading">16 : 9 Widescreen Container</p>
@@ -47,7 +47,7 @@ export default function AspectRatioDocPage() {
             <Flex
               align="center"
               justify="center"
-              className="dl-demo-slide dl-demo-slide--finai"
+              className="dl-demo-slide dl-demo-slide--fin-ai"
             >
               <span className="dl-demo-code">1 : 1 Square</span>
             </Flex>
@@ -71,7 +71,7 @@ export default function AspectRatioDocPage() {
             <Flex
               align="center"
               justify="center"
-              className="dl-demo-slide dl-demo-slide--vitalai"
+              className="dl-demo-slide dl-demo-slide--vital-ai"
             >
               <Stack align="center" gap={1}>
                 <p className="dl-demo-heading">4 : 3 Slide View</p>

@@ -22,7 +22,7 @@ export const ReadOnly: Story = {
         <div
           style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}
         >
-          <Input defaultValue="finai-advisor" />
+          <Input defaultValue="fin-ai-advisor" />
           <Button type="button">Save Changes</Button>
         </div>
       </ReadOnlyBoundary>

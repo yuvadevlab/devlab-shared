@@ -4,6 +4,13 @@ import type { Preview } from "@storybook/react";
 
 // Import design tokens and scoped component styles
 import "@yuva-devlab/tokens/styles.css";
+import "@yuva-devlab/tokens/themes/ai-studio.css";
+import "@yuva-devlab/tokens/themes/fin-ai.css";
+import "@yuva-devlab/tokens/themes/logs.css";
+import "@yuva-devlab/tokens/themes/orchestr-ai.css";
+import "@yuva-devlab/tokens/themes/portal.css";
+import "@yuva-devlab/tokens/themes/quant-ai.css";
+import "@yuva-devlab/tokens/themes/vital-ai.css";
 import "@yuva-devlab/ui/styles.css";
 import "@yuva-devlab/agent-ui/styles.css";
 import "./preview.css";
@@ -32,7 +39,7 @@ const preview: Preview = {
     brand: {
       name: "Brand",
       description: "Global brand theme for components",
-      defaultValue: "orchestrai",
+      defaultValue: "portal",
       toolbar: {
         icon: "paintbrush",
         items: ALL_BRANDS.map((b) => ({
@@ -59,7 +66,7 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
-      const brand = context.globals.brand || "orchestrai";
+      const brand = context.globals.brand || "portal";
       const themeMode = context.globals.themeMode || "light";
 
       useEffect(() => {

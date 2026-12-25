@@ -1,12 +1,12 @@
 /**
- * @file src/brands/orchestrai.tokens.ts
+ * @file src/brands/orchestr-ai.tokens.ts
  * @description OrchestrAI brand definition with cybernetic teal palette and agent state extensions.
  */
 
 import type { BrandDefinition } from "../schema/tokens.schema";
 
 export const ORCHESTRAI_BRAND: BrandDefinition = {
-  name: "orchestrai",
+  name: "orchestr-ai",
   label: "OrchestrAI",
   fontSans: '"Manrope", sans-serif',
   fontDisplay: '"Sora", sans-serif',

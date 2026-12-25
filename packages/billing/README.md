@@ -76,7 +76,7 @@ const ledger = new CostLedger();
 await ledger.record({
   tenantId: "tenant_apex",
   userId: "usr_7712",
-  appId: "finai",
+  appId: "fin-ai",
   model: "gemini-2.5-flash",
   promptTokens: 800,
   completionTokens: 250,

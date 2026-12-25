@@ -120,7 +120,7 @@ export interface PortStatus {
  * Configuration declaration for a registered application process.
  */
 export interface AppProcessConfig {
-  /** Canonical application identifier (e.g. "finai", "orchestrai", "devlab-logs") */
+  /** Canonical application identifier (e.g. "fin-ai", "orchestr-ai", "devlab-logs") */
   readonly appId: string;
   /** Human-readable display label */
   readonly name?: string;

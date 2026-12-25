@@ -1,12 +1,12 @@
 /**
- * @file src/brands/finai.tokens.ts
+ * @file src/brands/fin-ai.tokens.ts
  * @description FinAI brand definition with emerald financial palette and chart extensions.
  */
 
 import type { BrandDefinition } from "../schema/tokens.schema";
 
 export const FINAI_BRAND: BrandDefinition = {
-  name: "finai",
+  name: "fin-ai",
   label: "FinAI",
   fontSans: '"Inter", sans-serif',
   fontDisplay: '"Inter", sans-serif',

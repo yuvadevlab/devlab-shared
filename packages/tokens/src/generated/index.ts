@@ -41,7 +41,7 @@ export const AI_STUDIO_EXTENSIONS = {
   },
 } as const;
 
-export const FINAI_EXTENSIONS = {
+export const FIN_AI_EXTENSIONS = {
   common: {
     charts: {
       "chart-bullish": "oklch(0.65 0.18 150)",
@@ -81,7 +81,7 @@ export const LOGS_EXTENSIONS = {
   },
 } as const;
 
-export const ORCHESTRAI_EXTENSIONS = {
+export const ORCHESTR_AI_EXTENSIONS = {
   common: {
     charts: {
       "chart-1": "oklch(0.58 0.126 205)",
@@ -119,7 +119,7 @@ export const PORTAL_EXTENSIONS = {
   },
 } as const;
 
-export const QUANTAI_EXTENSIONS = {
+export const QUANT_AI_EXTENSIONS = {
   common: {
     charts: {
       "chart-actual": "oklch(0.54 0.13 154)",
@@ -193,7 +193,7 @@ export const QUANTAI_EXTENSIONS = {
   },
 } as const;
 
-export const VITALAI_EXTENSIONS = {
+export const VITAL_AI_EXTENSIONS = {
   common: {
     charts: {
       "chart-volt": "oklch(0.93 0.23 125)",

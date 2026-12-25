@@ -29,11 +29,11 @@ const VARIANTS: ComponentVariant[] = [
     title: "SignIn (SSO App Badge)",
     description:
       "Portal SSO variant displaying the target application badge above the title.",
-    codeSnippet: `<SignIn apiBaseUrl="http://localhost:4000" brand="finai" logo={<SsoAppBadge appName="FinAI" />} showLegalFooter />`,
+    codeSnippet: `<SignIn apiBaseUrl="http://localhost:4000" brand="fin-ai" logo={<SsoAppBadge appName="FinAI" />} showLegalFooter />`,
     preview: (
       <SignIn
         apiBaseUrl="http://localhost:4000"
-        brand="finai"
+        brand="fin-ai"
         showLegalFooter
         logo={
           <span
@@ -75,7 +75,7 @@ const VARIANTS: ComponentVariant[] = [
     id: "user-button",
     title: "UserButton",
     description: "Authenticated user avatar pill with one-click sign out.",
-    codeSnippet: `<DevLabAuthProvider appId="finai"><UserButton /></DevLabAuthProvider>`,
+    codeSnippet: `<DevLabAuthProvider appId="fin-ai"><UserButton /></DevLabAuthProvider>`,
     preview: (
       <DevLabAuthContext.Provider
         value={{
@@ -115,7 +115,7 @@ const PROPS: PropDefinition[] = [
     name: "brand",
     type: "string",
     description:
-      "Optional brand preset identifier (e.g. 'finai', 'ai-studio').",
+      "Optional brand preset identifier (e.g. 'fin-ai', 'ai-studio').",
   },
   {
     name: "showLegalFooter",

@@ -97,7 +97,7 @@
 
 ### Minor Changes
 
-- d36a44b: Add VitalAI clinical porcelain & bioluminescent teal brand theme (`vitalai.css`), telemetry tokens for macros and biomarkers (calories, protein, carbs, fats, water, vital), and register VitalAI in the design tokens index.
+- d36a44b: Add VitalAI clinical porcelain & bioluminescent teal brand theme (`vital-ai.css`), telemetry tokens for macros and biomarkers (calories, protein, carbs, fats, water, vital), and register VitalAI in the design tokens index.
 
 ## 1.2.0
 
@@ -118,7 +118,7 @@
 ### Minor Changes
 
 - 4dc5bb4: - **Standalone Tokens Package (`@yuva-devlab/tokens`)**:
-  - Extracted modular design tokens, baseline resets (`root.css`), Tailwind 4 preset bridge (`preset.css`), and brand themes (`themes/orchestrai.css`, `themes/finai.css`).
+  - Extracted modular design tokens, baseline resets (`root.css`), Tailwind 4 preset bridge (`preset.css`), and brand themes (`themes/orchestr-ai.css`, `themes/fin-ai.css`).
   - Standalone CSS and TypeScript declaration exports.
 
   - **Modular Pure CSS Architecture (`@yuva-devlab/ui`)**:

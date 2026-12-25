@@ -18,7 +18,7 @@ export enum ThemeAttribute {
 
 /** Default values for ThemeProvider props. */
 export const THEME_DEFAULTS = Object.freeze({
-  BRAND: "finai" as const,
+  BRAND: "portal" as const,
   THEME: "system" as const,
   STORAGE_KEY: ThemeStorageKey.THEME,
   BRAND_STORAGE_KEY: ThemeStorageKey.BRAND,

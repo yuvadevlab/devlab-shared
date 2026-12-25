@@ -35,20 +35,20 @@ export const ECOSYSTEM_HEALTH_SERVICES: readonly ServiceHealthConfig[] = [
     repoDir: "devlab-portal",
   },
   {
-    id: "finai-api",
+    id: "fin-ai-api",
     name: "FinAI API",
     host: "localhost",
     port: 4001,
     healthPath: "/health",
-    repoDir: "finai",
+    repoDir: "fin-ai",
   },
   {
-    id: "orchestrai-gateway",
+    id: "orchestr-ai-gateway",
     name: "Orchestrai Gateway",
     host: "localhost",
     port: 4002,
     healthPath: "/health",
-    repoDir: "orchestrai",
+    repoDir: "orchestr-ai",
   },
   {
     id: "logs-api",
@@ -67,12 +67,12 @@ export const ECOSYSTEM_HEALTH_SERVICES: readonly ServiceHealthConfig[] = [
     repoDir: "devlab-guard",
   },
   {
-    id: "incidentai",
+    id: "incident-ai",
     name: "IncidentAI",
     host: "localhost",
     port: 8001,
     healthPath: "/healthz",
-    repoDir: "incidentai",
+    repoDir: "incident-ai",
   },
 ] as const;
 

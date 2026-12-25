@@ -68,7 +68,7 @@ export function AppRoot({ children }: { children: React.ReactNode }) {
       portalUrl={
         process.env.NEXT_PUBLIC_DEVLAB_PORTAL_URL || "http://localhost:4000"
       }
-      appId="finai"
+      appId="fin-ai"
       onSessionExpired={() => {
         window.location.href = "/sign-in?expired=true";
       }}

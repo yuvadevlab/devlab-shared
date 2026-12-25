@@ -1,11 +1,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 @import "@yuva-devlab/tokens/styles.css";
-@import "@yuva-devlab/tokens/themes/orchestrai.css";
-@import "@yuva-devlab/tokens/themes/finai.css";
-@import "@yuva-devlab/tokens/themes/portal.css";
+@import "@yuva-devlab/tokens/themes/ai-studio.css";
+@import "@yuva-devlab/tokens/themes/fin-ai.css";
 @import "@yuva-devlab/tokens/themes/logs.css";
-@import "@yuva-devlab/tokens/themes/vitalai.css";
+@import "@yuva-devlab/tokens/themes/orchestr-ai.css";
+@import "@yuva-devlab/tokens/themes/portal.css";
+@import "@yuva-devlab/tokens/themes/quant-ai.css";
+@import "@yuva-devlab/tokens/themes/vital-ai.css";
 @import "@yuva-devlab/ui/styles.css";
 @import "@yuva-devlab/agent-ui/styles.css";
 

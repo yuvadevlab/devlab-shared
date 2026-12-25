@@ -92,8 +92,8 @@ export default function RootLayout({
     <html
       lang="en"
       className="dark"
-      data-brand="orchestrai"
-      data-theme="orchestrai"
+      data-brand="portal"
+      data-theme="portal"
       data-full-theme="false"
       suppressHydrationWarning
     >

@@ -52,12 +52,12 @@
   }
 
   /* VitalAI athletic punchy condensed title treatment */
-  html[data-full-theme="true"][data-brand="vitalai"] h1,
-  html[data-full-theme="true"][data-brand="vitalai"] h2,
-  html[data-full-theme="true"][data-brand="vitalai"] .font-display,
-  html.full-theme-active[data-brand="vitalai"] h1,
-  html.full-theme-active[data-brand="vitalai"] h2,
-  html.full-theme-active[data-brand="vitalai"] .font-display {
+  html[data-full-theme="true"][data-brand="vital-ai"] h1,
+  html[data-full-theme="true"][data-brand="vital-ai"] h2,
+  html[data-full-theme="true"][data-brand="vital-ai"] .font-display,
+  html.full-theme-active[data-brand="vital-ai"] h1,
+  html.full-theme-active[data-brand="vital-ai"] h2,
+  html.full-theme-active[data-brand="vital-ai"] .font-display {
     text-transform: uppercase;
     letter-spacing: -0.01em;
     font-weight: 800;
