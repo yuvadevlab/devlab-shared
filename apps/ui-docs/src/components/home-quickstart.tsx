@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CodeBlock, Stack } from "@yuva-devlab/ui";
+import { CodeBlock, Heading, Stack } from "@yuva-devlab/ui";
 import { useTheme } from "@/components/theme-provider";
 
 /**
@@ -17,23 +17,27 @@ export function HomeQuickstart() {
 
   return (
     <Stack gap={4} as="section" className="dl-quickstart">
-      <h2 className="dl-quickstart-title">Quick Installation</h2>
+      <Heading size="h2" className="dl-quickstart-title">
+        Quick Installation
+      </Heading>
 
-      <div className="dl-quickstart-step">
-        <h3 className="dl-quickstart-step__title">1. Install Packages</h3>
+      <Stack gap={3} className="dl-quickstart-step">
+        <Heading as="h3" size="h3" className="dl-quickstart-step__title">
+          1. Install Packages
+        </Heading>
         <CodeBlock
           filename="Terminal"
           language="bash"
           code="pnpm add @yuva-devlab/ui @yuva-devlab/tokens"
         />
-      </div>
+      </Stack>
 
-      <div className="dl-quickstart-step">
-        <h3 className="dl-quickstart-step__title">
+      <Stack gap={3} className="dl-quickstart-step">
+        <Heading as="h3" size="h3" className="dl-quickstart-step__title">
           2. Import CSS in globals.css
-        </h3>
+        </Heading>
         <CodeBlock filename="globals.css" language="css" code={themeStyles} />
-      </div>
+      </Stack>
     </Stack>
   );
 }
