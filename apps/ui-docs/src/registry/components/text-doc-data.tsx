@@ -26,7 +26,7 @@ export const TEXT_VARIANTS: ComponentVariant[] = [
         <Text variant="caption">
           Caption: Footnotes, timestamps, micro-copy, and form helper text.
         </Text>
-        <Text variant="code">const config = await loadConfig("finai");</Text>
+        <Text variant="code">const config = await loadConfig("fin-ai");</Text>
         <Text variant="metric">$124,592.50 USD</Text>
       </Stack>
     ),
@@ -34,7 +34,7 @@ export const TEXT_VARIANTS: ComponentVariant[] = [
 <Text variant="body">Body Default: Standard reading copy.</Text>
 <Text variant="body-sm">Body Small: Compact UI controls, metadata.</Text>
 <Text variant="caption">Caption: Footnotes, timestamps, micro-copy.</Text>
-<Text variant="code">const config = await loadConfig("finai");</Text>
+<Text variant="code">const config = await loadConfig("fin-ai");</Text>
 <Text variant="metric">$124,592.50 USD</Text>`,
   },
   {

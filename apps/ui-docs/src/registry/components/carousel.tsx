@@ -13,17 +13,17 @@ import { ComponentView, ComponentVariant } from "@/components/component-view";
 const slides = [
   {
     title: "OrchestrAI",
-    className: "dl-demo-slide--orchestrai",
+    className: "dl-demo-slide--orchestr-ai",
     subtitle: "Multi-Agent Coordination",
   },
   {
     title: "FinAI",
-    className: "dl-demo-slide--finai",
+    className: "dl-demo-slide--fin-ai",
     subtitle: "Quantitative Trading & Risk",
   },
   {
     title: "VitalAI",
-    className: "dl-demo-slide--vitalai",
+    className: "dl-demo-slide--vital-ai",
     subtitle: "Diagnostic Pipelines",
   },
 ];

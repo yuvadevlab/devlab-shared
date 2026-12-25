@@ -119,7 +119,7 @@
     text-align: center;
   }
 
-  .dl-demo-slide--orchestrai {
+  .dl-demo-slide--orchestr-ai {
     background: linear-gradient(
       135deg,
       color-mix(in oklch, var(--primary) 20%, transparent),
@@ -127,7 +127,7 @@
     );
   }
 
-  .dl-demo-slide--finai {
+  .dl-demo-slide--fin-ai {
     background: linear-gradient(
       135deg,
       color-mix(in oklch, var(--success) 20%, transparent),
@@ -135,7 +135,7 @@
     );
   }
 
-  .dl-demo-slide--vitalai {
+  .dl-demo-slide--vital-ai {
     background: linear-gradient(
       135deg,
       color-mix(in oklch, var(--destructive) 20%, transparent),

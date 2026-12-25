@@ -87,8 +87,8 @@ describe("executeToolBatch", () => {
 describe("resolveEffectivePolicy", () => {
   it("clamps maxTurns to the published ceiling and maps creativity presets", () => {
     const base = AppAiPolicySchema.parse({
-      appId: "finai",
-      profileSlug: "finai-agent",
+      appId: "fin-ai",
+      profileSlug: "fin-ai-agent",
       maxTurns: 6,
     });
     const resolved = resolveEffectivePolicy(base, {

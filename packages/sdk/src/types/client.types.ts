@@ -17,7 +17,7 @@ export interface DevLabClientConfig {
   readonly apiKey?: string;
   /** Optional gateway base URL (defaults to DEFAULT_GATEWAY_URL) */
   readonly gatewayUrl?: string;
-  /** Unique platform application slug (e.g. "finai", "orchestrai") */
+  /** Unique platform application slug (e.g. "fin-ai", "orchestr-ai") */
   readonly appId?: string;
   /** Tenant isolation partition ID */
   readonly tenantId?: string;

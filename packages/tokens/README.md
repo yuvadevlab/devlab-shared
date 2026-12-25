@@ -68,18 +68,18 @@ Import the baseline styles and your desired brand theme in your root CSS file (e
 @import "@yuva-devlab/tokens/styles.css";
 
 /* 3. Import your application's brand theme */
-@import "@yuva-devlab/tokens/themes/finai.css";
+@import "@yuva-devlab/tokens/themes/fin-ai.css";
 ```
 
 ### Available Brand Theme Stylesheets
 
-| Brand Theme       | Import Path                                 | Signature Aesthetic                               | Default Density |
-| :---------------- | :------------------------------------------ | :------------------------------------------------ | :-------------- |
-| **FinAI**         | `@yuva-devlab/tokens/themes/finai.css`      | High-Finance Emerald (`oklch(0.68 0.2 155)`)      | Spacious        |
-| **VitalAI**       | `@yuva-devlab/tokens/themes/vitalai.css`    | Athletic Volt Kinetic (`oklch(0.93 0.23 125)`)    | Spacious        |
-| **DevLab Logs**   | `@yuva-devlab/tokens/themes/logs.css`       | High-Density Matrix Amber (`oklch(0.78 0.18 75)`) | Compact / High  |
-| **OrchestrAI**    | `@yuva-devlab/tokens/themes/orchestrai.css` | Midnight Neon Violet (`oklch(0.65 0.24 285)`)     | Standard        |
-| **DevLab Portal** | `@yuva-devlab/tokens/themes/portal.css`     | Enterprise Modern Indigo (`oklch(0.62 0.22 260)`) | Standard        |
+| Brand Theme       | Import Path                                  | Signature Aesthetic                               | Default Density |
+| :---------------- | :------------------------------------------- | :------------------------------------------------ | :-------------- |
+| **FinAI**         | `@yuva-devlab/tokens/themes/fin-ai.css`      | High-Finance Emerald (`oklch(0.68 0.2 155)`)      | Spacious        |
+| **VitalAI**       | `@yuva-devlab/tokens/themes/vital-ai.css`    | Athletic Volt Kinetic (`oklch(0.93 0.23 125)`)    | Spacious        |
+| **DevLab Logs**   | `@yuva-devlab/tokens/themes/logs.css`        | High-Density Matrix Amber (`oklch(0.78 0.18 75)`) | Compact / High  |
+| **OrchestrAI**    | `@yuva-devlab/tokens/themes/orchestr-ai.css` | Midnight Neon Violet (`oklch(0.65 0.24 285)`)     | Standard        |
+| **DevLab Portal** | `@yuva-devlab/tokens/themes/portal.css`      | Enterprise Modern Indigo (`oklch(0.62 0.22 260)`) | Standard        |
 
 ---
 
@@ -99,10 +99,10 @@ packages/tokens/
 │   │   ├── root.ts               # Neutral fallback palette & base layer resets
 │   │   └── utilities.ts          # Cybernetic grids, glassmorphism, keyframes
 │   ├── brands/
-│   │   ├── finai.tokens.ts       # FinAI palette, typography, isolated extensions
-│   │   ├── vitalai.tokens.ts     # VitalAI palette, typography, isolated extensions
+│   │   ├── fin-ai.tokens.ts       # FinAI palette, typography, isolated extensions
+│   │   ├── vital-ai.tokens.ts     # VitalAI palette, typography, isolated extensions
 │   │   ├── logs.tokens.ts        # Logs palette, typography, isolated extensions
-│   │   ├── orchestrai.tokens.ts  # OrchestrAI palette, typography, isolated extensions
+│   │   ├── orchestr-ai.tokens.ts  # OrchestrAI palette, typography, isolated extensions
 │   │   └── portal.tokens.ts      # Portal palette, typography, isolated extensions
 │   └── generated/
 │       └── index.ts              # Prettier-formatted TS constants for Recharts
@@ -128,14 +128,14 @@ Themes are applied dynamically using HTML attributes:
 
 ```html
 <!-- FinAI in Dark Mode -->
-<html data-brand="finai" class="dark">
+<html data-brand="fin-ai" class="dark">
   <body>
     ...
   </body>
 </html>
 
 <!-- VitalAI in Light Mode -->
-<html data-brand="vitalai" class="light">
+<html data-brand="vital-ai" class="light">
   <body>
     ...
   </body>
@@ -173,7 +173,7 @@ While common tokens (spacing, buttons, headings) share identical variable names 
 
 ### Zero-Waste Guarantee
 
-When `finai` imports `@yuva-devlab/tokens/themes/finai.css`:
+When `fin-ai` imports `@yuva-devlab/tokens/themes/fin-ai.css`:
 
 - The bundle contains **only** FinAI's base palette and FinAI's extensions.
 - Telemetry log severity tokens (`--log-fatal`) or clinical recovery tokens (`--vital-recovery-high`) are **never downloaded** into the FinAI consumer bundle.
@@ -271,11 +271,11 @@ Query themes, active configurations, and brand density metadata in TypeScript:
 import { THEMES, THEME_CONFIGS, BRAND_MODES } from "@yuva-devlab/tokens";
 
 console.log(THEMES);
-// ["orchestrai", "finai", "portal", "logs", "vitalai"]
+// ["orchestr-ai", "fin-ai", "portal", "logs", "vital-ai"]
 
-console.log(THEME_CONFIGS.finai);
+console.log(THEME_CONFIGS.fin - ai);
 // {
-//   name: "finai",
+//   name: "fin-ai",
 //   label: "FinAI",
 //   density: "spacious",
 //   fontSans: '"Inter", sans-serif',
@@ -298,7 +298,7 @@ Ensure your root stylesheet establishes W3C Cascade Layers:
 - /* Legacy ad-hoc utility or custom imports */
 + @layer dl-base, dl-tokens, dl-components, dl-layout, dl-utilities, dl-app;
 + @import "@yuva-devlab/tokens/styles.css";
-+ @import "@yuva-devlab/tokens/themes/finai.css";
++ @import "@yuva-devlab/tokens/themes/fin-ai.css";
 ```
 
 ### 2. Replace Legacy Utility Typography Classes

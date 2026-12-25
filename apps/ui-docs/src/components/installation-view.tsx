@@ -18,7 +18,7 @@ export function InstallationView({
   stepsByBrand,
 }: InstallationViewProps): React.JSX.Element {
   const { brand } = useTheme();
-  const steps = stepsByBrand[brand] ?? stepsByBrand.orchestrai;
+  const steps = stepsByBrand[brand] ?? stepsByBrand.portal;
   const brandLabel = THEME_CONFIGS[brand]?.label ?? brand;
 
   return (

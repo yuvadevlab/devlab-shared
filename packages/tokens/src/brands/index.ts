@@ -4,20 +4,20 @@
  */
 
 import { AI_STUDIO_BRAND } from "./ai-studio.tokens";
-import { FINAI_BRAND } from "./finai.tokens";
+import { FINAI_BRAND } from "./fin-ai.tokens";
 import { LOGS_BRAND } from "./logs.tokens";
-import { ORCHESTRAI_BRAND } from "./orchestrai.tokens";
+import { ORCHESTRAI_BRAND } from "./orchestr-ai.tokens";
 import { PORTAL_BRAND } from "./portal.tokens";
-import { QUANTAI_BRAND } from "./quantai.tokens";
-import { VITALAI_BRAND } from "./vitalai.tokens";
+import { QUANTAI_BRAND } from "./quant-ai.tokens";
+import { VITALAI_BRAND } from "./vital-ai.tokens";
 
 export { AI_STUDIO_BRAND } from "./ai-studio.tokens";
-export { FINAI_BRAND } from "./finai.tokens";
+export { FINAI_BRAND } from "./fin-ai.tokens";
 export { LOGS_BRAND } from "./logs.tokens";
-export { ORCHESTRAI_BRAND } from "./orchestrai.tokens";
+export { ORCHESTRAI_BRAND } from "./orchestr-ai.tokens";
 export { PORTAL_BRAND } from "./portal.tokens";
-export { QUANTAI_BRAND } from "./quantai.tokens";
-export { VITALAI_BRAND } from "./vitalai.tokens";
+export { QUANTAI_BRAND } from "./quant-ai.tokens";
+export { VITALAI_BRAND } from "./vital-ai.tokens";
 
 export const ALL_BRANDS = [
   AI_STUDIO_BRAND,
@@ -31,10 +31,10 @@ export const ALL_BRANDS = [
 
 export const BRAND_MAP = {
   "ai-studio": AI_STUDIO_BRAND,
-  finai: FINAI_BRAND,
+  "fin-ai": FINAI_BRAND,
   logs: LOGS_BRAND,
-  orchestrai: ORCHESTRAI_BRAND,
+  "orchestr-ai": ORCHESTRAI_BRAND,
   portal: PORTAL_BRAND,
-  quantai: QUANTAI_BRAND,
-  vitalai: VITALAI_BRAND,
+  "quant-ai": QUANTAI_BRAND,
+  "vital-ai": VITALAI_BRAND,
 } as const;

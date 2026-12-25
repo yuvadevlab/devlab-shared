@@ -113,11 +113,11 @@ devlab status --timeout 5000
 **Services Evaluated:**
 
 - `devlab-portal` API (`http://localhost:4000/health`)
-- `finai` API (`http://localhost:4001/health`)
-- `orchestrai` Gateway (`http://localhost:4002/health`)
+- `fin-ai` API (`http://localhost:4001/health`)
+- `orchestr-ai` Gateway (`http://localhost:4002/health`)
 - `devlab-logs` Ingest (`http://localhost:4003/health`)
 - `devlab-guard` (`http://localhost:8000/healthz`)
-- `incidentai` (`http://localhost:8001/healthz`)
+- `incident-ai` (`http://localhost:8001/healthz`)
 
 ---
 

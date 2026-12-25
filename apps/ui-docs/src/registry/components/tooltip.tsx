@@ -62,7 +62,7 @@ export default function TooltipDocPage() {
           <HoverCardTrigger asChild>
             <Button variant="ghost">
               <Info className="dl-demo-icon" />
-              <span>@orchestrai-agent</span>
+              <span>@orchestr-ai-agent</span>
             </Button>
           </HoverCardTrigger>
           <HoverCardContent className="dl-demo-frame--sm">
@@ -82,7 +82,7 @@ export default function TooltipDocPage() {
 
 <HoverCard>
   <HoverCardTrigger asChild>
-    <Button variant="ghost">@orchestrai-agent</Button>
+    <Button variant="ghost">@orchestr-ai-agent</Button>
   </HoverCardTrigger>
   <HoverCardContent>
     <h4>OrchestrAI Core Worker</h4>
