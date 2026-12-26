@@ -1,5 +1,11 @@
 # @yuva-devlab/auth-client
 
+## 1.8.0
+
+### Minor Changes
+
+- ab9ba29: Allow auth form components to receive inline styles for registered-app branding.
+
 ## 1.7.0
 
 ### Minor Changes
