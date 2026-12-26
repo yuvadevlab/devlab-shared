@@ -27,6 +27,7 @@ export const ForgotPassword: React.FC<ForgotPasswordProps> = ({
   brand,
   theme,
   className = "",
+  style,
   logo,
   icon,
   fullPage,
@@ -122,6 +123,7 @@ export const ForgotPassword: React.FC<ForgotPasswordProps> = ({
       brand={brand}
       theme={theme}
       className={className}
+      style={style}
       logo={logo}
       icon={icon}
       fullPage={fullPage}

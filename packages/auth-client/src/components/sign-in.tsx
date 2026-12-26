@@ -26,6 +26,7 @@ export const SignIn: React.FC<SignInProps> = ({
   brand,
   theme,
   className = "",
+  style,
   logo,
   icon,
   fullPage,
@@ -105,6 +106,7 @@ export const SignIn: React.FC<SignInProps> = ({
       brand={brand}
       theme={theme}
       className={className}
+      style={style}
       logo={logo}
       icon={icon}
       fullPage={fullPage}

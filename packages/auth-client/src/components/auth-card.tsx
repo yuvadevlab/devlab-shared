@@ -4,7 +4,7 @@
  * @module @yuva-devlab/auth-client
  */
 
-import React, { type ReactNode } from "react";
+import React, { type CSSProperties, type ReactNode } from "react";
 import { AlertCircle } from "lucide-react";
 import type { AuthLegalConfig } from "@/types";
 import { AuthLegalFooter } from "./auth-legal-footer";
@@ -21,12 +21,14 @@ export interface AuthCardProps {
   readonly children: ReactNode;
   /** Optional navigation or switch-mode footer */
   readonly footer?: ReactNode;
-  /** Optional brand theme preset (e.g. "finai", "orchestrai", "logs") */
+  /** Optional brand theme preset (e.g. "fin-ai", "orchestr-ai", "logs") */
   readonly brand?: string;
   /** Optional theme override */
   readonly theme?: string;
   /** Optional custom CSS class */
   readonly className?: string;
+  /** Optional inline styles applied to the auth page and card containers */
+  readonly style?: CSSProperties;
   /** Optional logo node placed above the card title */
   readonly logo?: ReactNode;
   /** Optional icon node placed above the card title (alias for logo) */
@@ -50,6 +52,7 @@ export const AuthCard: React.FC<AuthCardProps> = ({
   brand,
   theme,
   className = "",
+  style,
   logo,
   icon,
   fullPage = false,
@@ -62,6 +65,7 @@ export const AuthCard: React.FC<AuthCardProps> = ({
       data-brand={brand}
       data-theme={theme || brand}
       className={`dl-auth-card ${className}`.trim()}
+      style={style}
     >
       <div className="dl-auth-header">
         {(logo || icon) && (
@@ -99,6 +103,7 @@ export const AuthCard: React.FC<AuthCardProps> = ({
           data-brand={brand}
           data-theme={theme || brand}
           className="dl-auth-page"
+          style={style}
         >
           <div className="dl-auth-page-main">{cardElement}</div>
           {legalElement && (
