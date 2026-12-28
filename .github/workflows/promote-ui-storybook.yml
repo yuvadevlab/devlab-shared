@@ -1,0 +1,21 @@
+name: 🚀 Promote UI Storybook → Prod
+run-name: "🚀 Promote UI Storybook → Prod"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote-web-ui-storybook
+  cancel-in-progress: false
+
+jobs:
+  promote-prod:
+    uses: yuvadevlab/.github/.github/workflows/reusable-promote-vercel.yml@main
+    with:
+      vercel-org-id: "team_fW0qyZrycvNcoUp9wonfwATQ"
+      vercel-project-id: "prj_BaehPUWl4mFEy3YG4EWzEfsuBGau"
+      node-version: "22"
+    secrets: inherit

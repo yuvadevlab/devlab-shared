@@ -1,5 +1,5 @@
 name: ▲ Deploy UI Docs
-run-name: "▲ Deploy UI Docs [Staging → Prod] — ${{ github.sha }}"
+run-name: "▲ Deploy UI Docs [Staging] — ${{ github.sha }}"
 
 on:
   push:
