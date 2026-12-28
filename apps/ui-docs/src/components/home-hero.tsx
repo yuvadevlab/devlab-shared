@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Sparkles, ArrowRight } from "lucide-react";
-import { Button, Badge, Stack, Flex } from "@yuva-devlab/ui";
+import { Badge, Button, Flex, Heading, Stack, Text } from "@yuva-devlab/ui";
 import { SearchTrigger } from "@/components/search-trigger";
 
 export interface HomeHeroProps {
@@ -24,14 +24,18 @@ export function HomeHero({ totalComponents }: HomeHeroProps) {
         </Badge>
       </Flex>
 
-      <h1 className="dl-home-hero__title">DevLab UI Design System</h1>
+      <Heading as="h1" className="dl-home-hero__title">
+        DevLab UI Design System
+      </Heading>
 
-      <p className="dl-home-hero__desc">
+      <Text className="dl-home-hero__desc">
         Enterprise React UI primitives engineered with scoped{" "}
-        <code className="dl-home-hero__code">dl-*</code> CSS classes,
-        multi-brand OKLCH theme tokens, and rich JSDoc documentation for
-        flawless developer ergonomics.
-      </p>
+        <Text as="code" className="dl-home-hero__code">
+          dl-*
+        </Text>{" "}
+        CSS classes, multi-brand OKLCH theme tokens, and rich JSDoc
+        documentation for flawless developer ergonomics.
+      </Text>
 
       <Flex
         wrap="wrap"

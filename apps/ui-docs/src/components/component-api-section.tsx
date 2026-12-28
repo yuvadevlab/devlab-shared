@@ -1,5 +1,5 @@
 import React from "react";
-import { Stack } from "@yuva-devlab/ui";
+import { Heading, Stack } from "@yuva-devlab/ui";
 import type { PropDefinition, CssClassDefinition } from "@/types/component-doc";
 
 export interface ComponentApiSectionProps {
@@ -20,7 +20,9 @@ export function ComponentApiSection({
       <Stack gap={8}>
         {/* API Reference Table */}
         <Stack gap={4}>
-          <h3 className="dl-docs-api-title">API Reference</h3>
+          <Heading as="h3" className="dl-docs-api-title">
+            API Reference
+          </Heading>
           <div className="dl-docs-table-card">
             <table className="dl-docs-table">
               <thead>
@@ -50,7 +52,9 @@ export function ComponentApiSection({
         {/* Scoped CSS Classes */}
         {cssClasses && cssClasses.length > 0 && (
           <Stack gap={4}>
-            <h3 className="dl-docs-api-title">Scoped CSS Classes</h3>
+            <Heading as="h3" className="dl-docs-api-title">
+              Scoped CSS Classes
+            </Heading>
             <div className="dl-docs-table-card">
               <table className="dl-docs-table">
                 <thead>

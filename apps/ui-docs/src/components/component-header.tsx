@@ -1,5 +1,5 @@
 import React from "react";
-import { Badge, Flex, Stack } from "@yuva-devlab/ui";
+import { Badge, Flex, Heading, Stack, Text } from "@yuva-devlab/ui";
 import type { ComponentCategory } from "@/config/meta-types";
 
 export interface ComponentHeaderProps {
@@ -38,9 +38,11 @@ export function ComponentHeader({
           )}
         </Flex>
 
-        <h1 className="dl-comp-header__title">{title}</h1>
+        <Heading as="h1" className="dl-comp-header__title">
+          {title}
+        </Heading>
 
-        <p className="dl-comp-header__desc">{description}</p>
+        <Text className="dl-comp-header__desc">{description}</Text>
       </Stack>
     </header>
   );

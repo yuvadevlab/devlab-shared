@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Badge, Flex, Stack } from "@yuva-devlab/ui";
+import { Badge, Flex, Heading, Stack, Text } from "@yuva-devlab/ui";
 import { DemoCard, type ComponentVariant } from "@/components/demo-card";
 import {
   ApiTable,
@@ -86,8 +86,10 @@ export function ComponentView({
                 </Badge>
               )}
             </Flex>
-            <h1 className="dl-comp-header__title">{title}</h1>
-            <p className="dl-comp-header__desc">{description}</p>
+            <Heading as="h1" className="dl-comp-header__title">
+              {title}
+            </Heading>
+            <Text className="dl-comp-header__desc">{description}</Text>
           </Stack>
         </header>
 
@@ -101,12 +103,12 @@ export function ComponentView({
             className="dl-variants-section__header"
           >
             <div>
-              <h2 className="dl-variants-section__title">
+              <Heading as="h2" className="dl-variants-section__title">
                 Examples & Variants
-              </h2>
-              <p className="dl-variants-section__desc">
+              </Heading>
+              <Text className="dl-variants-section__desc">
                 Explore interactive use cases and component variants.
-              </p>
+              </Text>
             </div>
 
             <VariantFilterBar

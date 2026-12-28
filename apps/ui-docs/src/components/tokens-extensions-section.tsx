@@ -1,5 +1,5 @@
 import React from "react";
-import { Badge, Flex, Grid, Stack } from "@yuva-devlab/ui";
+import { Badge, Flex, Grid, Heading, Stack, Text } from "@yuva-devlab/ui";
 import type { BrandExtensionItem } from "@/services/tokens-service";
 
 export interface TokensExtensionsSectionProps {
@@ -17,16 +17,16 @@ export function TokensExtensionsSection({
       <Stack gap={4}>
         <Stack gap={1}>
           <Flex align="center" gap={2}>
-            <h2 className="dl-tokens-section__title">
+            <Heading as="h2" className="dl-tokens-section__title">
               Isolated Brand Extensions
-            </h2>
+            </Heading>
             <Badge variant="outline">Zero-Waste Bundling</Badge>
           </Flex>
-          <p className="dl-tokens-section__desc">
+          <Text className="dl-tokens-section__desc">
             Domain-specific tokens (e.g. financial equity states vs telemetry
             severity) are compiled strictly into that brand&apos;s theme
             stylesheet. Consumer apps download only their own brand extensions.
-          </p>
+          </Text>
         </Stack>
 
         <Grid columns={2} gap={4}>
@@ -34,7 +34,9 @@ export function TokensExtensionsSection({
             <div key={item.brand} className="dl-brand-ext-card">
               <Stack gap={3}>
                 <Flex align="center" justify="between">
-                  <h3 className="dl-brand-ext-card__title">{item.brand}</h3>
+                  <Heading as="h3" className="dl-brand-ext-card__title">
+                    {item.brand}
+                  </Heading>
                   <span className="dl-brand-ext-card__cat">
                     {item.category}
                   </span>
@@ -48,7 +50,9 @@ export function TokensExtensionsSection({
                       justify="between"
                       gap={2}
                     >
-                      <code className="dl-token-card__name">{tok.name}</code>
+                      <Text as="code" className="dl-token-card__name">
+                        {tok.name}
+                      </Text>
                       <span className="dl-token-card__desc">{tok.desc}</span>
                     </Flex>
                   ))}

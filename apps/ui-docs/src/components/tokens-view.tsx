@@ -1,5 +1,5 @@
 import React from "react";
-import { Badge, Flex, Stack, Grid } from "@yuva-devlab/ui";
+import { Badge, Flex, Grid, Heading, Stack, Text } from "@yuva-devlab/ui";
 import type {
   SemanticColorToken,
   RadiusToken,
@@ -49,18 +49,18 @@ export function TokensView({
                 OKLCH Space
               </Badge>
             </Flex>
-            <h1 className="dl-tokens-header__title">
+            <Heading as="h1" className="dl-tokens-header__title">
               Design Tokens & Architecture
-            </h1>
-            <p className="dl-tokens-header__desc">
+            </Heading>
+            <Text className="dl-tokens-header__desc">
               DevLab design tokens are authored in pure TypeScript and compiled
               into zero-runtime W3C Cascade Layer stylesheets in{" "}
-              <code className="dl-tokens-header__code">
+              <Text as="code" className="dl-tokens-header__code">
                 @yuva-devlab/tokens
-              </code>
+              </Text>
               . Common tokens are shared across all brands, while domain
               extensions are isolated per brand.
-            </p>
+            </Text>
           </Stack>
         </header>
 
@@ -73,7 +73,9 @@ export function TokensView({
         {/* Semantic Color Swatches */}
         <section>
           <Stack gap={4}>
-            <h2 className="dl-tokens-section__title">Semantic Color Palette</h2>
+            <Heading as="h2" className="dl-tokens-section__title">
+              Semantic Color Palette
+            </Heading>
             <Grid columns={3} gap={3} className="dl-tokens-grid--colors">
               {semanticColors.map((color) => (
                 <div key={color.name} className="dl-token-card">
@@ -84,9 +86,11 @@ export function TokensView({
                   <div className="dl-token-card__info">
                     <Flex align="center" justify="between">
                       <span className="dl-token-card__role">{color.role}</span>
-                      <code className="dl-token-card__name">{color.name}</code>
+                      <Text as="code" className="dl-token-card__name">
+                        {color.name}
+                      </Text>
                     </Flex>
-                    <p className="dl-token-card__desc">{color.desc}</p>
+                    <Text className="dl-token-card__desc">{color.desc}</Text>
                   </div>
                 </div>
               ))}
@@ -100,7 +104,9 @@ export function TokensView({
         {/* Corner Radii Scale */}
         <section>
           <Stack gap={4}>
-            <h2 className="dl-tokens-section__title">Corner Radii Scale</h2>
+            <Heading as="h2" className="dl-tokens-section__title">
+              Corner Radii Scale
+            </Heading>
             <Grid columns={5} gap={3} className="dl-tokens-grid--radii">
               {radii.map((r) => (
                 <Stack
@@ -111,7 +117,9 @@ export function TokensView({
                 >
                   <div className="dl-radius-card__box" data-radius={r.token} />
                   <div>
-                    <code className="dl-radius-card__token">{r.token}</code>
+                    <Text as="code" className="dl-radius-card__token">
+                      {r.token}
+                    </Text>
                     <span className="dl-radius-card__example">{r.example}</span>
                   </div>
                 </Stack>
@@ -123,15 +131,19 @@ export function TokensView({
         {/* Font Stacks */}
         <section>
           <Stack gap={4}>
-            <h2 className="dl-tokens-section__title">Typography Stacks</h2>
+            <Heading as="h2" className="dl-tokens-section__title">
+              Typography Stacks
+            </Heading>
             <Grid columns={3} gap={3} className="dl-tokens-grid--typo">
               {typography.map((t) => (
                 <div key={t.token} className="dl-typo-card">
                   <Flex align="center" justify="between">
                     <span className="dl-typo-card__role">{t.role}</span>
-                    <code className="dl-typo-card__token">{t.token}</code>
+                    <Text as="code" className="dl-typo-card__token">
+                      {t.token}
+                    </Text>
                   </Flex>
-                  <p className="dl-typo-card__value">{t.value}</p>
+                  <Text className="dl-typo-card__value">{t.value}</Text>
                 </div>
               ))}
             </Grid>

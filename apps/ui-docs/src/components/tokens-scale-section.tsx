@@ -1,5 +1,5 @@
 import React from "react";
-import { Grid, Stack } from "@yuva-devlab/ui";
+import { Grid, Heading, Stack, Text } from "@yuva-devlab/ui";
 import type { TypoScaleItem, SpacingItem } from "@/services/tokens-service";
 
 export interface TokensScaleSectionProps {
@@ -19,16 +19,16 @@ export function TokensScaleSection({
       {/* Typography Scale Table */}
       <section>
         <Stack gap={3}>
-          <h2 className="dl-tokens-section__title">
+          <Heading as="h2" className="dl-tokens-section__title">
             Standardized Typography Scale
-          </h2>
-          <p className="dl-tokens-section__desc">
+          </Heading>
+          <Text className="dl-tokens-section__desc">
             Universal typography classes compiled into{" "}
-            <code>@layer dl-components</code>. Used directly via{" "}
-            <code>className=&quot;dl-*&quot;</code> or consumed by{" "}
-            <code>&lt;Heading&gt;</code> and <code>&lt;Text&gt;</code>{" "}
-            primitives.
-          </p>
+            <Text as="code">@layer dl-components</Text>. Used directly via{" "}
+            <Text as="code">className=&quot;dl-*&quot;</Text> or consumed by{" "}
+            <Text as="code">&lt;Heading&gt;</Text> and{" "}
+            <Text as="code">&lt;Text&gt;</Text> primitives.
+          </Text>
           <div className="dl-code-block">
             <table className="dl-typo-table">
               <thead>
@@ -44,9 +44,9 @@ export function TokensScaleSection({
                 {typographyScale.map((item) => (
                   <tr key={item.selector}>
                     <td>
-                      <code className="dl-token-card__name">
+                      <Text as="code" className="dl-token-card__name">
                         {item.selector}
-                      </code>
+                      </Text>
                     </td>
                     <td>{item.size}</td>
                     <td>{item.weight}</td>
@@ -63,16 +63,20 @@ export function TokensScaleSection({
       {/* Spacing Grid */}
       <section>
         <Stack gap={3}>
-          <h2 className="dl-tokens-section__title">Unified Spacing Grid</h2>
-          <p className="dl-tokens-section__desc">
+          <Heading as="h2" className="dl-tokens-section__title">
+            Unified Spacing Grid
+          </Heading>
+          <Text className="dl-tokens-section__desc">
             Standard spacing scale applied identically across all brands for
             padding, margins, and layout gaps.
-          </p>
+          </Text>
           <Grid columns={4} gap={3}>
             {spacingScale.map((s) => (
               <div key={s.token} className="dl-space-card">
                 <div>
-                  <code className="dl-token-card__name">{s.token}</code>
+                  <Text as="code" className="dl-token-card__name">
+                    {s.token}
+                  </Text>
                   <span className="dl-radius-card__example">
                     {s.rem} ({s.px})
                   </span>
