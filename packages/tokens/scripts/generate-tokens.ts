@@ -90,6 +90,14 @@ ${rules.join("\n\n")}
 async function main(): Promise<void> {
   fs.mkdirSync(THEMES_DIR, { recursive: true });
   fs.mkdirSync(GENERATED_DIR, { recursive: true });
+  const currentThemeFiles = new Set(
+    ALL_BRANDS.map((brand) => `${brand.name}.css`),
+  );
+  for (const file of fs.readdirSync(THEMES_DIR)) {
+    if (file.endsWith(".css") && !currentThemeFiles.has(file)) {
+      fs.unlinkSync(path.join(THEMES_DIR, file));
+    }
+  }
 
   // 1. Core Stylesheets formatted with Prettier
   await writeFormatted(
