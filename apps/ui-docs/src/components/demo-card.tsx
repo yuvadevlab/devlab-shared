@@ -2,7 +2,9 @@ import React from "react";
 import { Code2 } from "lucide-react";
 import {
   Flex,
+  Heading,
   Stack,
+  Text,
   renderHighlightedTokens,
   tokenizeCodeLines,
 } from "@yuva-devlab/ui";
@@ -43,9 +45,11 @@ export function DemoCard({ variant, index }: DemoCardProps) {
 
       <Flex align="center" justify="between" className="dl-demo-card__meta">
         <Stack gap={1} className="dl-demo-card__info">
-          <h4 className="dl-demo-card__title">{variant.title}</h4>
+          <Heading as="h4" className="dl-demo-card__title">
+            {variant.title}
+          </Heading>
           {variant.description && (
-            <p className="dl-demo-card__desc">{variant.description}</p>
+            <Text className="dl-demo-card__desc">{variant.description}</Text>
           )}
         </Stack>
 
@@ -71,7 +75,7 @@ export function DemoCard({ variant, index }: DemoCardProps) {
             />
           ) : (
             <pre className="dl-demo-card__code-raw">
-              <code className="dl-code-block__code">
+              <Text as="code" className="dl-code-block__code">
                 {tokenLines?.map((tokens, lineIdx) => (
                   <span key={lineIdx} className="dl-code-block__line">
                     <span className="dl-code-block__line-num">
@@ -84,7 +88,7 @@ export function DemoCard({ variant, index }: DemoCardProps) {
                     </span>
                   </span>
                 ))}
-              </code>
+              </Text>
             </pre>
           )}
         </div>

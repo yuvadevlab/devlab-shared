@@ -2,10 +2,11 @@ import React from "react";
 import { ShieldCheck, Palette, Terminal } from "lucide-react";
 import {
   Card,
+  CardDescription,
   CardHeader,
   CardTitle,
-  CardDescription,
   Grid,
+  Text,
 } from "@yuva-devlab/ui";
 
 /**
@@ -24,8 +25,10 @@ export function HomePillars() {
           </CardTitle>
           <CardDescription className="dl-pillar-desc">
             Every component uses isolated, pure CSS classes mapped inside{" "}
-            <code className="dl-pillar-code">@layer dl-components</code> so
-            consuming apps never experience outline or flex collapses.
+            <Text as="code" className="dl-pillar-code">
+              @layer dl-components
+            </Text>{" "}
+            so consuming apps never experience outline or flex collapses.
           </CardDescription>
         </CardHeader>
       </Card>

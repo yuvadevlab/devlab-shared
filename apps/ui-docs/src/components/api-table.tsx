@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Stack } from "@yuva-devlab/ui";
+import { Heading, Stack } from "@yuva-devlab/ui";
 
 export interface PropDefinition {
   name: string;
@@ -25,7 +25,9 @@ export function ApiTable({ propsList, cssClasses }: ApiTableProps) {
     <Stack gap={8} className="dl-docs-api-section">
       {/* API Reference Table */}
       <Stack gap={4}>
-        <h3 className="dl-docs-api-title">API Reference</h3>
+        <Heading as="h3" className="dl-docs-api-title">
+          API Reference
+        </Heading>
         <div className="dl-docs-table-card">
           <table className="dl-docs-table">
             <thead>
@@ -53,7 +55,9 @@ export function ApiTable({ propsList, cssClasses }: ApiTableProps) {
       {/* Scoped CSS Classes */}
       {cssClasses && cssClasses.length > 0 && (
         <Stack gap={4}>
-          <h3 className="dl-docs-api-title">Scoped CSS Classes</h3>
+          <Heading as="h3" className="dl-docs-api-title">
+            Scoped CSS Classes
+          </Heading>
           <div className="dl-docs-table-card">
             <table className="dl-docs-table">
               <thead>

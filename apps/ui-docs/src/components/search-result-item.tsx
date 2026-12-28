@@ -2,7 +2,7 @@
 
 import React from "react";
 import { CornerDownLeft } from "lucide-react";
-import { Badge, Flex } from "@yuva-devlab/ui";
+import { Badge, Flex, Text } from "@yuva-devlab/ui";
 import type { ComponentMeta } from "@/config/components-meta";
 
 export interface SearchResultItemProps {
@@ -41,7 +41,7 @@ export function SearchResultItem({
               {item.category}
             </Badge>
           </Flex>
-          <p className="dl-search-item__desc">{item.description}</p>
+          <Text className="dl-search-item__desc">{item.description}</Text>
         </div>
       </Flex>
       <Flex align="center" gap={2} className="dl-search-item__action">
