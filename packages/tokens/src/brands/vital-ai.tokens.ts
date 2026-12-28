@@ -1,12 +1,12 @@
 /**
- * @file src/brands/vitalai.tokens.ts
+ * @file src/brands/vital-ai.tokens.ts
  * @description VitalAI brand definition with athletic volt palette and biometric chart extensions.
  */
 
 import type { BrandDefinition } from "../schema/tokens.schema";
 
 export const VITALAI_BRAND: BrandDefinition = {
-  name: "vitalai",
+  name: "vital-ai",
   label: "VitalAI",
   fontSans: '"Inter", sans-serif',
   fontDisplay: '"Barlow Condensed", "Inter", sans-serif',

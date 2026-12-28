@@ -289,7 +289,7 @@
 ### Minor Changes
 
 - 4dc5bb4: - **Standalone Tokens Package (`@yuva-devlab/tokens`)**:
-  - Extracted modular design tokens, baseline resets (`root.css`), Tailwind 4 preset bridge (`preset.css`), and brand themes (`themes/orchestrai.css`, `themes/finai.css`).
+  - Extracted modular design tokens, baseline resets (`root.css`), Tailwind 4 preset bridge (`preset.css`), and brand themes (`themes/orchestr-ai.css`, `themes/fin-ai.css`).
   - Standalone CSS and TypeScript declaration exports.
 
   - **Modular Pure CSS Architecture (`@yuva-devlab/ui`)**:
@@ -315,7 +315,7 @@
 
 - d152d4d: - Added `@yuva-devlab/logger` package with isomorphic logger and Express HTTP request logging middleware.
   - Consolidated brand themes (FinAI, OrchestrAI) and Tailwind CSS 4 preset bridge directly into `@yuva-devlab/ui`.
-  - Added brand-aware `ConfigProvider` / `ThemeProvider` with `brand="finai" | "orchestrai"`.
+  - Added brand-aware `ConfigProvider` / `ThemeProvider` with `brand="fin-ai" | "orchestr-ai"`.
   - Rebranded repository to `devlab-shared`, unified package scripts, and marked internal tooling as private.
 
 ## 1.0.1

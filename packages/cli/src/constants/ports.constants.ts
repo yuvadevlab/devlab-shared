@@ -47,7 +47,7 @@ export const ECOSYSTEM_PORTS: readonly ServicePortDefinition[] = [
     description: "Central SSO, IAM & App Catalog (Next.js 15)",
   },
   {
-    id: "finai-web",
+    id: "fin-ai-web",
     name: "FinAI Web",
     category: PortCategory.WEB,
     devPort: 3001,
@@ -56,7 +56,7 @@ export const ECOSYSTEM_PORTS: readonly ServicePortDefinition[] = [
     description: "Financial Intelligence & Wealth UI (Next.js 15)",
   },
   {
-    id: "orchestrai-console",
+    id: "orchestr-ai-console",
     name: "Orchestrai Console",
     category: PortCategory.WEB,
     devPort: 3002,
@@ -74,7 +74,7 @@ export const ECOSYSTEM_PORTS: readonly ServicePortDefinition[] = [
     description: "Telemetry & Log Analytics UI (Next.js 15)",
   },
   {
-    id: "knowledgai-web",
+    id: "knowledg-ai-web",
     name: "KnowledgeAI Web",
     category: PortCategory.WEB,
     devPort: 3004,
@@ -103,7 +103,7 @@ export const ECOSYSTEM_PORTS: readonly ServicePortDefinition[] = [
     description: "Identity Control Plane, OIDC & JWKS (NestJS 11)",
   },
   {
-    id: "finai-api",
+    id: "fin-ai-api",
     name: "FinAI API",
     category: PortCategory.API,
     devPort: 4001,
@@ -112,7 +112,7 @@ export const ECOSYSTEM_PORTS: readonly ServicePortDefinition[] = [
     description: "Financial Engine & Portfolio API (NestJS 11)",
   },
   {
-    id: "orchestrai-gateway",
+    id: "orchestr-ai-gateway",
     name: "Orchestrai Gateway",
     category: PortCategory.API,
     devPort: 4002,
@@ -130,7 +130,7 @@ export const ECOSYSTEM_PORTS: readonly ServicePortDefinition[] = [
     description: "Log Ingestion & DuckDB Query Engine (Express)",
   },
   {
-    id: "knowledgai-api",
+    id: "knowledg-ai-api",
     name: "KnowledgeAI API",
     category: PortCategory.API,
     devPort: 4004,
@@ -150,7 +150,7 @@ export const ECOSYSTEM_PORTS: readonly ServicePortDefinition[] = [
     description: "AST Code Governance & Token Linter (FastAPI / uv)",
   },
   {
-    id: "incidentai",
+    id: "incident-ai",
     name: "IncidentAI",
     category: PortCategory.DEDICATED_API,
     devPort: 8001,

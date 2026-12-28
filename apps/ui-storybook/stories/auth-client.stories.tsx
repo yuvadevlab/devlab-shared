@@ -29,7 +29,7 @@ export const SignInBranded: Story = {
   render: () => (
     <SignIn
       apiBaseUrl="http://localhost:4000"
-      brand="finai"
+      brand="fin-ai"
       showLegalFooter
       legalConfig={{ appName: "FinAI", version: "1.5.0" }}
     />
@@ -40,7 +40,7 @@ export const SignInSsoAppBadge: Story = {
   render: () => (
     <SignIn
       apiBaseUrl="http://localhost:4000"
-      brand="finai"
+      brand="fin-ai"
       showLegalFooter
       logo={
         <div

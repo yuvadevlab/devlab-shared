@@ -1,6 +1,5 @@
 import "server-only";
 import { THEMES, THEME_CONFIGS, type ThemeName } from "@yuva-devlab/tokens";
-import { highlightCode } from "@/services/highlight-service";
 
 export interface InstallationStep {
   id: string;
@@ -8,7 +7,6 @@ export interface InstallationStep {
   description?: string;
   codeSnippet: string;
   language: string;
-  highlightedHtml?: string;
 }
 
 interface BrandExtensionExample {
@@ -18,12 +16,12 @@ interface BrandExtensionExample {
 
 const BRAND_EXTENSION_EXAMPLES: Record<ThemeName, BrandExtensionExample> = {
   "ai-studio": { exportName: "AI_STUDIO_EXTENSIONS", tokenKey: "chart-1" },
-  orchestrai: { exportName: "ORCHESTRAI_EXTENSIONS", tokenKey: "chart-1" },
-  finai: { exportName: "FINAI_EXTENSIONS", tokenKey: "chart-bullish" },
+  "orchestr-ai": { exportName: "ORCHESTRAI_EXTENSIONS", tokenKey: "chart-1" },
+  "fin-ai": { exportName: "FINAI_EXTENSIONS", tokenKey: "chart-bullish" },
   portal: { exportName: "PORTAL_EXTENSIONS", tokenKey: "chart-1" },
   logs: { exportName: "LOGS_EXTENSIONS", tokenKey: "chart-info" },
-  vitalai: { exportName: "VITALAI_EXTENSIONS", tokenKey: "chart-volt" },
-  quantai: { exportName: "QUANTAI_EXTENSIONS", tokenKey: "chart-actual" },
+  "vital-ai": { exportName: "VITALAI_EXTENSIONS", tokenKey: "chart-volt" },
+  "quant-ai": { exportName: "QUANTAI_EXTENSIONS", tokenKey: "chart-actual" },
 };
 
 /**
@@ -185,15 +183,9 @@ export function TelemetryChart({ data }: { data: TelemetryPoint[] }) {
  * Server-only helper highlighting installation guide steps for a single brand.
  */
 export async function getInstallationSteps(
-  brand: ThemeName = "orchestrai",
+  brand: ThemeName = "portal",
 ): Promise<InstallationStep[]> {
-  const steps = buildInstallationSteps(brand);
-  return Promise.all(
-    steps.map(async (step) => ({
-      ...step,
-      highlightedHtml: await highlightCode(step.codeSnippet, step.language),
-    })),
-  );
+  return buildInstallationSteps(brand);
 }
 
 /**

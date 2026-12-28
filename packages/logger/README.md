@@ -84,7 +84,7 @@ async function handleInboundRequest(req: Request) {
     {
       correlationId: req.headers.get("x-correlation-id") || crypto.randomUUID(),
       requestId: crypto.randomUUID(),
-      appId: "finai",
+      appId: "fin-ai",
     },
     async () => {
       // 1. Initial log - automatically carries correlationId & requestId

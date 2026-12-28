@@ -26,7 +26,7 @@ export interface ThemeProviderState {
 
 const initialState: ThemeProviderState = {
   theme: "system",
-  brand: "finai",
+  brand: "portal",
   setTheme: () => null,
   setBrand: () => null,
   resolvedTheme: "dark",
@@ -37,7 +37,7 @@ import { THEME_DEFAULTS } from "./constants/theme.constants";
 const ThemeProviderContext = createContext<ThemeProviderState>(initialState);
 
 /**
- * Universal theme & brand provider for Yuva DevLab applications (FinAI, OrchestrAI).
+ * Universal theme and brand provider for registered DevLab themes.
  * Handles HTML class manipulation, data-theme and data-brand attributes,
  * system preferences, and localStorage persistence.
  */
@@ -87,8 +87,8 @@ export function ThemeProvider({
 
     const isDark =
       activeTheme.includes("dark") ||
-      activeTheme === "orchestrai" ||
-      (brand === "orchestrai" && activeTheme !== "light");
+      activeTheme === "orchestr-ai" ||
+      (brand === "orchestr-ai" && activeTheme !== "light");
 
     const resolved = isDark ? "dark" : "light";
     setResolvedTheme(resolved);

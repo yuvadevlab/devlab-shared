@@ -1,5 +1,5 @@
 /**
- * @file src/brands/quantai.tokens.ts
+ * @file src/brands/quant-ai.tokens.ts
  * @description QuantAI brand definition — calm emerald-sage-teal market intelligence palette.
  */
 
@@ -10,7 +10,7 @@ import type { BrandDefinition } from "../schema/tokens.schema";
  * light palette and deep slate-navy dark palette.
  */
 export const QUANTAI_BRAND: BrandDefinition = {
-  name: "quantai",
+  name: "quant-ai",
   label: "QuantAI",
   fontSans: '"Inter", ui-sans-serif, system-ui, sans-serif',
   fontDisplay: '"Inter", ui-sans-serif, system-ui, sans-serif',

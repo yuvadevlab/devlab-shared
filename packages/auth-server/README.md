@@ -124,7 +124,7 @@ app.use(
       process.env.DEVLAB_JWKS_URI ||
       "http://localhost:4000/.well-known/jwks.json",
     portalApiUrl: process.env.DEVLAB_PORTAL_API_URL || "http://localhost:4000",
-    appId: "finai",
+    appId: "fin-ai",
   }),
 );
 
@@ -145,7 +145,7 @@ import { createKillSwitchMiddleware } from "@yuva-devlab/auth-server";
 app.use(
   createKillSwitchMiddleware({
     portalApiUrl: "http://localhost:4000",
-    appId: "finai",
+    appId: "fin-ai",
     cacheTtlSeconds: 15,
   }),
 );

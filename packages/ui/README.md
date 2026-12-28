@@ -12,7 +12,7 @@
 
 ## What's New in v3.0.0
 
-- **Theme-Aware Table Row Hover Highlighting**: Added `enableRowHoverHighlight` prop to `<Table>`, `<TableRow>`, and `<DataTable>`. When enabled, rows dynamically reflect the host application's active brand theme accent color (`--primary` subtle tint) on hover across FinAI, OrchestrAI, Logs, Portal, and VitalAI.
+- **Theme-Aware Table Row Hover Highlighting**: Added `enableRowHoverHighlight` prop to `<Table>`, `<TableRow>`, and `<DataTable>`. When enabled, rows dynamically reflect the host application's active brand theme accent color (`--primary` subtle tint) across all registered brand themes.
 - **Polymorphic `<LegalFooter />` Component**: Added encapsulated legal footer supporting 3 layout variants (`login`, `sidebar`, `settings`), responsive copyright text, and configurable legal destination links.
 - **Mobile Responsive Layout Optimizations**: Integrated horizontal scroll containers (`.dl-table-container`) and mobile touch-friendly table row actions.
 - **Upgraded Design Tokens Peer**: Upgraded peer dependency to `@yuva-devlab/tokens@^2.1.0` with native fluid `clamp()` typography.
@@ -30,7 +30,7 @@
 
 ## Features
 
-- 🎨 **Multi-Brand Theme Architecture** - Seamless brand isolation across OrchestrAI, FinAI, Logs, Portal, and KnowledgeAI.
+- 🎨 **Multi-Brand Theme Architecture** - Seamless brand isolation across DevLab AI Studio, FinAI, DevLab Logs, OrchestrAI, DevLab Portal, QuantAI, and VitalAI.
 - 📐 **Dynamic Theme-Driven Sizing** - Automatic adaptation across brand densities (compact telemetry logs, precision finance tables, athletic kinetic scaling).
 - ⚡ **Pure Platform CSS** - Scoped W3C Cascade Layers (`@layer dl-components, dl-layout, dl-utilities`) and semantic design tokens.
 - 🔤 **Typography Primitives** - First-class `<Heading>` and `<Text>` primitives with semantic decoupling.
@@ -77,13 +77,13 @@ In your application's root stylesheet (e.g. `globals.css` or `app.css`), establi
 
 /* 2. Import design tokens & brand theme */
 @import "@yuva-devlab/tokens/styles.css";
-@import "@yuva-devlab/tokens/themes/finai.css";
+@import "@yuva-devlab/tokens/themes/fin-ai.css";
 
 /* 3. Import UI components and layout styles */
 @import "@yuva-devlab/ui/styles.css";
 ```
 
-> **Tip:** You can import any theme preset from `@yuva-devlab/tokens/themes/*` (`finai`, `logs`, `orchestrai`, `portal`).
+> **Tip:** You can import any theme preset from `@yuva-devlab/tokens/themes/*` (`ai-studio`, `fin-ai`, `logs`, `orchestr-ai`, `portal`, `quant-ai`, `vital-ai`).
 
 ### 2. Render Components & Typography Primitives
 
@@ -171,19 +171,22 @@ DevLab UI supports multi-brand switching at runtime using `data-brand` and `data
 
 ```html
 <!-- Switch to FinAI Spacious Theme with Dark Mode -->
-<html data-brand="finai" class="dark">
+<html data-brand="fin-ai" class="dark">
   ...
 </html>
 ```
 
 ### Supported Brand Themes
 
-| Brand Key    | Theme Name        | Primary Aesthetic         | Token Import                                |
-| :----------- | :---------------- | :------------------------ | :------------------------------------------ |
-| `finai`      | **FinAI**         | High-Finance Emerald      | `@yuva-devlab/tokens/themes/finai.css`      |
-| `logs`       | **DevLab Logs**   | High-Density Matrix Amber | `@yuva-devlab/tokens/themes/logs.css`       |
-| `orchestrai` | **OrchestrAI**    | Midnight Neon Violet      | `@yuva-devlab/tokens/themes/orchestrai.css` |
-| `portal`     | **DevLab Portal** | Enterprise Modern Indigo  | `@yuva-devlab/tokens/themes/portal.css`     |
+| Brand Key     | Theme Name           | Theme Focus               | Token Import                                 |
+| :------------ | :------------------- | :------------------------ | :------------------------------------------- |
+| `ai-studio`   | **DevLab AI Studio** | AI development tooling    | `@yuva-devlab/tokens/themes/ai-studio.css`   |
+| `fin-ai`      | **FinAI**            | High-Finance Emerald      | `@yuva-devlab/tokens/themes/fin-ai.css`      |
+| `logs`        | **DevLab Logs**      | High-Density Matrix Amber | `@yuva-devlab/tokens/themes/logs.css`        |
+| `orchestr-ai` | **OrchestrAI**       | Midnight Neon Violet      | `@yuva-devlab/tokens/themes/orchestr-ai.css` |
+| `portal`      | **DevLab Portal**    | Enterprise Modern Indigo  | `@yuva-devlab/tokens/themes/portal.css`      |
+| `quant-ai`    | **QuantAI**          | Market intelligence       | `@yuva-devlab/tokens/themes/quant-ai.css`    |
+| `vital-ai`    | **VitalAI**          | Athletic intelligence     | `@yuva-devlab/tokens/themes/vital-ai.css`    |
 
 ---
 

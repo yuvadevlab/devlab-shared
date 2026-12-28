@@ -11,15 +11,15 @@
     font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
     font-size: 0.8125rem;
     overflow: hidden;
-    --dl-syn-kw: #7c3aed;
-    --dl-syn-str: #059669;
-    --dl-syn-num: #d97706;
-    --dl-syn-comment: #64748b;
-    --dl-syn-fn: #2563eb;
-    --dl-syn-type: #0284c7;
-    --dl-syn-tag: #db2777;
-    --dl-syn-attr: #9333ea;
-    --dl-syn-op: #64748b;
+    --dl-syn-kw: #6d28d9;
+    --dl-syn-str: #047857;
+    --dl-syn-num: #b45309;
+    --dl-syn-comment: #475569;
+    --dl-syn-fn: #1d4ed8;
+    --dl-syn-type: #0369a1;
+    --dl-syn-tag: #be185d;
+    --dl-syn-attr: #7e22ce;
+    --dl-syn-op: #475569;
   }
 
   .dark .dl-code-block,

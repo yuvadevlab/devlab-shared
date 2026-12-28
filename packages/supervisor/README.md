@@ -56,9 +56,9 @@ const supervisor = new ProcessSupervisor();
 
 // 2. Register application
 supervisor.register({
-  id: "finai-api",
+  id: "fin-ai-api",
   name: "FinAI Backend API",
-  workingDir: "/Users/yuva/projects/finai/apps/api",
+  workingDir: "/Users/yuva/projects/fin-ai/apps/api",
   command: "pnpm",
   args: ["dev"],
   port: 4100,
@@ -70,13 +70,13 @@ supervisor.register({
 });
 
 // 3. Start process and await HTTP readiness
-const status = await supervisor.start("finai-api");
+const status = await supervisor.start("fin-ai-api");
 console.log(
   `Process State: ${status.state} (PID: ${status.pid}, Port: ${status.port})`,
 );
 
 // 4. Retrieve buffered terminal logs
-const logs = supervisor.getLogs("finai-api", 50);
+const logs = supervisor.getLogs("fin-ai-api", 50);
 logs.forEach((entry) => console.log(`[${entry.stream}] ${entry.text}`));
 ```
 
@@ -143,8 +143,8 @@ if (portInfo.occupied) {
 Inspect and ensure prerequisite services are healthy before booting:
 
 ```typescript
-// Inspect dependency states for 'finai' (which depends on 'devlab-portal-api')
-const prerequisites = await supervisor.checkDependencies("finai");
+// Inspect dependency states for 'fin-ai' (which depends on 'devlab-portal-api')
+const prerequisites = await supervisor.checkDependencies("fin-ai");
 
 for (const dep of prerequisites) {
   console.log(
