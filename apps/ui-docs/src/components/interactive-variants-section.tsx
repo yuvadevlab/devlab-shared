@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Flex, Stack } from "@yuva-devlab/ui";
+import { Flex, Heading, Stack, Text } from "@yuva-devlab/ui";
 import type { ComponentVariant } from "@/types/component-doc";
 import { VariantFilterBar } from "@/components/variant-filter-bar";
 import { DemoCard } from "@/components/demo-card";
@@ -38,10 +38,12 @@ export function InteractiveVariantsSection({
         className="dl-variants-section__header"
       >
         <div>
-          <h2 className="dl-variants-section__title">Examples & Variants</h2>
-          <p className="dl-variants-section__desc">
+          <Heading as="h2" className="dl-variants-section__title">
+            Examples & Variants
+          </Heading>
+          <Text className="dl-variants-section__desc">
             Explore interactive use cases and component variants.
-          </p>
+          </Text>
         </div>
 
         <VariantFilterBar

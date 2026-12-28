@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X, Sparkles } from "lucide-react";
-import { Flex, Stack } from "@yuva-devlab/ui";
+import { Flex, Stack, Text } from "@yuva-devlab/ui";
 import { COMPONENTS_LIST, ALL_CATEGORIES } from "@/config/components-meta";
 import { SearchResultItem } from "@/components/search-result-item";
 
@@ -171,9 +171,9 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
           {filtered.length === 0 ? (
             <Stack align="center" gap={2} className="dl-search-modal__empty">
               <Search className="dl-search-modal__empty-icon" />
-              <p className="dl-search-modal__empty-text">
+              <Text className="dl-search-modal__empty-text">
                 No components found matching &ldquo;{query}&rdquo;
-              </p>
+              </Text>
             </Stack>
           ) : (
             filtered.map((item, idx) => (

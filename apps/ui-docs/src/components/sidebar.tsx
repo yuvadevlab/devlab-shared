@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn, Stack, Flex } from "@yuva-devlab/ui";
+import { Flex, Heading, Stack, cn } from "@yuva-devlab/ui";
 import { COMPONENTS_LIST, ALL_CATEGORIES } from "@/config/components-meta";
 import { SearchTrigger } from "@/components/search-trigger";
 
@@ -34,7 +34,9 @@ export function Sidebar() {
       <Stack gap={6}>
         {/* Getting Started */}
         <Stack gap={2}>
-          <h4 className="dl-docs-sidebar__group-title">Getting Started</h4>
+          <Heading as="h4" className="dl-docs-sidebar__group-title">
+            Getting Started
+          </Heading>
           <Stack gap={1}>
             {gettingStartedLinks.map((link) => {
               const isActive = pathname === link.href;
@@ -68,7 +70,9 @@ export function Sidebar() {
                 justify="between"
                 className="dl-docs-sidebar__group-header"
               >
-                <h4 className="dl-docs-sidebar__group-title">{category}</h4>
+                <Heading as="h4" className="dl-docs-sidebar__group-title">
+                  {category}
+                </Heading>
                 <span className="dl-docs-sidebar__count">{items.length}</span>
               </Flex>
               <Stack gap={1}>

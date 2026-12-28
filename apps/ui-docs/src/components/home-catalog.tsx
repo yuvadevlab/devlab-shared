@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Badge, Stack, Flex, Box } from "@yuva-devlab/ui";
+import { Badge, Box, Flex, Heading, Stack, Text } from "@yuva-devlab/ui";
 import type { ComponentMeta, ComponentCategory } from "@/config/meta-types";
 
 export interface HomeCatalogProps {
@@ -22,11 +22,13 @@ export function HomeCatalog({
     <Stack gap={6} as="section">
       <Flex align="center" justify="between" className="dl-catalog-header">
         <div>
-          <h2 className="dl-catalog-title">Component Directory</h2>
-          <p className="dl-catalog-desc">
+          <Heading as="h2" className="dl-catalog-title">
+            Component Directory
+          </Heading>
+          <Text className="dl-catalog-desc">
             Explore all {totalComponents} primitives grouped by functional
             domain.
-          </p>
+          </Text>
         </div>
         <Badge variant="outline" className="dl-catalog-badge">
           {totalComponents} Components
@@ -50,7 +52,9 @@ export function HomeCatalog({
                   justify="between"
                   className="dl-catalog-card__header"
                 >
-                  <h3 className="dl-catalog-card__category">{category}</h3>
+                  <Heading as="h3" className="dl-catalog-card__category">
+                    {category}
+                  </Heading>
                   <span className="dl-catalog-card__count">{comps.length}</span>
                 </Flex>
                 <div className="dl-catalog-links">
