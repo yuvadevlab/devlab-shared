@@ -1,0 +1,21 @@
+name: 🚀 Promote UI Docs → Prod
+run-name: "🚀 Promote UI Docs → Prod"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote-web-ui-docs
+  cancel-in-progress: false
+
+jobs:
+  promote-prod:
+    uses: yuvadevlab/.github/.github/workflows/reusable-promote-vercel.yml@main
+    with:
+      vercel-org-id: "team_fW0qyZrycvNcoUp9wonfwATQ"
+      vercel-project-id: "prj_VADRmMjykX5GRtkCPVltiRkMqX4G"
+      node-version: "22"
+    secrets: inherit
