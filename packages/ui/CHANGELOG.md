@@ -1,5 +1,17 @@
 # @yuva-devlab/ui
 
+## 8.0.0
+
+### Major Changes
+
+- a51ac53: Standardize registered app brand identifiers and theme entry points on canonical kebab-case names.
+
+### Patch Changes
+
+- Updated dependencies [a51ac53]
+- Updated dependencies [719b750]
+  - @yuva-devlab/tokens@3.0.0
+
 ## 7.0.0
 
 ### Patch Changes

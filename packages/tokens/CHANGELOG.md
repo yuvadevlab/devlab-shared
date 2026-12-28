@@ -1,5 +1,15 @@
 # @yuva-devlab/tokens
 
+## 3.0.0
+
+### Major Changes
+
+- a51ac53: Standardize registered app brand identifiers and theme entry points on canonical kebab-case names.
+
+### Minor Changes
+
+- 719b750: Update QuantAI brand theme to emerald-sage-teal light palette and slate-navy dark palette, split domain extension tokens by mode for WCAG AA dark contrast, and deduplicate generated `--sidebar*` CSS custom properties.
+
 ## 2.5.0
 
 ### Minor Changes
