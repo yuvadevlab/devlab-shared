@@ -1,4 +1,4 @@
-name: "CI Pipeline — DevLab Shared"
+name: "🛡️ CI Pipeline — DevLab Shared"
 
 on:
   pull_request:

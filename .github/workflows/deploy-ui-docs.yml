@@ -1,4 +1,4 @@
-name: ▲ Deploy UI Docs to Vercel
+name: ▲ Deploy UI Docs
 run-name: "▲ Deploy UI Docs [Staging → Prod] — ${{ github.sha }}"
 
 on:
