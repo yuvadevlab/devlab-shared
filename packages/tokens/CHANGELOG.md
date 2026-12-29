@@ -1,5 +1,11 @@
 # @yuva-devlab/tokens
 
+## 3.1.0
+
+### Minor Changes
+
+- fc7a0a7: Add the new `portfolio` brand theme (`@yuva-devlab/tokens/themes/portfolio.css`) and make it the default root fallback palette when no `data-brand` or theme is specified.
+
 ## 3.0.0
 
 ### Major Changes
