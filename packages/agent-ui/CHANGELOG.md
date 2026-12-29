@@ -1,5 +1,11 @@
 # @yuva-devlab/agent-ui
 
+## 6.0.1
+
+### Patch Changes
+
+- ac86b7c: Align responsive breakpoints in `agent-chat-composer.css` (`max-width: 767px`) and `agent-chat-shell.css` (`min-width: 1024px` / `max-width: 1023px`) to the canonical tablet/desktop scale.
+
 ## 6.0.0
 
 ### Patch Changes
