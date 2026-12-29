@@ -17,8 +17,8 @@
 
 | App                                    | Local Port | Dev (`dev` branch)                             | Production (`main` branch)                 |
 | -------------------------------------- | ---------- | ---------------------------------------------- | ------------------------------------------ |
-| **UI Docs (`apps/ui-docs`)**           | `:3030`    | https://ui-docs-dev-yuvadevlab.vercel.app      | https://ui-docs-yuvadevlab.vercel.app      |
-| **UI Storybook (`apps/ui-storybook`)** | `:6005`    | https://ui-storybook-dev-yuvadevlab.vercel.app | https://ui-storybook-yuvadevlab.vercel.app |
+| **UI Docs (`apps/ui-docs`)**           | `:3050`    | https://ui-docs-dev-yuvadevlab.vercel.app      | https://ui-docs-yuvadevlab.vercel.app      |
+| **UI Storybook (`apps/ui-storybook`)** | `:6050`    | https://ui-storybook-dev-yuvadevlab.vercel.app | https://ui-storybook-yuvadevlab.vercel.app |
 
 ### UI Docs Environment Variables
 

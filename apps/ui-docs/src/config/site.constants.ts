@@ -7,7 +7,7 @@ export const UI_DOCS_URLS = {
   /** Production Vercel URL for @yuva-devlab/ui-storybook */
   STORYBOOK_PROD: "https://devlab-ui-storybook-yuvadevlab.vercel.app",
   /** Local Storybook development server URL */
-  STORYBOOK_DEV: "http://localhost:6005",
+  STORYBOOK_DEV: "http://localhost:6050",
 } as const;
 
 /**

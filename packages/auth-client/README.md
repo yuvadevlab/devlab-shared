@@ -66,7 +66,7 @@ export function AppRoot({ children }: { children: React.ReactNode }) {
   return (
     <DevLabAuthProvider
       portalUrl={
-        process.env.NEXT_PUBLIC_DEVLAB_PORTAL_URL || "http://localhost:4000"
+        process.env.NEXT_PUBLIC_DEVLAB_PORTAL_URL || "http://localhost:4001"
       }
       appId="fin-ai"
       onSessionExpired={() => {

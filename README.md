@@ -12,8 +12,8 @@
 
 ### Live Showcase Apps
 
-- **UI Docs (`apps/ui-docs`, `:3030`):** https://ui-docs-dev-yuvadevlab.vercel.app (Dev) · https://ui-docs-yuvadevlab.vercel.app (Prod)
-- **UI Storybook (`apps/ui-storybook`, `:6005`):** https://ui-storybook-dev-yuvadevlab.vercel.app (Dev) · https://ui-storybook-yuvadevlab.vercel.app (Prod)
+- **UI Docs (`apps/ui-docs`, `:3050`):** https://ui-docs-dev-yuvadevlab.vercel.app (Dev) · https://ui-docs-yuvadevlab.vercel.app (Prod)
+- **UI Storybook (`apps/ui-storybook`, `:6050`):** https://ui-storybook-dev-yuvadevlab.vercel.app (Dev) · https://ui-storybook-yuvadevlab.vercel.app (Prod)
 
 ---
 

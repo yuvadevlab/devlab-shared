@@ -8,7 +8,7 @@
 export const DEFAULT_CLIENT_TIMEOUT_MS = 30_000;
 
 /** Default local gateway API base URL */
-export const DEFAULT_GATEWAY_URL = "http://localhost:3000";
+export const DEFAULT_GATEWAY_URL = "http://localhost:3001";
 
 /** Current SDK distribution version */
 export const SDK_VERSION = "0.1.0";

@@ -134,7 +134,7 @@ export interface AppProcessConfig {
   readonly env?: Readonly<Record<string, string>>;
   /** TCP ports expected to be bound by this process */
   readonly ports?: readonly number[];
-  /** HTTP readiness endpoint polled to verify successful startup (e.g. "http://localhost:4001/health") */
+  /** HTTP readiness endpoint polled to verify successful startup (e.g. "http://localhost:4003/health") */
   readonly healthUrl?: string;
   /** Maximum milliseconds to wait for healthUrl to return 200 before considering startup stalled (default: 30000) */
   readonly readinessTimeoutMs?: number;

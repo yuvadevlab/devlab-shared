@@ -42,7 +42,7 @@
 From the root of `devlab-shared` or the `apps/ui-storybook` directory:
 
 ```bash
-# Start Storybook on http://localhost:6005
+# Start Storybook on http://localhost:6050
 pnpm --filter @yuva-devlab/ui-storybook storybook
 ```
 
@@ -52,7 +52,7 @@ pnpm --filter @yuva-devlab/ui-storybook storybook
 
 | Script            | Command                               | Purpose                                        |
 | :---------------- | :------------------------------------ | :--------------------------------------------- |
-| `storybook`       | `storybook dev -p 6005`               | Starts Storybook local dev server              |
+| `storybook`       | `storybook dev -p 6050`               | Starts Storybook local dev server              |
 | `build-storybook` | `storybook build -o storybook-static` | Generates static export in `storybook-static/` |
 
 ---

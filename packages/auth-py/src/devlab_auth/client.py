@@ -18,7 +18,7 @@ class DevLabAuth:
         m2m_cache_ttl: int = 300,
     ):
         self.portal_url = (
-            portal_url or os.getenv("DEVLAB_PORTAL_API_URL") or "http://localhost:4000"
+            portal_url or os.getenv("DEVLAB_PORTAL_API_URL") or "http://localhost:4001"
         )
         self.required_app_id = required_app_id
         self.jwks_validator = JwksValidator(

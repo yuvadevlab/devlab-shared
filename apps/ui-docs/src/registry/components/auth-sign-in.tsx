@@ -21,18 +21,18 @@ const VARIANTS: ComponentVariant[] = [
     title: "SignIn (Default)",
     description:
       "Theme-adaptive enterprise sign-in card with legal compliance footer.",
-    codeSnippet: `<SignIn apiBaseUrl="http://localhost:4000" showLegalFooter />`,
-    preview: <SignIn apiBaseUrl="http://localhost:4000" showLegalFooter />,
+    codeSnippet: `<SignIn apiBaseUrl="http://localhost:4001" showLegalFooter />`,
+    preview: <SignIn apiBaseUrl="http://localhost:4001" showLegalFooter />,
   },
   {
     id: "sign-in-sso-badge",
     title: "SignIn (SSO App Badge)",
     description:
       "Portal SSO variant displaying the target application badge above the title.",
-    codeSnippet: `<SignIn apiBaseUrl="http://localhost:4000" brand="fin-ai" logo={<SsoAppBadge appName="FinAI" />} showLegalFooter />`,
+    codeSnippet: `<SignIn apiBaseUrl="http://localhost:4001" brand="fin-ai" logo={<SsoAppBadge appName="FinAI" />} showLegalFooter />`,
     preview: (
       <SignIn
-        apiBaseUrl="http://localhost:4000"
+        apiBaseUrl="http://localhost:4001"
         brand="fin-ai"
         showLegalFooter
         logo={
@@ -59,9 +59,9 @@ const VARIANTS: ComponentVariant[] = [
     id: "forgot-password",
     title: "ForgotPassword",
     description: "Self-service password reset request card.",
-    codeSnippet: `<ForgotPassword apiBaseUrl="http://localhost:4000" signInUrl="/login" />`,
+    codeSnippet: `<ForgotPassword apiBaseUrl="http://localhost:4001" signInUrl="/login" />`,
     preview: (
-      <ForgotPassword apiBaseUrl="http://localhost:4000" signInUrl="#sign-in" />
+      <ForgotPassword apiBaseUrl="http://localhost:4001" signInUrl="#sign-in" />
     ),
   },
   {
@@ -89,7 +89,7 @@ const VARIANTS: ComponentVariant[] = [
           isAuthenticated: true,
           isLoading: false,
           appStatus: AppStatus.ACTIVE,
-          authUrl: "http://localhost:3000",
+          authUrl: "http://localhost:3001",
           clientId: "ui-docs",
           login: () => {},
           logout: () => {},
