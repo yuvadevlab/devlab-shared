@@ -19,7 +19,7 @@ class M2mApiKeyValidator:
         cache_maxsize: int = 1000,
         required_app_id: str | None = None,
     ):
-        base_url = portal_url or os.getenv("DEVLAB_PORTAL_API_URL") or "http://localhost:4000"
+        base_url = portal_url or os.getenv("DEVLAB_PORTAL_API_URL") or "http://localhost:4001"
         self.validate_url = f"{base_url.rstrip('/')}/api/v1/api-keys/validate"
         self.cache: TTLCache[str, AuthPrincipal] = TTLCache(
             maxsize=cache_maxsize, ttl=cache_ttl_seconds

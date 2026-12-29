@@ -19,7 +19,7 @@ class JwksValidator:
         jwks_uri: str | None = None,
         cache_ttl_seconds: int = 3600,
     ):
-        base_url = portal_url or os.getenv("DEVLAB_PORTAL_API_URL") or "http://localhost:4000"
+        base_url = portal_url or os.getenv("DEVLAB_PORTAL_API_URL") or "http://localhost:4001"
         self.jwks_uri = jwks_uri or f"{base_url.rstrip('/')}{DEFAULT_JWKS_PATH}"
         self._client = PyJWKClient(self.jwks_uri, cache_jwk_set=True, lifespan=cache_ttl_seconds)
 

@@ -50,7 +50,7 @@ npm install @yuva-devlab/auth-server
 import { createJwksVerifier } from "@yuva-devlab/auth-server";
 
 const verifier = createJwksVerifier({
-  jwksUri: "http://localhost:4000/.well-known/jwks.json",
+  jwksUri: "http://localhost:4001/.well-known/jwks.json",
   cacheTtlMs: 300_000, // 5 minutes
   rateLimit: true,
 });
@@ -122,8 +122,8 @@ app.use(
   devLabAuthMiddleware({
     jwksUri:
       process.env.DEVLAB_JWKS_URI ||
-      "http://localhost:4000/.well-known/jwks.json",
-    portalApiUrl: process.env.DEVLAB_PORTAL_API_URL || "http://localhost:4000",
+      "http://localhost:4001/.well-known/jwks.json",
+    portalApiUrl: process.env.DEVLAB_PORTAL_API_URL || "http://localhost:4001",
     appId: "fin-ai",
   }),
 );
@@ -144,7 +144,7 @@ import { createKillSwitchMiddleware } from "@yuva-devlab/auth-server";
 
 app.use(
   createKillSwitchMiddleware({
-    portalApiUrl: "http://localhost:4000",
+    portalApiUrl: "http://localhost:4001",
     appId: "fin-ai",
     cacheTtlSeconds: 15,
   }),

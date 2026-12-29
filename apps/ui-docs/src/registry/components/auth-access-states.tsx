@@ -18,7 +18,7 @@ const VARIANTS: ComponentVariant[] = [
     title: "AccessDeniedScreen (403)",
     description:
       "Universal theme-inheriting 403 view shown when a signed-in user lacks entitlement for the target app.",
-    codeSnippet: `<AccessDeniedScreen appName="DevLab AI Studio" userEmail="yuva6121@gmail.com" portalUrl="http://localhost:3000" onSwitchAccount={handleSwitchAccount} />`,
+    codeSnippet: `<AccessDeniedScreen appName="DevLab AI Studio" userEmail="yuva6121@gmail.com" portalUrl="http://localhost:3001" onSwitchAccount={handleSwitchAccount} />`,
     preview: (
       <div
         style={{
@@ -31,7 +31,7 @@ const VARIANTS: ComponentVariant[] = [
         <AccessDeniedScreen
           appName="DevLab AI Studio"
           userEmail="yuva6121@gmail.com"
-          portalUrl="http://localhost:3000"
+          portalUrl="http://localhost:3001"
           onSwitchAccount={() => {}}
         />
       </div>
