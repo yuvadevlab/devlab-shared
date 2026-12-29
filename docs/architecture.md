@@ -32,7 +32,7 @@ In enterprise microservice and multi-agent platforms, code duplication, inconsis
 ┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
 │                               DEVLAB SHARED ARCHITECTURAL LAYERS                                       │
 └────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-                  [Apps: UI Docs Showcase (:3030) | Storybook (:6005)]
+                  [Apps: UI Docs Showcase (:3050) | Storybook (:6050)]
                                      │
     ┌────────────────────────────────┼────────────────────────────────┬──────────────────────────┐
     ▼                                ▼                                ▼                          ▼
@@ -140,8 +140,8 @@ In enterprise microservice and multi-agent platforms, code duplication, inconsis
 graph TD
     Shared["@yuva-devlab/* (devlab-shared)"]
 
-    Portal["devlab-portal (:3000, :4000)"]
-    FinAI["fin-ai (:3001, :4001)"]
+    Portal["devlab-portal (:3001, :4001)"]
+    FinAI["fin-ai (:3003, :4003)"]
     AIStudio["devlab-ai-studio (:3002, :4002, :8002)"]
 
     Shared -->|"UI, Auth Client, Auth Server, Logger"| Portal
@@ -185,10 +185,10 @@ pnpm install
 # Build all packages in topological order
 pnpm build
 
-# Start the interactive UI documentation showcase (:3006)
+# Start the interactive UI documentation showcase (:3050)
 pnpm --filter @yuva-devlab/ui-docs dev
 
-# Start the Storybook component catalogue (:6006)
+# Start the Storybook component catalogue (:6050)
 pnpm --filter @yuva-devlab/ui-storybook storybook
 ```
 

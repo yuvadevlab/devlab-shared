@@ -54,7 +54,7 @@ import { DevLabClient } from "@yuva-devlab/sdk";
 const client = new DevLabClient({
   apiKey: process.env.DEVLAB_API_KEY,
   tenantId: "tenant_apex",
-  gatewayUrl: "http://localhost:4000",
+  gatewayUrl: "http://localhost:4001",
 });
 
 // Execute LLM inference with automatic semantic caching and token metering

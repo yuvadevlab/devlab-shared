@@ -45,7 +45,7 @@ export interface LoggerConfig {
   serviceName?: string;
   /** Whether to persist logs to disk */
   persist?: boolean;
-  /** Optional devlab-logs HTTP ingestion endpoint (e.g. http://localhost:4003) */
+  /** Optional devlab-logs HTTP ingestion endpoint (e.g. http://localhost:4004) */
   ingestUrl?: string;
   /** Optional ingestion API key for devlab-logs */
   ingestApiKey?: string;

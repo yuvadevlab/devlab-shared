@@ -14,7 +14,7 @@ import {
 } from "../utils/terminal.util";
 import { DEFAULT_JWKS_PATH } from "../constants/services.constants";
 
-const DEFAULT_PORTAL_JWKS_URL = `http://localhost:4000${DEFAULT_JWKS_PATH}`;
+const DEFAULT_PORTAL_JWKS_URL = `http://localhost:4001${DEFAULT_JWKS_PATH}`;
 
 interface DecodedHeader {
   alg?: string;
@@ -132,7 +132,7 @@ export function registerTokenCommand(program: Command): void {
   tokenCmd
     .command("jwks")
     .description(
-      "Fetch and inspect public signing keys from DevLab Portal API (:4000)",
+      "Fetch and inspect public signing keys from DevLab Portal API (:4001)",
     )
     .option("-u, --url <url>", "JWKS URL", DEFAULT_PORTAL_JWKS_URL)
     .action(async (options: { url: string }) => {
@@ -164,7 +164,7 @@ export function registerTokenCommand(program: Command): void {
         );
         console.log(
           chalk.gray(
-            "    Make sure DevLab Portal API is running on http://localhost:4000",
+            "    Make sure DevLab Portal API is running on http://localhost:4001",
           ),
         );
       }

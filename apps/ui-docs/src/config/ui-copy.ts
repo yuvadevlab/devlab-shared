@@ -51,7 +51,7 @@ export const UI_DOCS_COPY = {
         icon: "Palette" as const,
         title: "Multi-Brand & OKLCH",
         descriptionPrefix:
-          "Switch seamlessly across DevLab AI Studio, FinAI, DevLab Logs, OrchestrAI, DevLab Portal, QuantAI, and VitalAI themes, with perceptual OKLCH color palettes and dark mode support.",
+          "Switch seamlessly across Portfolio (default), DevLab Portal, DevLab AI Studio, FinAI, and QuantAI themes, with perceptual OKLCH color palettes and dark mode support.",
       },
       {
         icon: "Terminal" as const,

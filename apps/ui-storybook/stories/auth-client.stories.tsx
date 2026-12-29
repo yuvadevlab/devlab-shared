@@ -22,13 +22,13 @@ export default meta;
 type Story = StoryObj;
 
 export const SignInDefault: Story = {
-  render: () => <SignIn apiBaseUrl="http://localhost:4000" showLegalFooter />,
+  render: () => <SignIn apiBaseUrl="http://localhost:4001" showLegalFooter />,
 };
 
 export const SignInBranded: Story = {
   render: () => (
     <SignIn
-      apiBaseUrl="http://localhost:4000"
+      apiBaseUrl="http://localhost:4001"
       brand="fin-ai"
       showLegalFooter
       legalConfig={{ appName: "FinAI", version: "1.5.0" }}
@@ -39,7 +39,7 @@ export const SignInBranded: Story = {
 export const SignInSsoAppBadge: Story = {
   render: () => (
     <SignIn
-      apiBaseUrl="http://localhost:4000"
+      apiBaseUrl="http://localhost:4001"
       brand="fin-ai"
       showLegalFooter
       logo={
@@ -75,7 +75,7 @@ export const SignInSsoAppBadge: Story = {
 
 export const ForgotPasswordForm: Story = {
   render: () => (
-    <ForgotPassword apiBaseUrl="http://localhost:4000" signInUrl="#sign-in" />
+    <ForgotPassword apiBaseUrl="http://localhost:4001" signInUrl="#sign-in" />
   ),
 };
 
@@ -97,7 +97,7 @@ export const AuthenticatedUserButton: Story = {
         isAuthenticated: true,
         isLoading: false,
         appStatus: AppStatus.ACTIVE,
-        authUrl: "http://localhost:3000",
+        authUrl: "http://localhost:3001",
         clientId: "ui-storybook",
         login: () => {},
         logout: () => {},
@@ -116,7 +116,7 @@ export const AccessDenied403: Story = {
     <AccessDeniedScreen
       appName="DevLab AI Studio"
       userEmail="yuva6121@gmail.com"
-      portalUrl="http://localhost:3000"
+      portalUrl="http://localhost:3001"
       onSwitchAccount={() => {}}
     />
   ),

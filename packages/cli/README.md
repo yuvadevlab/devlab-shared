@@ -112,10 +112,10 @@ devlab status --timeout 5000
 
 **Services Evaluated:**
 
-- `devlab-portal` API (`http://localhost:4000/health`)
-- `fin-ai` API (`http://localhost:4001/health`)
+- `devlab-portal` API (`http://localhost:4001/health`)
+- `fin-ai` API (`http://localhost:4003/health`)
 - `orchestr-ai` Gateway (`http://localhost:4002/health`)
-- `devlab-logs` Ingest (`http://localhost:4003/health`)
+- `devlab-logs` Ingest (`http://localhost:4004/health`)
 - `devlab-guard` (`http://localhost:8000/healthz`)
 - `incident-ai` (`http://localhost:8001/healthz`)
 
@@ -149,7 +149,7 @@ Diagnostic utilities for JSON Web Tokens (JWT) and OIDC JWKS public keys:
 # Inspect and decode RS256 token payload, subject, tenant, and expiration
 devlab token inspect <jwt-string>
 
-# Fetch and validate public signing keys from DevLab Portal API (:4000)
+# Fetch and validate public signing keys from DevLab Portal API (:4001)
 devlab token jwks
 ```
 
