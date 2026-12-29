@@ -48,6 +48,7 @@
     "./themes/fin-ai.css": "./styles/themes/fin-ai.css",
     "./themes/orchestr-ai.css": "./styles/themes/orchestr-ai.css",
     "./themes/portal.css": "./styles/themes/portal.css",
+    "./themes/portfolio.css": "./styles/themes/portfolio.css",
     "./themes/quant-ai.css": "./styles/themes/quant-ai.css",
     "./themes/logs.css": "./styles/themes/logs.css",
     "./themes/vital-ai.css": "./styles/themes/vital-ai.css",

@@ -3,6 +3,23 @@
  * @description Auto-generated brand extension color tokens and charts for Recharts / TypeScript consumers.
  */
 
+export const PORTFOLIO_EXTENSIONS = {
+  common: {
+    charts: {
+      "chart-1": "oklch(0.62 0.125 182)",
+      "chart-2": "oklch(0.65 0.13 245)",
+      "chart-3": "oklch(0.74 0.14 75)",
+      "chart-4": "oklch(0.68 0.15 160)",
+      "chart-5": "oklch(0.66 0.16 20)",
+    },
+    domain: {
+      teal: "oklch(0.72 0.13 182)",
+      slate: "oklch(0.67 0.018 240)",
+      cyan: "oklch(0.74 0.11 196)",
+    },
+  },
+} as const;
+
 export const AI_STUDIO_EXTENSIONS = {
   common: {
     domain: {

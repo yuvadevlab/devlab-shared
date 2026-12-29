@@ -26,10 +26,20 @@ import { SearchTrigger } from "@/components/search-trigger";
 import { resolveStorybookUrl } from "@/config/site.constants";
 import uiPackage from "@yuva-devlab/ui/package.json";
 
-const BRANDS = ALL_BRANDS.map((b) => ({
-  value: b.name,
-  label: b.label,
-}));
+const DEPLOYED_BRAND_NAMES = new Set([
+  "portfolio",
+  "portal",
+  "ai-studio",
+  "fin-ai",
+  "quant-ai",
+]);
+
+const BRANDS = ALL_BRANDS.filter((b) => DEPLOYED_BRAND_NAMES.has(b.name)).map(
+  (b) => ({
+    value: b.name,
+    label: b.label,
+  }),
+);
 
 export function Header() {
   const { brand, setBrand, mode, toggleMode, fullTheme, setFullTheme } =

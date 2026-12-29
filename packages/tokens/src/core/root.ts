@@ -4,78 +4,27 @@
  */
 
 import type { BrandPalette } from "../schema/tokens.schema";
+import { PORTFOLIO_BRAND } from "../brands/portfolio.tokens";
 
 /**
- * Universal root fallback palette for light mode.
+ * Universal root fallback palette for light mode (defaults to Portfolio theme).
  */
-export const ROOT_LIGHT_PALETTE: BrandPalette = {
-  background: "oklch(0.985 0 0)",
-  foreground: "oklch(0.18 0.01 260)",
-  card: "oklch(1 0 0)",
-  cardForeground: "oklch(0.18 0.01 260)",
-  popover: "oklch(1 0 0)",
-  popoverForeground: "oklch(0.18 0.01 260)",
-  primary: "oklch(0.35 0.04 260)",
-  primaryForeground: "oklch(0.99 0 0)",
-  secondary: "oklch(0.96 0.005 260)",
-  secondaryForeground: "oklch(0.2 0.01 260)",
-  muted: "oklch(0.96 0.005 260)",
-  mutedForeground: "oklch(0.5 0.01 260)",
-  accent: "oklch(0.94 0.01 260)",
-  accentForeground: "oklch(0.2 0.01 260)",
-  destructive: "oklch(0.6 0.22 25)",
-  destructiveForeground: "oklch(0.99 0 0)",
-  warning: "oklch(0.75 0.14 80)",
-  warningForeground: "oklch(0.2 0.02 80)",
-  success: "oklch(0.65 0.15 150)",
-  successForeground: "oklch(0.99 0 0)",
-  info: "oklch(0.68 0.13 245)",
-  infoForeground: "oklch(0.99 0 0)",
-  border: "oklch(0.92 0.005 260)",
-  input: "oklch(0.92 0.005 260)",
-  ring: "oklch(0.35 0.04 260)",
-};
+export const ROOT_LIGHT_PALETTE: BrandPalette = PORTFOLIO_BRAND.light;
 
 /**
- * Universal root fallback palette for dark mode.
+ * Universal root fallback palette for dark mode (defaults to Portfolio theme).
  */
-export const ROOT_DARK_PALETTE: BrandPalette = {
-  background: "oklch(0.16 0.01 260)",
-  foreground: "oklch(0.97 0.003 260)",
-  card: "oklch(0.2 0.01 260)",
-  cardForeground: "oklch(0.97 0.003 260)",
-  popover: "oklch(0.2 0.01 260)",
-  popoverForeground: "oklch(0.97 0.003 260)",
-  primary: "oklch(0.75 0.05 260)",
-  primaryForeground: "oklch(0.15 0.01 260)",
-  secondary: "oklch(0.25 0.01 260)",
-  secondaryForeground: "oklch(0.97 0.003 260)",
-  muted: "oklch(0.25 0.01 260)",
-  mutedForeground: "oklch(0.7 0.01 260)",
-  accent: "oklch(0.3 0.02 260)",
-  accentForeground: "oklch(0.95 0.005 260)",
-  destructive: "oklch(0.65 0.2 25)",
-  destructiveForeground: "oklch(0.97 0.003 0)",
-  warning: "oklch(0.75 0.14 80)",
-  warningForeground: "oklch(0.15 0.02 80)",
-  success: "oklch(0.7 0.15 150)",
-  successForeground: "oklch(0.15 0.01 260)",
-  info: "oklch(0.72 0.12 245)",
-  infoForeground: "oklch(0.15 0.01 260)",
-  border: "oklch(1 0 0 / 10%)",
-  input: "oklch(1 0 0 / 14%)",
-  ring: "oklch(0.75 0.05 260)",
-};
+export const ROOT_DARK_PALETTE: BrandPalette = PORTFOLIO_BRAND.dark;
 
 /**
- * Universal root chart fallback palette.
+ * Universal root chart fallback palette (defaults to Portfolio theme).
  */
 export const ROOT_CHARTS = {
-  "chart-1": "oklch(0.6 0.15 250)",
-  "chart-2": "oklch(0.65 0.15 150)",
-  "chart-3": "oklch(0.7 0.12 70)",
-  "chart-4": "oklch(0.75 0.14 80)",
-  "chart-5": "oklch(0.6 0.18 25)",
+  "chart-1": "oklch(0.62 0.125 182)",
+  "chart-2": "oklch(0.65 0.13 245)",
+  "chart-3": "oklch(0.74 0.14 75)",
+  "chart-4": "oklch(0.68 0.15 160)",
+  "chart-5": "oklch(0.66 0.16 20)",
 } as const;
 
 /**

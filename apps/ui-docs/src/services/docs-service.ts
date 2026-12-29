@@ -15,6 +15,7 @@ interface BrandExtensionExample {
 }
 
 const BRAND_EXTENSION_EXAMPLES: Record<ThemeName, BrandExtensionExample> = {
+  portfolio: { exportName: "PORTFOLIO_EXTENSIONS", tokenKey: "chart-1" },
   "ai-studio": { exportName: "AI_STUDIO_EXTENSIONS", tokenKey: "chart-1" },
   "orchestr-ai": { exportName: "ORCHESTRAI_EXTENSIONS", tokenKey: "chart-1" },
   "fin-ai": { exportName: "FINAI_EXTENSIONS", tokenKey: "chart-bullish" },
@@ -183,7 +184,7 @@ export function TelemetryChart({ data }: { data: TelemetryPoint[] }) {
  * Server-only helper highlighting installation guide steps for a single brand.
  */
 export async function getInstallationSteps(
-  brand: ThemeName = "portal",
+  brand: ThemeName = "portfolio",
 ): Promise<InstallationStep[]> {
   return buildInstallationSteps(brand);
 }
