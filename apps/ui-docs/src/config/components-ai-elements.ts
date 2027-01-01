@@ -88,6 +88,22 @@ export const AI_ELEMENTS_COMPONENTS: ComponentMeta[] = [
     ],
   },
   {
+    name: "ActionCard",
+    slug: "action-card",
+    href: "/components/action-card",
+    category: "AI Elements",
+    description:
+      "Container-queried Generative UI card primitives for receipts, flows, diff bars, and batch ledgers.",
+    keywords: [
+      "action-card",
+      "generative ui",
+      "receipt",
+      "ledger",
+      "flow",
+      "agent",
+    ],
+  },
+  {
     name: "Checkpoint",
     slug: "checkpoint",
     href: "/components/checkpoint",
