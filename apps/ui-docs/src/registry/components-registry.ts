@@ -33,6 +33,7 @@ const REGISTRY: Record<
   command: () => import("@/registry/components/command"),
   "confirm-dialog": () => import("@/registry/components/confirm-dialog"),
   confirmation: () => import("@/registry/components/confirmation"),
+  "action-card": () => import("@/registry/components/action-card"),
   container: () => import("@/registry/components/container"),
   context: () => import("@/registry/components/context-usage"),
   "context-menu": () => import("@/registry/components/context-menu"),
