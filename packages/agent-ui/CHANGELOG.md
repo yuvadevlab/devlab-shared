@@ -1,5 +1,12 @@
 # @yuva-devlab/agent-ui
 
+## 8.0.0
+
+### Patch Changes
+
+- Updated dependencies [47bb411]
+  - @yuva-devlab/ui@9.1.0
+
 ## 7.0.0
 
 ### Patch Changes
