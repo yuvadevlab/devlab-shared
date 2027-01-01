@@ -1,5 +1,11 @@
 # @yuva-devlab/ui
 
+## 9.1.0
+
+### Minor Changes
+
+- 47bb411: Add responsive, container-queried Generative UI action card primitives (`ActionCardShell`, `ActionCardMetaGrid`, `ActionCardFlow`, `ActionCardDiffBar`, `ActionCardLedger`, `ActionCardFooter`) and semantic CSS under `@layer dl-components`.
+
 ## 9.0.0
 
 ### Patch Changes
