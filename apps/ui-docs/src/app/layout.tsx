@@ -88,8 +88,8 @@ export default function RootLayout({
     <html
       lang="en"
       className="dark"
-      data-brand="portal"
-      data-theme="portal"
+      data-brand="portfolio"
+      data-theme="portfolio"
       data-full-theme="false"
       suppressHydrationWarning
     >
