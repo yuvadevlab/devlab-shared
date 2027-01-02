@@ -37,13 +37,6 @@ export const metadata: Metadata = {
     "design tokens",
   ],
   manifest: "/manifest.webmanifest",
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
-    apple: [{ url: "/apple-icon", type: "image/png" }],
-  },
   openGraph: {
     type: "website",
     locale: "en_US",
